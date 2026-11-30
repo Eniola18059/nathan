@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade 3 Multiplication & Division Quiz</title>
+<title>Grade 3 Multiplication & Division Quiz – Set 2</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fffdf7;--card:#fff;--ink:#1f2a44;--mute:#5d6783;--line:#e3dfd0;--sun:#ffc933;--ok:#1f9d7a;--okbg:#e2f6ef;--bad:#d9483b;--badbg:#fdeceb;--btn:#f6f2e4}
@@ -49,8 +49,8 @@ p{margin:0 0 10px}
 <script>
 (function(){
 var app=document.getElementById('app');
-var SECTIONS=['Equal groups and arrays','Multiplication facts','Division facts','Fact families','Unknown numbers','Properties','Two-step word problems'];
-var seed=Date.now()%100000;
+var SECTIONS=['Equal groups and arrays','Multiplication facts','Division facts','Missing symbol','Fact families','Compare and patterns','Word problems'];
+var seed=(Date.now()+4242)%100000;
 var rnd;
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
@@ -61,45 +61,57 @@ function Q(sec,text,ans,exp,opts){return{sec:sec,text:text,ans:ans,exp:exp,opts:
 function pairs(){var p=[];for(var a=2;a<=10;a++)for(var b=2;b<=10;b++)p.push([a,b]);return shuffle(p)}
 
 function build(){
-  rnd=mulberry(seed);var qs=[];var P=pairs();
-  var items=['apples','stickers','pencils','marbles','cookies','books','balloons','cards'];
-  var holders=['bags','boxes','plates','shelves','jars','packs'];
-  // 0: equal groups and arrays (10)
-  for(var i=0;i<5;i++){var a=ri(2,9),b=ri(2,9),h=holders[ri(0,5)],it=items[ri(0,7)];
-    qs.push(Q(0,'There are '+a+' '+h+'. Each has '+b+' '+it+'. How many '+it+' in all?',a*b,a+' groups of '+b+' is '+a+' × '+b+' = '+(a*b)+'.'))}
-  for(i=0;i<3;i++){a=ri(2,9);b=ri(3,9);
-    qs.push(Q(0,'An array has '+a+' rows with '+b+' dots in each row. How many dots in all?',a*b,a+' × '+b+' = '+(a*b)+'.'))}
-  for(i=0;i<2;i++){a=ri(3,7);b=ri(3,9);var sum=[];for(var k=0;k<a;k++)sum.push(b);
-    var correct=a+' × '+b;var o=shuffle([correct,b+' × '+b,a+' + '+b,(a+1)+' × '+b]);
-    qs.push(Q(0,'Which multiplication sentence matches '+sum.join(' + ')+'?',correct,a+' groups of '+b+' is '+correct+'.',o))}
-  // 1: multiplication facts (15)
-  for(i=0;i<15;i++){a=P[i][0];b=P[i][1];qs.push(Q(1,a+' × '+b+' = ?',a*b,a+' × '+b+' = '+(a*b)+'.'))}
-  // 2: division facts (15)
-  for(i=15;i<30;i++){a=P[i][0];b=P[i][1];qs.push(Q(2,(a*b)+' ÷ '+a+' = ?',b,'Because '+a+' × '+b+' = '+(a*b)+', so '+(a*b)+' ÷ '+a+' = '+b+'.'))}
-  // 3: fact families (8)
-  for(i=30;i<34;i++){a=P[i][0];b=P[i][1];qs.push(Q(3,'If '+a+' × '+b+' = '+(a*b)+', then '+(a*b)+' ÷ '+a+' = ?',b,'Multiplication and division are opposites. '+(a*b)+' ÷ '+a+' = '+b+'.'))}
-  for(i=34;i<38;i++){a=P[i][0];b=P[i][1];qs.push(Q(3,'If '+(a*b)+' ÷ '+b+' = '+a+', then '+a+' × '+b+' = ?',a*b,'The fact family is '+a+' × '+b+' = '+(a*b)+' and '+(a*b)+' ÷ '+b+' = '+a+'.'))}
-  // 4: unknown numbers (10)
-  for(i=38;i<42;i++){a=P[i][0];b=P[i][1];qs.push(Q(4,a+' × ? = '+(a*b),b,'Think '+(a*b)+' ÷ '+a+' = '+b+'.'))}
-  for(i=42;i<46;i++){a=P[i][0];b=P[i][1];qs.push(Q(4,'? ÷ '+a+' = '+b,a*b,'Think '+a+' × '+b+' = '+(a*b)+'.'))}
-  for(i=46;i<48;i++){a=P[i][0];b=P[i][1];qs.push(Q(4,(a*b)+' ÷ ? = '+a,b,'Think '+a+' × ? = '+(a*b)+'. The missing number is '+b+'.'))}
-  // 5: properties (6)
-  for(i=48;i<50;i++){a=P[i][0];b=P[i][1];qs.push(Q(5,a+' × '+b+' = '+b+' × ?',a,'Order does not change the product (commutative property).'))}
-  for(i=50;i<52;i++){a=ri(2,5);b=ri(2,5);var c=ri(2,5);qs.push(Q(5,'('+a+' × '+b+') × '+c+' = '+a+' × ('+b+' × ?)',c,'Grouping does not change the product (associative property).'))}
-  for(i=52;i<54;i++){a=ri(3,9);b=ri(2,5);c=ri(2,5);qs.push(Q(5,a+' × '+(b+c)+' = ('+a+' × '+b+') + ('+a+' × ?)',c,'Split '+(b+c)+' into '+b+' + '+c+' (distributive property).'))}
-  // 6: two-step word problems (6)
-  for(i=0;i<2;i++){a=ri(3,8);b=ri(3,9);c=ri(2,a*b-1);qs.push(Q(6,'A baker makes '+a+' trays with '+b+' muffins on each tray. She sells '+c+' muffins. How many are left?',a*b-c,a+' × '+b+' = '+(a*b)+', then '+(a*b)+' − '+c+' = '+(a*b-c)+'.'))}
-  for(i=0;i<2;i++){a=ri(2,6);b=ri(3,9);c=ri(2,9);qs.push(Q(6,'Mia has '+a+' packs of '+b+' stickers. Her friend gives her '+c+' more. How many stickers does Mia have now?',a*b+c,a+' × '+b+' = '+(a*b)+', then '+(a*b)+' + '+c+' = '+(a*b+c)+'.'))}
-  for(i=0;i<2;i++){a=ri(3,9);b=ri(3,8);c=ri(1,6);qs.push(Q(6,(a*b)+' pencils are shared equally among '+a+' students. Then each student gets '+c+' more. How many pencils does each student have?',b+c,(a*b)+' ÷ '+a+' = '+b+', then '+b+' + '+c+' = '+(b+c)+'.'))}
+  rnd=mulberry(seed);var qs=[];var P=pairs();var a,b,c,d,i,k;
+  // 0: equal groups and arrays (8)
+  var scenes=[['tables','kids sit at each table','kids'],['vases','flowers are in each vase','flowers'],['trays','cupcakes are on each tray','cupcakes'],['cages','birds are in each cage','birds'],['teams','players are on each team','players']];
+  for(i=0;i<3;i++){a=ri(3,9);b=ri(2,9);var s=scenes[i+ri(0,1)];
+    qs.push(Q(0,'There are '+a+' '+s[0]+'. '+b+' '+s[1]+'. How many '+s[2]+' in all?',a*b,a+' × '+b+' = '+(a*b)+'.'))}
+  for(i=0;i<2;i++){b=ri(2,9);var seq=[b,2*b,3*b,4*b];
+    qs.push(Q(0,'Skip count: '+seq.join(', ')+', ?',5*b,'You are counting by '+b+'s. 4 × '+b+' = '+(4*b)+', so the next is 5 × '+b+' = '+(5*b)+'.'))}
+  for(i=0;i<2;i++){a=ri(3,8);b=ri(3,9);
+    qs.push(Q(0,'An array has '+a+' rows and '+b+' columns. How many dots are in each column?',a,'Each column has one dot from every row, so '+a+' dots.'))}
+  a=ri(4,8);b=ri(3,9);var rep=[];for(k=0;k<a;k++)rep.push(b);
+  qs.push(Q(0,rep.join(' + ')+' = ?',a*b,'This is '+a+' × '+b+' = '+(a*b)+'.'));
+  // 1: multiplication facts (10)
+  for(i=0;i<9;i++){a=P[i][0];b=P[i][1];qs.push(Q(1,a+' × '+b+' = ?',a*b,a+' × '+b+' = '+(a*b)+'.'))}
+  a=ri(2,9);qs.push(Q(1,'10 × '+a+' = ?',10*a,'Multiplying by 10 puts a zero after '+a+'.'));
+  // 2: division facts (10)
+  for(i=9;i<17;i++){a=P[i][0];b=P[i][1];qs.push(Q(2,(a*b)+' ÷ '+b+' = ?',a,'Because '+a+' × '+b+' = '+(a*b)+', so '+(a*b)+' ÷ '+b+' = '+a+'.'))}
+  a=ri(3,6);b=ri(2,5);qs.push(Q(2,'Share '+(a*b)+' grapes equally among '+a+' kids. How many grapes does each kid get?',b,(a*b)+' ÷ '+a+' = '+b+'.'));
+  a=ri(3,6);b=ri(2,5);qs.push(Q(2,(a*b)+' ÷ '+a+' = ?',b,'Think '+a+' × ? = '+(a*b)+'. The missing factor is '+b+'.'));
+  // 3: missing symbol (5)
+  for(i=17;i<20;i++){a=P[i][0];b=P[i][1];qs.push(Q(3,a+' ? '+b+' = '+(a*b),'×','Equal groups: '+a+' × '+b+' = '+(a*b)+'.',shuffle(['×','÷','+','−'])))}
+  for(i=20;i<22;i++){a=P[i][0];b=P[i][1];qs.push(Q(3,(a*b)+' ? '+a+' = '+b,'÷','Sharing '+(a*b)+' into '+a+' equal groups: '+(a*b)+' ÷ '+a+' = '+b+'.',shuffle(['×','÷','+','−'])))}
+  // 4: fact families (5)
+  for(i=22;i<27;i++){a=P[i][0];b=P[i][1];var N=a*b;var good=N+' ÷ '+a+' = '+b;
+    var o=shuffle([good,a+' + '+b+' = '+N,N+' − '+a+' = '+b,N+' × '+a+' = '+b]);
+    qs.push(Q(4,'Which equation is in the fact family for '+a+', '+b+', and '+N+'?',good,'The numbers '+a+', '+b+', '+N+' make '+a+' × '+b+' = '+N+' and '+N+' ÷ '+a+' = '+b+'.',o))}
+  // 5: compare and patterns (6)
+  var eq=[[2,6,3,4],[2,8,4,4],[3,6,2,9],[2,10,4,5],[3,8,4,6]];var e=eq[ri(0,eq.length-1)];
+  qs.push(Q(5,e[0]+' × '+e[1]+' ? '+e[2]+' × '+e[3],'=','Both equal '+(e[0]*e[1])+'.',shuffle(['<','>','='])));
+  for(i=0;i<2;i++){do{a=ri(2,9);b=ri(2,9);c=ri(2,9);d=ri(2,9)}while(a*b===c*d);var r=a*b>c*d?'>':'<';
+    qs.push(Q(5,a+' × '+b+' ? '+c+' × '+d,r,a+' × '+b+' = '+(a*b)+' and '+c+' × '+d+' = '+(c*d)+'.',shuffle(['<','>','='])))}
+  var oddA=[3,5,7,9][ri(0,3)],oddB=[3,5,7,9][ri(0,3)];var oddAns=oddA+' × '+oddB;
+  var evens=shuffle([[2,3],[4,5],[6,7],[8,9],[2,5],[4,7]]).slice(0,3).map(function(p){return p[0]+' × '+p[1]});
+  qs.push(Q(5,'Which product is an odd number?',oddAns,'An odd × odd is always odd. '+oddAns+' = '+(oddA*oddB)+'. A factor of 2, 4, 6 or 8 makes the product even.',shuffle([oddAns].concat(evens))));
+  a=ri(3,9);qs.push(Q(5,'9 × '+a+' = (10 × '+a+') − ?',a,'9 × '+a+' is one group of '+a+' less than 10 × '+a+'.'));
+  a=ri(3,9);qs.push(Q(5,a+' × 0 = ?','0','Any number times 0 is 0.',shuffle(['0',String(a),'1',String(a*10)])));
+  // 6: word problems (6)
+  a=ri(3,8);b=ri(3,9);qs.push(Q(6,(a*b)+' students are put into teams of '+a+'. How many teams are there?',b,(a*b)+' ÷ '+a+' = '+b+'.'));
+  a=ri(3,8);b=ri(3,9);qs.push(Q(6,'A farmer packs '+(a*b)+' eggs into cartons. Each carton holds '+b+' eggs. How many cartons does he fill?',a,(a*b)+' ÷ '+b+' = '+a+'.'));
+  a=ri(3,7);b=ri(3,9);qs.push(Q(6,a+' friends share '+(a*b)+' stickers equally. How many stickers does each friend get?',b,(a*b)+' ÷ '+a+' = '+b+'.'));
+  a=ri(3,7);b=ri(3,9);c=ri(2,9);qs.push(Q(6,'Leo reads '+b+' pages a day for '+a+' days. Then he reads '+c+' more pages. How many pages did he read in all?',a*b+c,a+' × '+b+' = '+(a*b)+', then '+(a*b)+' + '+c+' = '+(a*b+c)+'.'));
+  a=ri(3,7);b=ri(3,9);c=ri(2,a*b-1);qs.push(Q(6,'Tom buys '+a+' boxes with '+b+' crayons in each box. He gives away '+c+' crayons. How many crayons does he have left?',a*b-c,a+' × '+b+' = '+(a*b)+', then '+(a*b)+' − '+c+' = '+(a*b-c)+'.'));
+  a=ri(3,6);b=ri(4,8);c=ri(1,b-2);qs.push(Q(6,(a*b)+' apples are packed into bags of '+a+'. Then '+c+' bags are sold. How many bags are left?',b-c,(a*b)+' ÷ '+a+' = '+b+' bags, then '+b+' − '+c+' = '+(b-c)+'.'));
   return qs;
 }
 
 var qs,idx,score,wrong,secScore,answered;
 function start(){seed=(seed*7919+13)%1000003;qs=build();idx=0;score=0;wrong=[];secScore=SECTIONS.map(function(){return[0,0]});showQ()}
 function intro(){
-  app.innerHTML='<div class="card"><h1>Multiplication and Division</h1><p class="mute">Grade 3 · 70 questions</p>'+
+  app.innerHTML='<div class="card"><h1>Multiplication and Division, Set 2</h1><p class="mute">Grade 3 · 50 new questions</p>'+
   '<p>Pick the right answer for each question. You see if you were right straight away, with a short explanation.</p>'+
-  '<p class="mute">Topics: equal groups and arrays, multiplication facts, division facts, fact families, unknown numbers, properties, and two-step word problems.</p>'+
+  '<p class="mute">Topics: equal groups and arrays, multiplication facts, division facts, missing symbols, fact families, comparing and patterns, and word problems.</p>'+
   '<button class="go" id="s">Start quiz</button></div>';
   document.getElementById('s').onclick=start;
 }
