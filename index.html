@@ -1,40 +1,261 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grade 4 Multiplication Quiz: Days 1-2</title>
+<title>Estimate and Multiply Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lexend:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#f7f6f2;--card:#fff;--tx:#1f2430;--mu:#667;--ac:#2f6fed;--ok:#1b8a4b;--no:#c93636;--bd:#dcdad2}
-@media(prefers-color-scheme:dark){:root{--bg:#171a21;--card:#222733;--tx:#eceef3;--mu:#9aa3b5;--ac:#6b9bff;--ok:#4cc582;--no:#ff7a7a;--bd:#363d4d}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.5 system-ui,sans-serif;display:flex;justify-content:center;padding:16px}
-.w{width:100%;max-width:560px}.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:22px;margin-top:12px}
-h1{font-size:22px;margin:8px 0 0}p{margin:6px 0;color:var(--mu)}button{font:inherit;border:0;border-radius:10px;padding:12px 18px;background:var(--ac);color:#fff;cursor:pointer;margin:4px 6px 4px 0}
-button.s{background:transparent;color:var(--tx);border:1px solid var(--bd)}input{font:inherit;font-size:24px;width:100%;padding:12px;border-radius:10px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);margin:12px 0}
-.q{font-size:26px;font-weight:600;margin:6px 0}.tag{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
-.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
-.f{margin-top:10px;padding:12px;border-radius:10px}.f.ok{background:rgba(40,160,90,.15);color:var(--ok)}.f.no{background:rgba(220,60,60,.13);color:var(--no)}.f small{display:block;color:var(--tx);margin-top:4px;font-size:16px}
-.ch{display:flex;gap:10px;flex-wrap:wrap}.ch button{flex:1}li{margin:4px 0}.hid{display:none}
-</style></head><body><div class="w"><h1>Grade 4 Multiplication Quiz</h1><p>Chapter 4, Days 1-2: basics, mental math and estimating</p>
-<div id="app"></div></div>
+/* Layout: a single "worksheet card" on graph paper; one question at a time, in book order */
+:root{
+  --paper:#f3f6fb; --grid:#dfe6f2; --card:#ffffff; --ink:#1b2a4a; --muted:#5b6886;
+  --accent:#2f5bd3; --accent-soft:#e3ebff; --mark:#f2a516;
+  --good:#1e8a55; --good-soft:#e1f4ea; --bad:#c43c3c; --bad-soft:#fbe6e6; --line:#d3dbea;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#111827; --grid:#1b2436; --card:#18213a; --ink:#e7ecf7; --muted:#9aa6c2;
+  --accent:#7fa2ff; --accent-soft:#24315a; --mark:#f6b93b;
+  --good:#4cc98a; --good-soft:#163a2a; --bad:#ff7b7b; --bad-soft:#3d1d22; --line:#2c3854; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111827; --grid:#1b2436; --card:#18213a; --ink:#e7ecf7; --muted:#9aa6c2;
+  --accent:#7fa2ff; --accent-soft:#24315a; --mark:#f6b93b;
+  --good:#4cc98a; --good-soft:#163a2a; --bad:#ff7b7b; --bad-soft:#3d1d22; --line:#2c3854; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;min-height:100vh;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.05;margin:0;text-wrap:balance}
+header h1 .x{color:var(--mark)}
+header p{margin:.35rem 0 0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 24px rgb(20 40 90 / .07)}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.btn{font:600 1rem var(--body);border:0;border-radius:12px;padding:.8rem 1.3rem;cursor:pointer;background:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn{color:#0f1830}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0f1830}}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.chip{font:500 .95rem var(--body);padding:.6rem 1rem;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.note{color:var(--muted);font-size:.92rem;margin:12px 0 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.track{height:8px;background:var(--accent-soft);border-radius:99px;overflow:hidden;margin-top:10px}
+.track span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tag{font-size:.75rem;font-weight:600;padding:.2rem .6rem;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.qnum{font-family:var(--display);font-weight:800;color:var(--mark);font-size:1.1rem;margin:16px 0 0}
+.q{font-size:1.25rem;font-weight:500;margin:4px 0 18px;font-variant-numeric:tabular-nums}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font:500 1.05rem var(--body);color:var(--ink);
+  background:transparent;border:2px solid var(--line);border-radius:12px;padding:.8rem 1rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:.85rem}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.type{display:flex;gap:10px;flex-wrap:wrap}
+.type input{flex:1 1 200px;min-width:0;font:600 1.3rem var(--body);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper);
+  border:2px solid var(--line);border-radius:12px;padding:.7rem 1rem}
+.type input:focus{outline:3px solid var(--mark);outline-offset:1px;border-color:var(--accent)}
+.type input.right{border-color:var(--good);background:var(--good-soft)}
+.type input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.hint{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:.98rem}
+.fb.ok{background:var(--good-soft)} .fb.no{background:var(--bad-soft)}
+.fb strong{display:block;margin-bottom:2px}
+.nav{display:flex;justify-content:flex-end;margin-top:18px}
+.score{font-family:var(--display);font-weight:800;font-size:3.6rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.split{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+.split div{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.split span{display:block;font-size:.8rem;color:var(--muted)}
+.split strong{font-size:1.2rem;font-variant-numeric:tabular-nums}
+.review{display:grid;gap:10px;margin-top:10px}
+.review article{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:0 10px 10px 0;padding:10px 14px;font-size:.95rem}
+.review p{margin:.2rem 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Chapter 4 <span class="x">×</span> Multiplication</h1>
+    <p>Test practice · All 43 questions from the study guide</p>
+  </header>
+
+  <section class="card" id="start">
+    <div class="eyebrow">Choose what to practise</div>
+    <div class="chips" role="group" aria-label="Questions">
+      <button class="chip" id="t-all" data-t="all" aria-pressed="true">All 43 questions</button>
+      <button class="chip" id="t-a" data-t="a" aria-pressed="false">Questions 1–17</button>
+      <button class="chip" id="t-b" data-t="b" aria-pressed="false">Questions 18–31</button>
+      <button class="chip" id="t-c" data-t="c" aria-pressed="false">Mixed review 32–43</button>
+    </div>
+    <p class="note">Questions come in the same order as the study guide, with the same numbers. Type the answer for most questions. Questions 39, 40 and 41 have choices. The working is shown after every question.</p>
+    <div class="row"><button class="btn" id="go">Start quiz</button></div>
+  </section>
+
+  <section class="card" id="quiz" hidden>
+    <div class="bar">
+      <span class="eyebrow" id="count">Question 1 of 43</span>
+      <span class="tag" id="topic"></span>
+    </div>
+    <div class="track"><span id="prog"></span></div>
+    <p class="qnum" id="qnum"></p>
+    <p class="q" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <form class="type" id="typed" hidden autocomplete="off">
+      <input id="ans" inputmode="numeric" placeholder="Type your answer" aria-label="Your answer">
+      <button class="btn" id="check" type="submit">Check</button>
+    </form>
+    <p class="hint" id="hint" hidden>Type the number only. Commas, $ and words like "minutes" are optional.</p>
+    <div class="fb" id="fb" hidden></div>
+    <div class="nav"><button class="btn" id="next" disabled>Next question</button></div>
+  </section>
+
+  <section class="card" id="results" hidden>
+    <div class="eyebrow">Your score</div>
+    <div class="score" id="score">0/43</div>
+    <p id="msg"></p>
+    <div class="split">
+      <div><span>Questions 1–17</span><strong id="s-a">–</strong></div>
+      <div><span>Questions 18–31</span><strong id="s-b">–</strong></div>
+      <div><span>Mixed review 32–43</span><strong id="s-c">–</strong></div>
+    </div>
+    <div id="revwrap"><div class="eyebrow">Go over these again</div><div class="review" id="review"></div></div>
+    <div class="row"><button class="btn" id="retry">Try again</button><button class="btn ghost" id="redo" hidden>Redo only the ones I missed</button><button class="btn ghost" id="home">Choose questions</button></div>
+  </section>
+</div>
+
 <script>
-const ALL=[{"t": "Guide Q1-4", "q": "4 \u00d7 6 = ?", "a": "24", "h": "Multiplication is adding equal groups. Any number \u00d7 0 = 0, any number \u00d7 1 = itself.", "o": null}, {"t": "Guide Q1-4", "q": "8 \u00d7 0 = ?", "a": "0", "h": "Multiplication is adding equal groups. Any number \u00d7 0 = 0, any number \u00d7 1 = itself.", "o": null}, {"t": "Guide Q1-4", "q": "7 \u00d7 1 = ?", "a": "7", "h": "Multiplication is adding equal groups. Any number \u00d7 0 = 0, any number \u00d7 1 = itself.", "o": null}, {"t": "Guide Q1-4", "q": "9 \u00d7 5 = ?", "a": "45", "h": "Multiplication is adding equal groups. Any number \u00d7 0 = 0, any number \u00d7 1 = itself.", "o": null}, {"t": "Guide Q5-9", "q": "52 \u00d7 4 = ?", "a": "208", "h": "Split the number, multiply each part, then add.", "o": null}, {"t": "Guide Q5-9", "q": "2,600 \u00d7 3 = ?", "a": "7800", "h": "Multiply the front digits, then put the zeros back (count the zeros carefully).", "o": null}, {"t": "Guide Q5-9", "q": "24,000 \u00d7 5 = ?", "a": "120000", "h": "Multiply the front digits, then put the zeros back (count the zeros carefully).", "o": null}, {"t": "Guide Q5-9", "q": "299 \u00d7 8 = ?", "a": "2392", "h": "Use a friendly number: round up (or down), multiply, then subtract (or add) the extra.", "o": null}, {"t": "Guide Q5-9", "q": "98 \u00d7 7 = ?", "a": "686", "h": "Use a friendly number: round up (or down), multiply, then subtract (or add) the extra.", "o": null}, {"t": "Guide Q10-13", "q": "Round 6,782 to the nearest hundred.", "a": "6800", "h": "Look at the digit to the right: 0-4 keep, 5-9 add 1. Then zeros after.", "o": null}, {"t": "Guide Q10-13", "q": "Estimate 6,782 \u00d7 5 using the rounded number from the last question.", "a": "34000", "h": "6,800 \u00d7 5 = 34,000", "o": null}, {"t": "Guide Q10-13", "q": "Round both numbers to the nearest ten, then multiply: 38 \u00d7 71.", "a": "2800", "h": "40 \u00d7 70 = 2,800", "o": null}, {"t": "Guide Q10-13", "q": "An estimate for 5,123 \u00d7 4 is 20,000. What number was used instead of 5,123?", "a": "5000", "h": "Missing number = estimate \u00f7 the number that stayed the same: 20,000 \u00f7 4", "o": null}, {"t": "Basics", "q": "6 \u00d7 7 = ?", "a": "42", "h": "Multiplication is adding equal groups. Any number \u00d7 0 = 0, any number \u00d7 1 = itself.", "o": null}, {"t": "Basics", "q": "9 \u00d7 0 = ?", "a": "0", "h": "Multiplication is adding equal groups. Any number \u00d7 0 = 0, any number \u00d7 1 = itself.", "o": null}, {"t": "Basics", "q": "12 \u00d7 1 = ?", "a": "12", "h": "Multiplication is adding equal groups. Any number \u00d7 0 = 0, any number \u00d7 1 = itself.", "o": null}, {"t": "Basics", "q": "8 \u00d7 6 = ?", "a": "48", "h": "Multiplication is adding equal groups. Any number \u00d7 0 = 0, any number \u00d7 1 = itself.", "o": null}, {"t": "Basics", "q": "9 \u00d7 9 = ?", "a": "81", "h": "Multiplication is adding equal groups. Any number \u00d7 0 = 0, any number \u00d7 1 = itself.", "o": null}, {"t": "Split method", "q": "34 \u00d7 3 = ?", "a": "102", "h": "30 \u00d7 3 = 90 and 4 \u00d7 3 = 12. Add them.", "o": null}, {"t": "Split method", "q": "62 \u00d7 4 = ?", "a": "248", "h": "60 \u00d7 4 = 240 and 2 \u00d7 4 = 8. Add them.", "o": null}, {"t": "Split method", "q": "53 \u00d7 5 = ?", "a": "265", "h": "50 \u00d7 5 = 250 and 3 \u00d7 5 = 15. Add them.", "o": null}, {"t": "Split method", "q": "47 \u00d7 6 = ?", "a": "282", "h": "40 \u00d7 6 = 240 and 7 \u00d7 6 = 42. Add them.", "o": null}, {"t": "Split method", "q": "75 \u00d7 4 = ?", "a": "300", "h": "70 \u00d7 4 = 280 and 5 \u00d7 4 = 20. Add them.", "o": null}, {"t": "Split method", "q": "28 \u00d7 5 = ?", "a": "140", "h": "20 \u00d7 5 = 100 and 8 \u00d7 5 = 40. Add them.", "o": null}, {"t": "Split method", "q": "64 \u00d7 7 = ?", "a": "448", "h": "60 \u00d7 7 = 420 and 4 \u00d7 7 = 28. Add them.", "o": null}, {"t": "Split method", "q": "91 \u00d7 8 = ?", "a": "728", "h": "90 \u00d7 8 = 720 and 1 \u00d7 8 = 8. Add them.", "o": null}, {"t": "Tens, hundreds, thousands", "q": "4,200 \u00d7 5 = ?", "a": "21000", "h": "Multiply the front digits, then put the zeros back (count the zeros carefully).", "o": null}, {"t": "Tens, hundreds, thousands", "q": "1,800 \u00d7 6 = ?", "a": "10800", "h": "Multiply the front digits, then put the zeros back (count the zeros carefully).", "o": null}, {"t": "Tens, hundreds, thousands", "q": "5,300 \u00d7 4 = ?", "a": "21200", "h": "Multiply the front digits, then put the zeros back (count the zeros carefully).", "o": null}, {"t": "Tens, hundreds, thousands", "q": "32,000 \u00d7 3 = ?", "a": "96000", "h": "Multiply the front digits, then put the zeros back (count the zeros carefully).", "o": null}, {"t": "Tens, hundreds, thousands", "q": "7,000 \u00d7 8 = ?", "a": "56000", "h": "Multiply the front digits, then put the zeros back (count the zeros carefully).", "o": null}, {"t": "Tens, hundreds, thousands", "q": "45,000 \u00d7 2 = ?", "a": "90000", "h": "Multiply the front digits, then put the zeros back (count the zeros carefully).", "o": null}, {"t": "Tens, hundreds, thousands", "q": "2,400 \u00d7 7 = ?", "a": "16800", "h": "Multiply the front digits, then put the zeros back (count the zeros carefully).", "o": null}, {"t": "Friendly number", "q": "199 \u00d7 5 = ?", "a": "995", "h": "Use 200 \u00d7 5 = 1000, then take away 1 \u00d7 5 = 5.", "o": null}, {"t": "Friendly number", "q": "399 \u00d7 6 = ?", "a": "2394", "h": "Use 400 \u00d7 6 = 2400, then take away 1 \u00d7 6 = 6.", "o": null}, {"t": "Friendly number", "q": "598 \u00d7 4 = ?", "a": "2392", "h": "Use 600 \u00d7 4 = 2400, then take away 2 \u00d7 4 = 8.", "o": null}, {"t": "Friendly number", "q": "99 \u00d7 8 = ?", "a": "792", "h": "Use 100 \u00d7 8 = 800, then take away 1 \u00d7 8 = 8.", "o": null}, {"t": "Friendly number", "q": "997 \u00d7 3 = ?", "a": "2991", "h": "Use 1000 \u00d7 3 = 3000, then take away 3 \u00d7 3 = 9.", "o": null}, {"t": "Friendly number", "q": "499 \u00d7 7 = ?", "a": "3493", "h": "Use 500 \u00d7 7 = 3500, then take away 1 \u00d7 7 = 7.", "o": null}, {"t": "Friendly number", "q": "198 \u00d7 6 = ?", "a": "1188", "h": "Use 200 \u00d7 6 = 1200, then take away 2 \u00d7 6 = 12.", "o": null}, {"t": "Rounding", "q": "Round 4,862 to the nearest hundred.", "a": "4900", "h": "Look at the digit to the right: 0-4 keep, 5-9 add 1. Then zeros after.", "o": null}, {"t": "Rounding", "q": "Round 7,351 to the nearest hundred.", "a": "7400", "h": "Look at the digit to the right: 0-4 keep, 5-9 add 1. Then zeros after.", "o": null}, {"t": "Rounding", "q": "Round 5,689 to the nearest thousand.", "a": "6000", "h": "Look at the digit to the right: 0-4 keep, 5-9 add 1. Then zeros after.", "o": null}, {"t": "Rounding", "q": "Round 3,449 to the nearest thousand.", "a": "3000", "h": "Look at the digit to the right: 0-4 keep, 5-9 add 1. Then zeros after.", "o": null}, {"t": "Rounding", "q": "Round 2,975 to the nearest hundred.", "a": "3000", "h": "Look at the digit to the right: 0-4 keep, 5-9 add 1. Then zeros after.", "o": null}, {"t": "Rounding", "q": "Round 8,506 to the nearest thousand.", "a": "9000", "h": "Look at the digit to the right: 0-4 keep, 5-9 add 1. Then zeros after.", "o": null}, {"t": "Estimating", "q": "Round to the nearest hundred, then estimate 5,812 \u00d7 4.", "a": "23200", "h": "5,800 \u00d7 4 = 23,200", "o": null}, {"t": "Estimating", "q": "Round to the nearest hundred, then estimate 7,296 \u00d7 3.", "a": "21900", "h": "7,300 \u00d7 3 = 21,900", "o": null}, {"t": "Estimating", "q": "Round to the nearest hundred, then estimate 4,631 \u00d7 6.", "a": "27600", "h": "4,600 \u00d7 6 = 27,600", "o": null}, {"t": "Estimating", "q": "Round to the nearest hundred, then estimate 3,148 \u00d7 7.", "a": "21700", "h": "3,100 \u00d7 7 = 21,700", "o": null}, {"t": "Estimating", "q": "Round both numbers to the nearest ten, then multiply: 52 \u00d7 39.", "a": "2000", "h": "50 \u00d7 40 = 2,000", "o": null}, {"t": "Estimating", "q": "Round both numbers to the nearest ten, then multiply: 68 \u00d7 43.", "a": "2800", "h": "70 \u00d7 40 = 2,800", "o": null}, {"t": "Estimating", "q": "Round both numbers to the nearest ten, then multiply: 27 \u00d7 81.", "a": "2400", "h": "30 \u00d7 80 = 2,400", "o": null}, {"t": "High or low?", "q": "4,316 \u00d7 3 is estimated as 4,300 \u00d7 3. Is the estimate too high or too low?", "a": "too low", "h": "4,300 is less than 4,316, so the estimate is low.", "o": ["too high", "too low"]}, {"t": "High or low?", "q": "5,780 \u00d7 4 is estimated as 5,800 \u00d7 4. Is the estimate too high or too low?", "a": "too high", "h": "5,800 is greater than 5,780, so the estimate is high.", "o": ["too high", "too low"]}, {"t": "High or low?", "q": "2,950 \u00d7 6 is estimated as 3,000 \u00d7 6. Is the estimate too high or too low?", "a": "too high", "h": "3,000 is greater than 2,950, so the estimate is high.", "o": ["too high", "too low"]}, {"t": "High or low?", "q": "7,240 \u00d7 5 is estimated as 7,200 \u00d7 5. Is the estimate too high or too low?", "a": "too low", "h": "7,200 is less than 7,240, so the estimate is low.", "o": ["too high", "too low"]}, {"t": "Missing number", "q": "An estimate for 6,310 \u00d7 3 is 18,900. What number was used instead of 6,310?", "a": "6300", "h": "Divide the estimate by 3: 18,900 \u00f7 3.", "o": null}, {"t": "Missing number", "q": "An estimate for 4,780 \u00d7 5 is 24,000. What number was used instead of 4,780?", "a": "4800", "h": "Divide the estimate by 5: 24,000 \u00f7 5.", "o": null}, {"t": "Missing number", "q": "An estimate for 8,205 \u00d7 4 is 32,000. What number was used instead of 8,205?", "a": "8000", "h": "Divide the estimate by 4: 32,000 \u00f7 4.", "o": null}, {"t": "Missing number", "q": "An estimate for 3,920 \u00d7 6 is 24,000. What number was used instead of 3,920?", "a": "4000", "h": "Divide the estimate by 6: 24,000 \u00f7 6.", "o": null}, {"t": "Missing number", "q": "An estimate for 7,150 \u00d7 2 is 14,000. What number was used instead of 7,150?", "a": "7000", "h": "Divide the estimate by 2: 14,000 \u00f7 2.", "o": null}, {"t": "Missing number", "q": "An estimate for 5,040 \u00d7 9 is 45,000. What number was used instead of 5,040?", "a": "5000", "h": "Divide the estimate by 9: 45,000 \u00f7 9.", "o": null}],NG=13;let Q=[],i=0,sc=0,miss=[],done=false;
-const $=s=>document.querySelector(s),app=$("#app");
-const norm=s=>s.toLowerCase().replace(/[,\s$]/g,"");
-function menu(){app.innerHTML=`<div class="c"><p>Type each answer and press Enter. Wrong answers show the method, and you can retry them at the end.</p>
-<button onclick="go(0)">All ${ALL.length} questions</button><button class="s" onclick="go(1)">Guide Q1-13 (${NG})</button><button class="s" onclick="go(2)">50 extra questions</button>
-<p><label><input type="checkbox" id="sh" style="width:auto;margin:0 6px 0 0;vertical-align:middle">Shuffle order</label></p></div>`}
-function go(m){Q=m==1?ALL.slice(0,NG):m==2?ALL.slice(NG):ALL.slice();if($("#sh").checked)Q.sort(()=>Math.random()-.5);start()}
-function start(){i=0;sc=0;miss=[];show()}
-function show(){const q=Q[i];done=false;
-app.innerHTML=`<div class="c"><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p>Question ${i+1} of ${Q.length} · Score ${sc}</p><div class="tag">${q.t}</div><div class="q">${q.q}</div>
-${q.o?`<div class="ch">${q.o.map(o=>`<button class="s" onclick="chk('${o}')">${o}</button>`).join("")}</div>`:`<input id="in" inputmode="numeric" autocomplete="off" placeholder="Your answer"><button onclick="chk()">Check</button>`}
-<div id="fb"></div><button id="nx" class="hid" onclick="nxt()">Next</button></div>`;
-const inp=$("#in");if(inp){inp.focus();inp.onkeydown=e=>{if(e.key=="Enter")done?nxt():chk()}}}
-function chk(v){if(done)return;const q=Q[i];const u=v??$("#in").value;if(!norm(u))return;done=true;
-const ok=norm(u)==norm(q.a);if(ok)sc++;else miss.push(q);
-const shown=q.o?q.a:Number(q.a).toLocaleString();
-$("#fb").innerHTML=`<div class="f ${ok?"ok":"no"}">${ok?"Correct!":"Not quite. The answer is "+shown+"."}<small>${q.h}</small></div>`;
-$("#nx").classList.remove("hid");$("#nx").textContent=i==Q.length-1?"See results":"Next";$("#nx").focus();if($("#in"))$("#in").readOnly=true}
-function nxt(){i++;i<Q.length?show():end()}
-function end(){const p=Math.round(sc/Q.length*100);
-app.innerHTML=`<div class="c"><div class="q">${sc} / ${Q.length} (${p}%)</div><p>${p>=90?"Excellent, test ready!":p>=70?"Good. Review the ones below and try again.":"Keep practising. Read the methods and retry."}</p>
-${miss.length?`<p>Missed:</p><ul>${miss.map(q=>`<li>${q.q} <b>${q.o?q.a:Number(q.a).toLocaleString()}</b></li>`).join("")}</ul><button onclick="Q=miss.slice();start()">Retry missed (${miss.length})</button>`:""}
-<button class="s" onclick="menu()">Back to menu</button></div>`}
-menu();
-</script></body></html>
+const SEC={1:"Start with the basics",2:"Multiply in your head",3:"Find an answer that is close",4:"Multiplying by one digit",5:"Multiples of 10",6:"Multiplying by two digits",7:"Word problems",8:"Multi-step word problems",9:"Mixed review"};
+// [book number, section, question, correct (from answer key), [wrong options], working]
+const QS=[
+[1,1,"4 × 6 = ?","24",["20","28","46"],"4 groups of 6: 6 + 6 + 6 + 6 = 24."],
+[2,1,"8 × 0 = ?","0",["8","80","1"],"Any number × 0 = 0."],
+[3,1,"7 × 1 = ?","7",["1","8","71"],"Any number × 1 = that number. 7 × 1 = 7."],
+[4,1,"9 × 5 = ?","45",["40","54","14"],"9 × 5 = 45 (count in fives nine times: 5, 10, 15 … 45)."],
+[5,2,"52 × 4 = ?","208",["2,008","218","198"],"Split 52 into 50 and 2. 50 × 4 = 200 and 2 × 4 = 8. 200 + 8 = 208."],
+[6,2,"2,600 × 3 = ?","7,800",["780","78,000","6,800"],"2,600 is 26 hundreds. 26 × 3 = 78, so 78 hundreds = 7,800."],
+[7,2,"24,000 × 5 = ?","120,000",["12,000","1,200,000","100,000"],"24,000 is 24 thousands. 24 × 5 = 120, so 120 thousands = 120,000."],
+[8,2,"299 × 8 = ?","2,392",["2,400","2,408","2,312"],"Think of 299 as 300 − 1. 300 × 8 = 2,400. Subtract 1 × 8 = 8. 2,400 − 8 = 2,392."],
+[9,2,"98 × 7 = ?","686",["700","693","714"],"Think of 98 as 100 − 2. 100 × 7 = 700. Subtract 2 × 7 = 14. 700 − 14 = 686."],
+[10,3,"Round 6,782 to the nearest hundred.","6,800",["6,700","7,000","6,780"],"Look at the tens digit: 8. It is 5 or more, so the 7 hundreds goes up to 8. 6,782 → 6,800."],
+[11,3,"Estimate 6,782 × 5 using that rounded number.","34,000",["33,500","35,000","30,000"],"6,782 rounds to 6,800. 6,800 × 5 = 34,000."],
+[12,3,"Round both numbers to the nearest ten. Then multiply: 38 × 71.","2,800",["2,100","3,200","2,698"],"38 → 40 and 71 → 70. 40 × 70 = 2,800. (2,698 is the exact answer, not the estimate.)"],
+[13,3,"An estimate for 5,123 × 4 is 20,000. What number was used instead of 5,123?","5,000",["5,100","4,000","80,000"],"Missing number = estimate ÷ the number that stayed the same. 20,000 ÷ 4 = 5,000."],
+[14,4,"324 × 3 = ?","972",["962","1,072","9,612"],"Ones: 4 × 3 = 12, write 2 carry 1. Tens: 2 × 3 + 1 = 7. Hundreds: 3 × 3 = 9. Answer: 972."],
+[15,4,"2,507 × 4 = ?","10,028",["10,008","1,028","8,028"],"7 × 4 = 28, write 8 carry 2. 0 × 4 + 2 = 2. 5 × 4 = 20, write 0 carry 2. 2 × 4 + 2 = 10. Answer: 10,028. Never skip the zero."],
+[16,4,"8,936 × 7 = ?","62,552",["56,552","62,542","63,552"],"6 × 7 = 42, write 2 carry 4. 3 × 7 + 4 = 25, write 5 carry 2. 9 × 7 + 2 = 65, write 5 carry 6. 8 × 7 + 6 = 62. Answer: 62,552."],
+[17,4,"23,618 × 5 = ?","118,090",["108,090","118,080","117,090"],"8 × 5 = 40, write 0 carry 4. 1 × 5 + 4 = 9. 6 × 5 = 30, write 0 carry 3. 3 × 5 + 3 = 18, write 8 carry 1. 2 × 5 + 1 = 11. Answer: 118,090."],
+[18,5,"43 × 20 = ?","860",["86","8,600","830"],"Break 20 into 2 × 10. 43 × 2 = 86. 86 × 10 = 860."],
+[19,5,"600 × 50 = ?","30,000",["3,000","300,000","35,000"],"6 × 5 = 30. There are three zeros at the ends altogether, so 30 × 1,000 = 30,000."],
+[20,5,"381 × 70 = ?","26,670",["2,667","21,670","266,700"],"381 × 7 = 2,667. Then 2,667 × 10 = 26,670."],
+[21,5,"16 hours = how many minutes?","960 minutes",["96 minutes","1,600 minutes","900 minutes"],"1 hour = 60 minutes, so multiply by 60. 16 × 60 = 960 minutes."],
+[22,5,"2 hours = how many seconds?","7,200 seconds",["120 seconds","3,600 seconds","720 seconds"],"Multiply by 60 twice. 2 × 60 = 120 minutes. 120 × 60 = 7,200 seconds."],
+[23,6,"23 × 14 = ?","322",["115","312","332"],"23 × 4 = 92. 23 × 10 = 230. Add the partial products: 92 + 230 = 322."],
+[24,6,"68 × 37 = ?","2,516",["680","2,416","2,526"],"68 × 7 = 476. 68 × 30 = 2,040. Add: 476 + 2,040 = 2,516. Remember the zero in the second row."],
+[25,6,"516 × 42 = ?","21,672",["3,096","21,572","20,672"],"516 × 2 = 1,032. 516 × 40 = 20,640. Add: 1,032 + 20,640 = 21,672."],
+[26,7,"Six bags hold 145 beads each. How many beads?","870 beads",["640 beads","880 beads","151 beads"],"145 × 6: 5 × 6 = 30, write 0 carry 3. 4 × 6 + 3 = 27, write 7 carry 2. 1 × 6 + 2 = 8. Answer: 870 beads."],
+[27,7,"A shop has 125 red pens and 4 times as many blue pens. How many pens altogether?","625 pens",["500 pens","129 pens","725 pens"],"Blue pens: 125 × 4 = 500. Altogether: 500 + 125 = 625 pens."],
+[28,8,"A museum sells 145 adult tickets at $24 and 86 child tickets at $15. How much money did the museum get in all?","$4,770",["$3,480","$1,290","$4,670"],"Adults: 145 × 24 = $3,480. Children: 86 × 15 = $1,290. Total: 3,480 + 1,290 = $4,770."],
+[29,8,"A machine labels 124 bottles per minute. How many bottles do 5 machines label in 8 minutes?","4,960 bottles",["620 bottles","992 bottles","4,860 bottles"],"5 machines in 1 minute: 124 × 5 = 620. In 8 minutes: 620 × 8 = 4,960 bottles."],
+[30,8,"A bakery makes 725 rolls and 315 muffins daily. How many rolls and muffins will the bakery make in 14 days?","14,560 items",["1,040 items","10,150 items","14,460 items"],"Daily total: 725 + 315 = 1,040. In 14 days: 1,040 × 14 = 14,560 items."],
+[31,8,"Sam saves $180 in January, twice that in February, and five times February's amount during the rest of the year. How much more does Sam save during the rest of the year than in January and February combined?","$1,260",["$1,800","$540","$1,620"],"February: 180 × 2 = $360. Rest of year: 360 × 5 = $1,800. January + February: 180 + 360 = $540. Difference: 1,800 − 540 = $1,260."],
+[32,9,"18,000 × 4 = ?","72,000",["7,200","720,000","70,000"],"18 thousands × 4 = 72 thousands = 72,000."],
+[33,9,"999 × 6 = ? (mental math)","5,994",["6,000","6,006","5,990"],"Think of 999 as 1,000 − 1. 1,000 × 6 = 6,000. Subtract 1 × 6 = 6. Answer: 5,994."],
+[34,9,"500 × 80 = ?","40,000",["4,000","400,000","45,000"],"5 × 8 = 40. Three zeros at the ends altogether: 40 × 1,000 = 40,000."],
+[35,9,"14,306 × 7 = ?","100,142",["100,102","100,242","98,142"],"6 × 7 = 42, write 2 carry 4. 0 × 7 + 4 = 4. 3 × 7 = 21, write 1 carry 2. 4 × 7 + 2 = 30, write 0 carry 3. 1 × 7 + 3 = 10. Answer: 100,142."],
+[36,9,"746 × 83 = ?","61,918",["8,206","61,818","60,918"],"746 × 3 = 2,238. 746 × 80 = 59,680. Add: 2,238 + 59,680 = 61,918."],
+[37,9,"27 × 94 = ?","2,538",["351","2,438","2,548"],"27 × 4 = 108. 27 × 90 = 2,430. Add: 108 + 2,430 = 2,538."],
+[38,9,"4,200 × 9 = ? (mental math)","37,800",["3,780","378,000","36,800"],"42 hundreds × 9 = 378 hundreds = 37,800."],
+[39,9,"For 3,412 × 5, one estimate is 17,000 and another is 17,500. What number was used instead of 3,412 in each estimate? Which estimate is closer?","3,400 and 3,500; 17,000 is closer",["3,400 and 3,500; 17,500 is closer","3,000 and 3,500; 17,000 is closer","3,400 and 3,500; both are equally close"],"17,000 ÷ 5 = 3,400 and 17,500 ÷ 5 = 3,500. The exact product is 17,060, so 17,000 is closer."],
+[40,9,"Choose the correct product for 426 × 32 without exact calculation.","13,632",["1,632","13,630","136,320"],"Estimate: 400 × 30 = 12,000, so the answer is in the ten-thousands. Ones digit: 6 × 2 = 12, so it ends in 2. Only 13,632 fits."],
+[41,9,"Compare using estimation: 8,120 × 4 ___ 897 × 12","&gt;",["&lt;","=","You cannot tell without working out exact answers"],"8,120 × 4 ≈ 8,000 × 4 = 32,000. 897 × 12 ≈ 900 × 10 to 900 × 12, about 9,000 to 11,000. So the first is greater: >."],
+[42,9,"A bus ticket costs $217. What do 8 tickets cost?","$1,736",["$1,686","$1,836","$225"],"217 × 8: 7 × 8 = 56, write 6 carry 5. 1 × 8 + 5 = 13, write 3 carry 1. 2 × 8 + 1 = 17. Answer: $1,736."],
+[43,9,"A desk costs $185. A cabinet costs 4 times as much. Find the cost of 3 desks and one cabinet.","$1,295",["$925","$555","$1,480"],"3 desks: 185 × 3 = $555. Cabinet: 185 × 4 = $740. Total: 555 + 740 = $1,295."]
+];
+// decode the two HTML entities used for comparison signs
+QS.forEach(q=>{const d=s=>s.replace("&gt;",">").replace("&lt;","<");q[3]=d(q[3]);q[4]=q[4].map(d)});
+
+const MC=[39,40,41]; // these keep answer choices; all others are typed
+const GROUP=n=>n<=17?"a":n<=31?"b":"c";
+const $=id=>document.getElementById(id);
+let pick="all", list=[], i=0, score=0, missed=[], answered=false;
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const pool=()=>QS.filter(q=>pick==="all"||GROUP(q[0])===pick);
+
+document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+  pick=c.dataset.t;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c))});
+
+function begin(qs){
+  list=qs.map(q=>({n:q[0],s:q[1],q:q[2],a:q[3],mc:MC.includes(q[0]),opts:shuffle([q[3],...q[4]]),ex:q[5]}));
+  i=0;score=0;missed=[];
+  $("start").hidden=true;$("results").hidden=true;$("quiz").hidden=false;show();
+}
+$("go").onclick=()=>begin(pool());
+
+function show(){
+  const q=list[i];answered=false;
+  $("count").textContent=`Question ${i+1} of ${list.length}`;
+  $("prog").style.width=(i/list.length*100)+"%";
+  $("topic").textContent=SEC[q.s];
+  $("qnum").textContent="Question "+q.n;
+  $("qtext").textContent=q.q;
+  $("fb").hidden=true;$("next").disabled=true;
+  $("next").textContent=i===list.length-1?"See my score":"Next question";
+  const box=$("opts");box.innerHTML="";
+  box.hidden=!q.mc;$("typed").hidden=q.mc;$("hint").hidden=q.mc;
+  const inp=$("ans");inp.value="";inp.disabled=false;inp.className="";$("check").disabled=false;
+  if(!q.mc){inp.focus();return}
+  q.opts.forEach((o,k)=>{
+    const b=document.createElement("button");b.className="opt";b.id="opt-"+k;
+    b.innerHTML=`<b>${"ABCD"[k]}</b><span></span>`;b.querySelector("span").textContent=o;
+    b.onclick=()=>choose(b,o);box.appendChild(b);
+  });
+}
+const digits=s=>s.replace(/[^0-9]/g,"").replace(/^0+(?=\d)/,"");
+$("typed").onsubmit=e=>{
+  e.preventDefault();if(answered)return;
+  const inp=$("ans"),v=inp.value.trim();
+  if(!digits(v)){inp.focus();return}
+  const q=list[i],ok=digits(v)===digits(q.a);
+  inp.disabled=true;$("check").disabled=true;inp.className=ok?"right":"wrong";
+  mark(ok,v);
+};
+function choose(btn,o){
+  if(answered)return;
+  const q=list[i],ok=o===q.a;
+  document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(b.querySelector("span").textContent===q.a)b.classList.add("right")});
+  if(!ok)btn.classList.add("wrong");
+  mark(ok,o);
+}
+function mark(ok,given){
+  answered=true;const q=list[i];
+  if(!ok)missed.push({...q,chose:given});else score++;
+  q.ok=ok;
+  const fb=$("fb");fb.hidden=false;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML="<strong></strong><span></span>";
+  fb.querySelector("strong").textContent=ok?"Correct!":"Not quite. The answer is "+q.a+".";
+  fb.querySelector("span").textContent=q.ex;
+  $("next").disabled=false;$("next").focus();
+}
+$("next").onclick=()=>{if(i<list.length-1){i++;show()}else finish()};
+
+function finish(){
+  $("quiz").hidden=true;$("results").hidden=false;
+  $("score").textContent=`${score}/${list.length}`;
+  const pct=score/list.length;
+  $("msg").textContent=pct===1?"Perfect score. You are ready for the test!":pct>=.8?"Great work. Look over the few you missed.":pct>=.6?"Good effort. Read the working below and try again.":"Keep practising. Read each explanation, then try again.";
+  for(const g of ["a","b","c"]){const s=list.filter(q=>GROUP(q.n)===g);$("s-"+g).textContent=s.length?`${s.filter(q=>q.ok).length} / ${s.length}`:"Not included"}
+  const r=$("review");r.innerHTML="";
+  $("revwrap").hidden=!missed.length;$("redo").hidden=!missed.length;
+  missed.forEach(m=>{const a=document.createElement("article");
+    a.innerHTML="<p><strong></strong></p><p></p><p></p>";
+    const p=a.querySelectorAll("p");p[0].firstChild.textContent=`Question ${m.n}: ${m.q}`;
+    p[1].textContent=`You ${m.mc?"chose":"wrote"} ${m.chose}. Correct answer: ${m.a}.`;p[2].textContent=m.ex;r.appendChild(a)});
+}
+$("retry").onclick=()=>begin(pool());
+$("redo").onclick=()=>begin(missed.map(m=>QS.find(q=>q[0]===m.n)));
+$("home").onclick=()=>{$("results").hidden=true;$("start").hidden=false};
+</script>
