@@ -32,6 +32,7 @@ button:focus-visible{outline:4px solid #3b6fe0;outline-offset:2px}
 .stars{font-size:2.6rem;text-align:center;letter-spacing:4px}
 .score{font-size:3rem;font-weight:800;text-align:center}
 .hide{display:none}
+.go{display:block;margin:12px auto 0;width:100%;max-width:300px}
 .center{text-align:center}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -41,9 +42,12 @@ button:focus-visible{outline:4px solid #3b6fe0;outline-offset:2px}
  <section id="start" class="card center">
   <div class="emoji">📚</div>
   <h1>Reading Quiz</h1>
-  <p>80 questions about letters, sounds, rhymes, words, opposites and same-meaning words.</p>
+  <p>150 questions: sounds, rhymes, spelling, opposites, synonyms and more. Questions are mixed each time.</p>
   <p>Tap 🔊 to hear a question read out loud.</p>
-  <button class="big" id="go">Start</button>
+  <p><b>Pick a round:</b></p>
+  <button class="big go" data-n="20">Quick · 20</button>
+  <button class="big go" data-n="50">Medium · 50</button>
+  <button class="big go" data-n="150">All · 150</button>
  </section>
 
  <section id="quiz" class="card hide">
@@ -123,7 +127,6 @@ const Q=[
 ["🎩","Sam has a red hat. What color is the hat?",["blue","red","green"],1],
 ["🏞️","The dog ran to the park. Who ran?",["the cat","the bird","the dog"],2],
 ["🪨","Tom sat on a big rock. Where did Tom sit?",["in a car","on a rock","on a bed"],1],
-["🍪","Mia ate a snack. What did Mia eat?",["a snack","a hat","a bus"],0],
 ["🧊","The sun is hot. The ice is cold. What is cold?",["the sun","fire","the ice"],2],
 ["🌼","Bee is on a flower. Where is Bee?",["in a tree","on a flower","on a hat"],1],
 // Antonyms (opposites)
@@ -157,7 +160,86 @@ const Q=[
 ["🤝","Which word means the same as smart?",["silly","clever","start"],1],
 ["🤝","Which word means the same as home?",["horse","hole","house"],2],
 ["🤝","Which word means the same as look?",["see","sit","lock"],0],
-["🤝","Which word means the same as yell?",["shell","shout","tell"],1]
+["🤝","Which word means the same as yell?",["shell","shout","tell"],1],
+// Plurals
+["🐱","One cat, two ___",["cats","cat","cates"],0],
+["🐶","One dog, two ___",["dog","dogs","doges"],1],
+["🐔","One hen, three ___",["hen","henes","hens"],2],
+["☕","One cup, two ___",["cups","cup","cupes"],0],
+["📦","One box, two ___",["boxs","boxes","box"],1],
+["🚌","One bus, two ___",["bus","buss","buses"],2],
+["🍽️","One dish, two ___",["dishes","dishs","dish"],0],
+["🖊️","One pen, two ___",["pen","pens","penes"],1],
+["🛏️","One bed, two ___",["bed","bedes","beds"],2],
+["🎂","One cake, two ___",["cakes","cake","cakees"],0],
+// Digraphs
+["🐑","Sheep starts with…",["ch","sh","th"],1],
+["🧀","Cheese starts with…",["ch","sh","wh"],0],
+["👍","Thumb starts with…",["wh","ch","th"],2],
+["🐳","Whale starts with…",["wh","sh","th"],0],
+["🐚","Shell starts with…",["sh","ch","th"],0],
+["🐔","Chicken starts with…",["sh","ch","wh"],1],
+["🚿","Shower starts with…",["th","ch","sh"],2],
+["3️⃣","Three starts with…",["th","sh","wh"],0],
+["🪑","Chair starts with…",["sh","th","ch"],2],
+["🛞","Wheel starts with…",["wh","ch","th"],0],
+// Long vowels
+["🅰️","Which word has a long a sound (like “say A”)?",["cat","cake","cap"],1],
+["🪁","Which word has a long i sound?",["kit","kid","kite"],2],
+["🦴","Which word has a long o sound?",["bone","box","bog"],0],
+["🧊","Which word has a long u sound?",["cub","cube","cut"],1],
+["🐝","Which word has a long e sound?",["bed","bet","bee"],2],
+["🦸","cap + e makes…",["cape","cop","cup"],0],
+["🤞","hop + e makes…",["hip","hope","hoop"],1],
+["🪁","kit + e makes…",["kick","kit","kite"],2],
+// Compound words
+["🌻","sun + flower =",["sunflower","sunflour","sunfly"],0],
+["🌈","rain + bow =",["raincoat","rainbow","bowrain"],1],
+["🧁","cup + cake =",["cakecap","cupcap","cupcake"],2],
+["🦋","butter + fly =",["butterfly","flybutter","butterbee"],0],
+["🏈","foot + ball =",["ballfoot","football","footbell"],1],
+["⭐","star + fish =",["fishstar","starship","starfish"],2],
+// Sentences
+["❓","Where is my cat___",["?",".","!"],0],
+["✏️","I see a dog___",["?",".","!"],1],
+["😲","Wow, that is big___",[".","?","!"],2],
+["❓","What is your name___",["?",".","!"],0],
+["🔠","Which sentence is written right?",["the dog ran.","The dog ran.","the Dog ran."],1],
+["🔠","Which sentence is written right?",["We like to play.","we like to play.","we Like to play."],0],
+// Sorting
+["🐄","Which one is an animal?",["cap","cup","cow"],2],
+["🍌","Which one is a fruit?",["bus","banana","boat"],1],
+["🟩","Which one is a color?",["green","grass","glass"],0],
+["✋","Which one is a body part?",["hat","hen","hand"],2],
+["🤔","Which one does not belong? cat, dog, hen, bed",["cat","bed","hen"],1],
+["🤔","Which one does not belong? red, blue, pig, green",["blue","green","pig"],2],
+["🤔","Which one does not belong? apple, banana, shoe, grape",["shoe","grape","apple"],0],
+["👒","Which one can you wear?",["hot","ham","hat"],2],
+// Words
+["🏃","Which word tells what you do?",["run","red","rug"],0],
+["🍽️","Which word tells what you do?",["egg","eat","ear"],1],
+["🎤","Which word tells what you do?",["ring","song","sing"],2],
+["🏊","Which word tells what you do?",["swim","sand","sun"],0],
+["🦘","Which word tells what you do?",["jam","jump","jug"],1],
+["📖","Which word tells what you do?",["red","road","read"],2],
+["👩","Which word names a person?",["mom","mop","map"],0],
+["🌳","Which word names a place?",["pink","park","pack"],1],
+// Understanding
+["🐕","Ben has a pup. The pup is brown. What color is the pup?",["black","white","brown"],2],
+["🧥","It is cold. Kim puts on a coat. Why?",["She is cold.","She is hot.","She is sad."],0],
+["🚗","Dad drives to work. How does Dad get to work?",["by boat","by car","by plane"],1],
+["🥚","The hen sat on eggs. What did the hen sit on?",["a hat","a bed","eggs"],2],
+["🐈","Lin has a cat and a dog. What pets does Lin have?",["a cat and a dog","a fish and a bird","a pig and a cow"],0],
+["🌙","Jo went to bed when it was dark. When did Jo go to bed?",["in the morning","at night","at lunch"],1],
+["🌅","The sun came up. Is it morning or night?",["night","evening","morning"],2],
+["😢","Pam fell down and cried. How does Pam feel?",["sad","glad","happy"],0],
+// Spelling
+["🐸","Which word is spelled right?",["frgo","frog","forg"],1],
+["🌧️","Which word is spelled right?",["rane","ran","rain"],2],
+["🐟","Which word is spelled right?",["fish","fsih","fich"],0],
+["🏠","Which word is spelled right?",["hous","house","howse"],1],
+["🌙","Which word is spelled right?",["mon","mune","moon"],2],
+["🚂","Which word is spelled right?",["train","tran","trane"],0]
 ];
 
 const $=id=>document.getElementById(id);
@@ -173,18 +255,18 @@ function spoken(q){
   return q[1].replace(/_+/g,"blank").replace(/…/g,"").replace(/^(\w+) starts with/,"What letter does $1 start with?").replace(/^(\w+) ends with/,"What letter does $1 end with?");
 }
 
-function start(){i=0;score=0;order=shuffle(Q.map((_,k)=>k));show("quiz");render()}
+function start(n){i=0;score=0;order=shuffle(Q.map((_,k)=>k)).slice(0,n);show("quiz");render()}
 
 function render(){
   const q=Q[order[i]];
-  $("num").textContent="Question "+(i+1)+" of "+Q.length;
+  $("num").textContent="Question "+(i+1)+" of "+order.length;
   $("sc").textContent="⭐ "+score;
-  $("pg").style.width=(i/Q.length*100)+"%";
+  $("pg").style.width=(i/order.length*100)+"%";
   $("em").textContent=q[0];
   $("qt").textContent=q[1];
   $("fb").textContent="";
   $("nx").classList.add("hide");
-  $("nx").textContent=i===Q.length-1?"See my score":"Next";
+  $("nx").textContent=i===order.length-1?"See my score":"Next";
   const box=$("op");box.innerHTML="";
   shuffle(q[2].map((t,k)=>[t,k])).forEach(([t,k])=>{
     const b=document.createElement("button");
@@ -205,15 +287,15 @@ function pick(btn,ok){
 
 function finish(){
   show("end");
-  const n=score,stars=n>=72?5:n>=56?4:n>=40?3:n>=24?2:1;
+  const n=score,t=order.length,p=n/t,stars=p>=.9?5:p>=.7?4:p>=.5?3:p>=.3?2:1;
   $("st").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
-  $("fs").textContent=n+" / "+Q.length;
-  $("msg").textContent=n>=72?"Amazing reader! 🏆":n>=56?"Super reading! 🌟":n>=40?"Good work! Keep going! 📖":"Nice try! Practice makes you stronger. 💪";
+  $("fs").textContent=n+" / "+t;
+  $("msg").textContent=p>=.9?"Amazing reader! 🏆":p>=.7?"Super reading! 🌟":p>=.5?"Good work! Keep going! 📖":"Nice try! Practice makes you stronger. 💪";
 }
 
-$("go").onclick=start;
-$("again").onclick=start;
-$("nx").onclick=()=>{i++;i<Q.length?render():finish()};
+document.querySelectorAll(".go").forEach(b=>b.onclick=()=>start(+b.dataset.n));
+$("again").onclick=()=>show("start");
+$("nx").onclick=()=>{i++;i<order.length?render():finish()};
 $("say").onclick=()=>speak(spoken(Q[order[i]]));
 </script>
 </body>
