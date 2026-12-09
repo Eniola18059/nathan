@@ -1,218 +1,220 @@
-<title>Chapter 4 Worked Solutions</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Lexend:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Quiz – Grade 1</title>
 <style>
-/* Layout: a long worked-solutions notebook on graph paper; sticky section chips; one card per book question, numbered steps inside */
-:root{
-  --paper:#f3f6fb; --grid:#dfe6f2; --card:#ffffff; --ink:#1b2a4a; --muted:#5b6886;
-  --accent:#2f5bd3; --accent-soft:#e3ebff; --mark:#f2a516; --mark-soft:#fdf0d4;
-  --good:#1e8a55; --good-soft:#e1f4ea; --line:#d3dbea;
-  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
-  --body:"Lexend","Segoe UI",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#111827; --grid:#1b2436; --card:#18213a; --ink:#e7ecf7; --muted:#9aa6c2;
-  --accent:#7fa2ff; --accent-soft:#24315a; --mark:#f6b93b; --mark-soft:#3a2f17;
-  --good:#4cc98a; --good-soft:#163a2a; --line:#2c3854; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#111827; --grid:#1b2436; --card:#18213a; --ink:#e7ecf7; --muted:#9aa6c2;
-  --accent:#7fa2ff; --accent-soft:#24315a; --mark:#f6b93b; --mark-soft:#3a2f17;
-  --good:#4cc98a; --good-soft:#163a2a; --line:#2c3854; color-scheme:dark}
+:root{--ink:#26324d;--sky:#d8ecff;--card:#fffdf6;--sun:#ffc83d;--ok:#2f9e5b;--okbg:#d9f4e3;--no:#d6453d;--nobg:#fde0dd;--line:#b9d3ee}
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:24px 24px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 60px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
-.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-header h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,6vw,2.7rem);line-height:1.05;margin:0;text-wrap:balance}
-header h1 .x{color:var(--mark)}
-header p{margin:.4rem 0 0;color:var(--muted);max-width:62ch}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line)}
-nav .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
-nav a{flex:none;font:500 .85rem var(--body);text-decoration:none;color:var(--ink);border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .8rem}
-nav a:hover,nav a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
-.sec{scroll-margin-top:70px;display:flex;flex-direction:column;gap:14px}
-.sec h2{font-family:var(--display);font-weight:800;font-size:1.6rem;margin:18px 0 0;line-height:1.1}
-.sec h2 small{display:block;font:600 .75rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.idea{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:.95rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 6px 24px rgb(20 40 90 / .06);scroll-margin-top:70px;min-width:0}
-.qn{font-family:var(--display);font-weight:800;color:var(--mark);font-size:1.05rem;margin:0}
-.q{font-size:1.2rem;font-weight:600;margin:2px 0 14px;font-variant-numeric:tabular-nums;text-wrap:pretty}
-ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
-ol.steps>li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
-ol.steps>li::before{content:counter(s);width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.85rem;margin-top:1px}
-ol.steps>li>div{min-width:0}
-ol.steps>li.wide::before{visibility:hidden}
-ul.sub{margin:6px 0 0;padding-left:1.1rem;display:flex;flex-direction:column;gap:4px}
-.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-b.hl{color:var(--accent)}
-.col{overflow-x:auto;margin:4px 0}
-.colbox{display:inline-flex;flex-direction:column;align-items:flex-end;font:700 1.35rem/1.35 var(--mono);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 18px}
-.colbox .r{display:flex}
-.colbox .c{width:1.25ch;text-align:center}
-.colbox .carry{font-size:.8rem;color:var(--mark);line-height:1.2}
-.colbox .rule{align-self:stretch;border-top:2px solid var(--ink);margin:3px 0}
-.colbox .res{color:var(--good)}
-.colbox .z{color:var(--mark)}
-.colbox .lab{font:500 .75rem var(--body);color:var(--muted);margin-left:12px;align-self:center;width:6.5em;white-space:nowrap;text-align:left}
-.dots{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
-.dots span{display:flex;gap:4px;padding:6px 8px;border:2px dashed var(--line);border-radius:10px}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.tip{margin-top:12px;background:var(--mark-soft);border-radius:10px;padding:8px 12px;font-size:.92rem}
-.ans{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--good-soft);border-radius:12px;padding:10px 14px}
-.ans span{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--good)}
-.ans strong{font-family:var(--display);font-size:1.45rem;font-variant-numeric:tabular-nums;line-height:1.2}
-.howto{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px}
-.howto ol{margin:6px 0 0;padding-left:1.2rem}
-.top{align-self:flex-end;font-size:.85rem;color:var(--accent);text-decoration:none}
-@media (max-width:480px){.card{padding:16px}.colbox{font-size:1.15rem;padding:8px 12px}}
+html,body{margin:0;min-height:100%}
+body{font-family:"Trebuchet MS","Comic Sans MS","Segoe UI",sans-serif;background:var(--sky);color:var(--ink);display:flex;justify-content:center;padding:16px}
+main{width:100%;max-width:640px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:22px;box-shadow:0 6px 0 var(--ink)}
+h1{margin:0 0 8px;font-size:2rem;line-height:1.15}
+p{font-size:1.15rem;line-height:1.5;margin:8px 0}
+button{font:inherit;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:4px solid #3b6fe0;outline-offset:2px}
+.big{background:var(--sun);border:3px solid var(--ink);border-radius:16px;padding:14px 28px;font-size:1.4rem;font-weight:700;box-shadow:0 4px 0 var(--ink);margin-top:14px}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.bar{height:16px;background:#fff;border:3px solid var(--ink);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-weight:700;font-size:1rem}
+.emoji{font-size:5rem;text-align:center;margin:8px 0;line-height:1}
+.q{font-size:1.6rem;font-weight:700;text-align:center;margin:6px 0 14px;line-height:1.3}
+.say{display:block;margin:0 auto 14px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 18px;font-size:1.05rem;font-weight:700}
+.opts{display:grid;gap:12px}
+.opt{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:16px;font-size:1.7rem;font-weight:700;box-shadow:0 4px 0 var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg);border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.opt.wrong{background:var(--nobg);border-color:var(--no);box-shadow:0 4px 0 var(--no)}
+.fb{min-height:2.2em;text-align:center;font-size:1.4rem;font-weight:700;margin-top:12px}
+.stars{font-size:2.6rem;text-align:center;letter-spacing:4px}
+.score{font-size:3rem;font-weight:800;text-align:center}
+.hide{display:none}
+.center{text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
+<main>
+ <section id="start" class="card center">
+  <div class="emoji">📚</div>
+  <h1>Reading Quiz</h1>
+  <p>80 questions about letters, sounds, rhymes, words, opposites and same-meaning words.</p>
+  <p>Tap 🔊 to hear a question read out loud.</p>
+  <button class="big" id="go">Start</button>
+ </section>
 
-<div class="wrap">
-  <header>
-    <h1>Chapter 4 <span class="x">×</span> Worked Solutions</h1>
-    <p>Every question from the study guide, solved one small step at a time.</p>
-  </header>
-  <div class="howto">
-    <strong>How to use this page</strong>
-    <ol>
-      <li>Read the question and try it on paper first.</li>
-      <li>Then read the steps slowly, one at a time. Check each step against your own work.</li>
-      <li>If your answer is different, find the first step where your work changed.</li>
-    </ol>
-  </div>
-  <nav aria-label="Sections"><div class="chips" id="chips"></div></nav>
-  <main id="main" class="wrap" style="padding:0"></main>
-</div>
+ <section id="quiz" class="card hide">
+  <div class="meta"><span id="num"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pg"></i></div>
+  <div class="emoji" id="em"></div>
+  <div class="q" id="qt"></div>
+  <button class="say" id="say" aria-label="Read the question aloud">🔊 Listen</button>
+  <div class="opts" id="op"></div>
+  <div class="fb" id="fb" aria-live="polite"></div>
+  <div class="center"><button class="big hide" id="nx">Next</button></div>
+ </section>
+
+ <section id="end" class="card hide">
+  <div class="stars" id="st"></div>
+  <div class="score" id="fs"></div>
+  <p class="center" id="msg"></p>
+  <div class="center"><button class="big" id="again">Play again</button></div>
+ </section>
+</main>
 
 <script>
-const PLACE=["ones","tens","hundreds","thousands","ten thousands","hundred thousands"];
-const f=n=>n.toLocaleString("en-US");
-const N=n=>`<span class="n">${typeof n==="number"?f(n):n}</span>`;
-
-/* ---------- column helpers (computed, so every digit is right) ---------- */
-function oneDigit(a,b){
-  const ds=String(a).split("").reverse().map(Number);let carry=0;const steps=[],carries={};
-  ds.forEach((d,i)=>{
-    const p=d*b,tot=p+carry,last=i===ds.length-1,pl=PLACE[i];
-    let t=`<b>${cap(pl)}:</b> ${N(d+" × "+b+" = "+p)}`;
-    if(carry)t+=`. Add the ${carry} you carried: ${N(p+" + "+carry+" = "+tot)}`;
-    if(last)t+=`. This is the last column, so write all of ${N(tot)}.`;
-    else if(tot>=10){t+=`. Write <b class="hl">${tot%10}</b> in the ${pl} place and carry <b class="hl">${Math.floor(tot/10)}</b> to the ${PLACE[i+1]}.`}
-    else t+=`. Write <b class="hl">${tot}</b> in the ${pl} place. Nothing to carry.`;
-    carry=last?0:Math.floor(tot/10);if(carry)carries[i+1]=carry;steps.push(t);
-  });
-  return {steps,carries,res:a*b};
-}
-function cap(s){return s[0].toUpperCase()+s.slice(1)}
-function row(str,W,cls="",lab){
-  const s=str.padStart(W," ");return `<div class="r ${cls}">${[...s].map(ch=>`<span class="c">${ch===" "?"":ch}</span>`).join("")}${lab!==undefined?`<span class="lab">${lab}</span>`:""}</div>`;
-}
-function oneBox(a,b,carries){
-  const res=String(a*b),A=String(a),W=Math.max(res.length,A.length+1);
-  let cr=Array(W).fill(" ");Object.entries(carries).forEach(([i,c])=>{const pos=W-1-Number(i);if(pos>=0)cr[pos]=String(c)});
-  return `<div class="col"><div class="colbox">${row(cr.join(""),W,"carry")}${row(A,W)}${row("×"+String(b).padStart(A.length," ").trimStart().padStart(1),W)}<div class="rule"></div>${row(res,W,"res")}</div></div>`;
-}
-function twoBox(a,b){
-  const o=b%10,t=Math.floor(b/10),r1=String(a*o),r2=String(a*t*10),tot=String(a*b),A=String(a);
-  const W=Math.max(tot.length,r2.length+1,A.length+1);
-  const r2row=(()=>{const s=("+"+r2).padStart(W," ");return `<div class="r">${[...s].map((ch,k)=>`<span class="c${k===W-1?" z":""}">${ch===" "?"":ch}</span>`).join("")}<span class="lab">${f(a)} × ${t*10}</span></div>`})();
-  return `<div class="col"><div class="colbox">${row(A,W,"","")}${row("×"+String(b),W,"","")}<div class="rule"></div>${row(r1,W,"",`${f(a)} × ${o}`)}${r2row}<div class="rule"></div>${row(tot,W,"res","")}</div></div>`;
-}
-/* expand helpers into steps */
-function oneSteps(a,b){
-  const o=oneDigit(a,b);
-  return [`Write ${N(f(a))} on top and ${N(b)} underneath, lined up on the right. Start with the <b>ones</b>.`,...o.steps,
-    {wide:`Here is the finished working. The small orange numbers are the carried digits:${oneBox(a,b,o.carries)}`}];
-}
-function twoSteps(a,b){
-  const o=b%10,t=Math.floor(b/10);
-  const s1=oneDigit(a,o),s2=oneDigit(a,t);
-  return [
-    `Split ${N(b)} into tens and ones: ${N(b+" = "+t*10+" + "+o)}. We make two rows and add them.`,
-    `<b>Row 1: multiply ${N(f(a))} by the ones digit, ${o}.</b><ul class="sub">${s1.steps.map(x=>`<li>${x}</li>`).join("")}</ul>Row 1 = ${N(f(a*o))}.`,
-    `<b>Row 2: multiply ${N(f(a))} by ${t*10}.</b> We are multiplying by tens, so first write a <b class="hl">0</b> in the ones place. Then multiply by ${t} and start the carrying fresh:<ul class="sub">${s2.steps.map(x=>`<li>${x}</li>`).join("")}</ul>${N(f(a)+" × "+t+" = "+f(a*t))}, so Row 2 = ${N(f(a*t*10))}.`,
-    `<b>Add the two rows:</b> ${N(f(a*o)+" + "+f(a*t*10)+" = "+f(a*b))}.`,
-    {wide:`Here is the finished working. The orange 0 is the zero we wrote for Row 2:${twoBox(a,b)}`}];
-}
-const dots=(g,n)=>`<div class="dots">${Array.from({length:g},()=>`<span>${"<i></i>".repeat(n)}</span>`).join("")}</div>`;
-
-/* ---------- the 43 questions ---------- */
-const SECS=[
- [1,"Start with the basics","Multiplication is a quick way to add equal groups."],
- [2,"Multiply in your head","Split the number, use tens/hundreds/thousands, or use a friendly nearby number."],
- [3,"Find an answer that is close","Rounding: look at the digit just to the right. 0–4 stays the same, 5–9 goes up by 1."],
- [4,"Multiplying by one digit","Start on the right with the ones. Multiply first, then add the carried digit."],
- [5,"Multiples of 10","To multiply by 30, multiply by 3 and then by 10."],
- [6,"Multiplying by two digits","Two rows (partial products), then add. The second row always starts with a 0."],
- [7,"Word problems: start here","Read, underline the numbers, choose the maths, show your work and label the answer."],
- [8,"More multi-step word problems","Break the problem into small questions and answer them one at a time."],
- [9,"Mixed review","A test-style mix of everything."]
-];
+// [emoji, question, options, correct index]
 const Q=[
-{n:1,s:1,q:"4 × 6 = ?",steps:[`4 × 6 means <b>4 groups of 6</b>.${dots(4,6)}`,`Add the groups: ${N("6 + 6 + 6 + 6")}.`,`${N("6 + 6 = 12")}, then ${N("12 + 6 = 18")}, then ${N("18 + 6 = 24")}.`],a:"24"},
-{n:2,s:1,q:"8 × 0 = ?",steps:[`8 × 0 means <b>8 groups with 0 in each group</b>.`,`8 empty groups have nothing in them at all.`],tip:"Rule: any number × 0 = 0.",a:"0"},
-{n:3,s:1,q:"7 × 1 = ?",steps:[`7 × 1 means <b>7 groups with 1 in each group</b>.`,`${N("1 + 1 + 1 + 1 + 1 + 1 + 1 = 7")}.`],tip:"Rule: any number × 1 = that same number.",a:"7"},
-{n:4,s:1,q:"9 × 5 = ?",steps:[`9 × 5 means <b>9 groups of 5</b>.${dots(9,5)}`,`Count in fives, one count for each group: 5, 10, 15, 20, 25, 30, 35, 40, 45.`,`The 9th count is 45.`],a:"45"},
-{n:5,s:2,q:"52 × 4 = ?",steps:[`Use <b>Method A</b>: split 52 into ${N("50 + 2")}.`,`Multiply the first part: ${N("5 × 4 = 20")}, so ${N("50 × 4 = 200")}.`,`Multiply the second part: ${N("2 × 4 = 8")}.`,`Add the two answers: ${N("200 + 8 = 208")}.`],a:"208"},
-{n:6,s:2,q:"2,600 × 3 = ?",steps:[`Use <b>Method B</b>: 2,600 is the same as <b>26 hundreds</b>.`,`Work out ${N("26 × 3")}: ${N("20 × 3 = 60")} and ${N("6 × 3 = 18")}. ${N("60 + 18 = 78")}.`,`So the answer is <b>78 hundreds</b> = ${N("7,800")}.`,`Check another way: ${N("2,000 × 3 = 6,000")} and ${N("600 × 3 = 1,800")}. ${N("6,000 + 1,800 = 7,800")}. ✔`],a:"7,800"},
-{n:7,s:2,q:"24,000 × 5 = ?",steps:[`24,000 is the same as <b>24 thousands</b>.`,`Work out ${N("24 × 5")}: ${N("20 × 5 = 100")} and ${N("4 × 5 = 20")}. ${N("100 + 20 = 120")}.`,`So the answer is <b>120 thousands</b> = ${N("120,000")}.`],tip:"Count the zeros: 120 followed by the three zeros of a thousand.",a:"120,000"},
-{n:8,s:2,q:"299 × 8 = ?",steps:[`Use <b>Method C</b>: 299 is very close to 300. Think of 299 as ${N("300 − 1")}.`,`Multiply the friendly number: ${N("300 × 8 = 2,400")}.`,`We used 1 too many, 8 times. So the extra amount is ${N("1 × 8 = 8")}.`,`Subtract the extra: ${N("2,400 − 8 = 2,392")}.`],a:"2,392"},
-{n:9,s:2,q:"98 × 7 = ?",steps:[`98 is close to 100. Think of 98 as ${N("100 − 2")}.`,`Multiply the friendly number: ${N("100 × 7 = 700")}.`,`We used 2 too many, 7 times. The extra amount is ${N("2 × 7 = 14")}.`,`Subtract the extra: ${N("700 − 14 = 686")}.`],tip:"Be careful: subtract 14 (that is, 2 × 7), not just 2.",a:"686"},
-{n:10,s:3,q:"Round 6,782 to the nearest hundred.",steps:[`Find the <b>hundreds</b> digit in 6,782. It is the <b class="hl">7</b> (it means 700).`,`Look at the digit just to its right, the tens digit. It is <b class="hl">8</b>.`,`8 is in the 5 to 9 group, so add 1 to the 7. It becomes 8.`,`Change every digit to the right into zeros: 6,7<b class="hl">82</b> → 6,8<b class="hl">00</b>.`],a:"6,800"},
-{n:11,s:3,q:"Estimate 6,782 × 5 using that rounded number.",steps:[`From Question 10, 6,782 rounds to ${N("6,800")}. So ${N("6,782 × 5 ≈ 6,800 × 5")}.`,`6,800 is <b>68 hundreds</b>.`,`Work out ${N("68 × 5")}: ${N("60 × 5 = 300")} and ${N("8 × 5 = 40")}. ${N("300 + 40 = 340")}.`,`<b>340 hundreds</b> = ${N("34,000")}.`],tip:"The symbol ≈ means “about the same as”.",a:"34,000"},
-{n:12,s:3,q:"Round both numbers to the nearest ten. Then multiply: 38 × 71.",steps:[`Round 38: the ones digit is 8 (5 to 9), so round up. ${N("38 → 40")}.`,`Round 71: the ones digit is 1 (0 to 4), so keep the tens. ${N("71 → 70")}.`,`Now multiply ${N("40 × 70")}. First ${N("4 × 7 = 28")}.`,`Count the zeros at the ends: 40 has one and 70 has one. That makes two zeros. ${N("28 → 2,800")}.`],a:"2,800"},
-{n:13,s:3,q:"An estimate for 5,123 × 4 is 20,000. What number was used instead of 5,123?",steps:[`Think: ${N("? × 4 = 20,000")}. The 4 stayed the same.`,`Use the rule: missing number = estimated answer ÷ the number that stayed the same.`,`${N("20,000 ÷ 4")}: 20 thousands ÷ 4 = <b>5 thousands</b> = ${N("5,000")}.`,`Check: ${N("5,000 × 4 = 20,000")}. ✔ (5,123 rounded to the nearest thousand is 5,000.)`],a:"5,000"},
-{n:14,s:4,q:"324 × 3 = ?",one:[324,3],check:"Estimate: 300 × 3 = 900. 972 is close to 900. ✔",a:"972"},
-{n:15,s:4,q:"2,507 × 4 = ?",one:[2507,4],check:"Estimate: 2,500 × 4 = 10,000. 10,028 is close. ✔ Never skip the 0 inside 2,507.",a:"10,028"},
-{n:16,s:4,q:"8,936 × 7 = ?",one:[8936,7],check:"Estimate: 9,000 × 7 = 63,000. 62,552 is close. ✔",a:"62,552"},
-{n:17,s:4,q:"23,618 × 5 = ?",one:[23618,5],check:"Estimate: 24,000 × 5 = 120,000. 118,090 is close. ✔",a:"118,090"},
-{n:18,s:5,q:"43 × 20 = ?",steps:[`Break 20 into ${N("2 × 10")}.`,`Multiply by 2 first: ${N("43 × 2 = 86")}.`,`Then multiply by 10. Every digit moves one place left, so write a zero at the end: ${N("86 × 10 = 860")}.`],a:"860"},
-{n:19,s:5,q:"600 × 50 = ?",steps:[`Both numbers end in zeros. Multiply the front digits first: ${N("6 × 5 = 30")}.`,`Count the zeros at the ends of the numbers you started with: 600 has <b>2</b>, 50 has <b>1</b>. That is <b>3 zeros</b>.`,`Write 30 and add three zeros: ${N("30,000")}.`],tip:"Only count the zeros in 600 and 50, not the zero in 30.",a:"30,000"},
-{n:20,s:5,q:"381 × 70 = ?",steps:[`Break 70 into ${N("7 × 10")}. First work out ${N("381 × 7")} in columns:`,...oneDigit(381,7).steps,{wide:oneBox(381,7,oneDigit(381,7).carries)},`So ${N("381 × 7 = 2,667")}. Now multiply by 10: ${N("2,667 × 10 = 26,670")}.`],a:"26,670"},
-{n:21,s:5,q:"16 hours = how many minutes?",steps:[`1 hour = 60 minutes. To change hours to minutes, <b>multiply by 60</b>: ${N("16 × 60")}.`,`Break 60 into ${N("6 × 10")}. First ${N("16 × 6")}: ${N("10 × 6 = 60")} and ${N("6 × 6 = 36")}. ${N("60 + 36 = 96")}.`,`Then ${N("96 × 10 = 960")}.`],a:"960 minutes"},
-{n:22,s:5,q:"2 hours = how many seconds?",steps:[`To change hours to seconds, multiply by 60 <b>twice</b>.`,`Hours to minutes: ${N("2 × 60 = 120 minutes")}.`,`Minutes to seconds: ${N("120 × 60")}. First ${N("12 × 6 = 72")}. 120 has one zero and 60 has one zero, so add two zeros: ${N("7,200")}.`],a:"7,200 seconds"},
-{n:23,s:6,q:"23 × 14 = ?",two:[23,14],check:"Estimate: 20 × 15 = 300. 322 is close. ✔",a:"322"},
-{n:24,s:6,q:"68 × 37 = ?",two:[68,37],check:"Estimate: 70 × 40 = 2,800. 2,516 is close. ✔",a:"2,516"},
-{n:25,s:6,q:"516 × 42 = ?",two:[516,42],check:"Estimate: 500 × 40 = 20,000. 21,672 is close. ✔",a:"21,672"},
-{n:26,s:7,q:"Six bags hold 145 beads each. How many beads?",pre:[`<b>Read:</b> there are 6 bags, and each bag has 145 beads. These are <b>equal groups</b>, so multiply: ${N("145 × 6")}.`],one:[145,6],a:"870 beads"},
-{n:27,s:7,q:"A shop has 125 red pens and 4 times as many blue pens. How many pens altogether?",steps:[`<b>Underline:</b> 125 red pens. Blue pens are <b>4 times as many</b>. We need <b>altogether</b> (red + blue).`,`Find the blue pens: ${N("125 × 4")}. ${N("100 × 4 = 400")} and ${N("25 × 4 = 100")}. ${N("400 + 100 = 500")} blue pens.`,`Find altogether: red + blue = ${N("125 + 500 = 625")}.`],tip:"Don't stop at 500. “Altogether” means add the red pens too.",a:"625 pens"},
-{n:28,s:8,q:"A museum sells 145 adult tickets at $24 and 86 child tickets at $15. How much money did the museum get in all?",steps:[`There are two kinds of tickets. Find the money for each kind, then add.`,`<b>Adult tickets:</b> ${N("145 × 24")}.`,...twoSteps(145,24).slice(1),`<b>Child tickets:</b> ${N("86 × 15")}.`,...twoSteps(86,15).slice(1),`<b>Total:</b> ${N("$3,480 + $1,290 = $4,770")}.`],a:"$4,770"},
-{n:29,s:8,q:"A machine labels 124 bottles per minute. How many bottles do 5 machines label in 8 minutes?",steps:[`First find how many bottles <b>all 5 machines</b> label in <b>1 minute</b>: ${N("124 × 5")}.`,...oneDigit(124,5).steps,`So 5 machines label ${N("620")} bottles every minute.`,`Now multiply by the 8 minutes: ${N("620 × 8")}. First ${N("62 × 8 = 496")} (${N("60 × 8 = 480")} and ${N("2 × 8 = 16")}, ${N("480 + 16 = 496")}).`,`Add back the zero: ${N("620 × 8 = 4,960")}.`],a:"4,960 bottles"},
-{n:30,s:8,q:"A bakery makes 725 rolls and 315 muffins daily. How many rolls and muffins will the bakery make in 14 days?",steps:[`<b>Combine first:</b> items made in 1 day = ${N("725 + 315 = 1,040")}.`,`Now multiply by 14 days: ${N("1,040 × 14")}.`,...twoSteps(1040,14).slice(1)],a:"14,560 items"},
-{n:31,s:8,q:"Sam saves $180 in January, twice that in February, and five times February's amount during the rest of the year. How much more does Sam save during the rest of the year than in January and February combined?",steps:[`<b>February</b> is twice January: ${N("$180 × 2 = $360")}.`,`<b>Rest of the year</b> is five times February: ${N("$360 × 5")}. ${N("36 × 5 = 180")}, so ${N("$360 × 5 = $1,800")}.`,`<b>January and February combined:</b> ${N("$180 + $360 = $540")}.`,`<b>How much more?</b> Subtract: ${N("$1,800 − $540 = $1,260")}.`],tip:"Five times <b>February's</b> amount, not January's.",a:"$1,260"},
-{n:32,s:9,q:"18,000 × 4",steps:[`18,000 is <b>18 thousands</b>.`,`${N("18 × 4")}: ${N("10 × 4 = 40")} and ${N("8 × 4 = 32")}. ${N("40 + 32 = 72")}.`,`<b>72 thousands</b> = ${N("72,000")}.`],a:"72,000"},
-{n:33,s:9,q:"999 × 6 (mental math)",steps:[`999 is close to 1,000. Think of 999 as ${N("1,000 − 1")}.`,`${N("1,000 × 6 = 6,000")}.`,`The extra amount is ${N("1 × 6 = 6")}.`,`Subtract: ${N("6,000 − 6 = 5,994")}.`],a:"5,994"},
-{n:34,s:9,q:"500 × 80",steps:[`Multiply the front digits: ${N("5 × 8 = 40")}.`,`Count the zeros in 500 and 80: 2 + 1 = <b>3 zeros</b>.`,`Write 40 and add three zeros: ${N("40,000")}.`],tip:"40 has its own zero. That's why the answer has four zeros in total.",a:"40,000"},
-{n:35,s:9,q:"14,306 × 7",one:[14306,7],check:"Estimate: 14,000 × 7 = 98,000. 100,142 is close. ✔",a:"100,142"},
-{n:36,s:9,q:"746 × 83",two:[746,83],check:"Estimate: 700 × 80 = 56,000. 61,918 is close. ✔",a:"61,918"},
-{n:37,s:9,q:"27 × 94",two:[27,94],check:"Estimate: 30 × 90 = 2,700. 2,538 is close. ✔",a:"2,538"},
-{n:38,s:9,q:"4,200 × 9 (mental math)",steps:[`4,200 is <b>42 hundreds</b>.`,`${N("42 × 9")}: ${N("40 × 9 = 360")} and ${N("2 × 9 = 18")}. ${N("360 + 18 = 378")}.`,`<b>378 hundreds</b> = ${N("37,800")}.`],a:"37,800"},
-{n:39,s:9,q:"For 3,412 × 5, one estimate is 17,000 and another is 17,500. What number was used instead of 3,412 in each estimate? Which estimate is closer?",steps:[`Missing number = estimate ÷ 5.`,`First estimate: ${N("17,000 ÷ 5")}. 170 hundreds ÷ 5 = 34 hundreds = ${N("3,400")}.`,`Second estimate: ${N("17,500 ÷ 5")}. 175 hundreds ÷ 5 = 35 hundreds = ${N("3,500")}.`,`Now find the exact answer, ${N("3,412 × 5")}:`,...oneDigit(3412,5).steps,`Compare: ${N("17,060 − 17,000 = 60")} and ${N("17,500 − 17,060 = 440")}.`,`60 is smaller, so <b>17,000</b> is closer.`],a:"3,400 and 3,500; 17,000 is closer"},
-{n:40,s:9,q:"Choose the correct product for 426 × 32 without exact calculation: 1,632; 13,632; 13,630; 136,320.",steps:[`<b>Estimate:</b> ${N("400 × 30 = 12,000")}. The answer should be close to 12,000.`,`1,632 is far too small and 136,320 is far too big. Cross them out.`,`<b>Check the ones digit:</b> multiply the ones digits, ${N("6 × 2 = 12")}. The answer must end in <b>2</b>.`,`13,630 ends in 0, so cross it out. Only 13,632 is left.`],a:"13,632"},
-{n:41,s:9,q:"Compare using estimation: 8,120 × 4 ___ 897 × 12.",steps:[`Left side: ${N("8,120 ≈ 8,000")}. ${N("8,000 × 4 = 32,000")}.`,`Right side: ${N("897 ≈ 900")}. ${N("900 × 12")} is between ${N("900 × 10 = 9,000")} and ${N("900 × 12 = 10,800")}. So it is about 9,000 to 11,000.`,`32,000 is much bigger than about 11,000.`,`So the left side is greater. Use the sign <b>&gt;</b>.`],tip:"The open side of &gt; faces the bigger number.",a:"8,120 × 4 > 897 × 12"},
-{n:42,s:9,q:"A bus ticket costs $217. What do 8 tickets cost?",pre:[`Equal groups: 8 tickets at $217 each. Multiply: ${N("217 × 8")}.`],one:[217,8],a:"$1,736"},
-{n:43,s:9,q:"A desk costs $185. A cabinet costs 4 times as much. Find the cost of 3 desks and one cabinet.",steps:[`<b>3 desks:</b> ${N("185 × 3")}.`,...oneDigit(185,3).steps,`3 desks cost ${N("$555")}.`,`<b>1 cabinet</b> is 4 times as much as a desk: ${N("185 × 4")}.`,...oneDigit(185,4).steps,`The cabinet costs ${N("$740")}.`,`<b>Total:</b> ${N("$555 + $740 = $1,295")}.`],a:"$1,295"}
+// Beginning sounds
+["🐱","Cat starts with…",["c","m","s"],0],
+["🐶","Dog starts with…",["b","d","p"],1],
+["🐟","Fish starts with…",["f","t","h"],0],
+["🌞","Sun starts with…",["s","n","m"],0],
+["🐸","Frog starts with…",["g","r","f"],2],
+["🐷","Pig starts with…",["b","p","q"],1],
+["🍎","Apple starts with…",["a","e","o"],0],
+["🐙","Octopus starts with…",["u","o","a"],1],
+["🥚","Egg starts with…",["i","a","e"],2],
+["🐝","Bee starts with…",["d","b","p"],1],
+// Ending sounds
+["🐱","Cat ends with…",["p","n","t"],2],
+["🐷","Pig ends with…",["g","d","t"],0],
+["🌞","Sun ends with…",["m","n","t"],1],
+["🐶","Dog ends with…",["b","d","g"],2],
+["🚌","Bus ends with…",["s","t","m"],0],
+// Rhymes
+["🎵","Which word rhymes with cat?",["hat","dog","cup"],0],
+["🎵","Which word rhymes with bed?",["bee","big","red"],2],
+["🎵","Which word rhymes with sun?",["run","sit","pig"],0],
+["🎵","Which word rhymes with pig?",["bag","big","bus"],1],
+["🎵","Which word rhymes with log?",["cat","hen","dog"],2],
+["🎵","Which word rhymes with cake?",["lake","cook","cat"],0],
+["🎵","Which word rhymes with ship?",["sun","lip","hat"],1],
+["🎵","Which word rhymes with night?",["nest","nine","light"],2],
+// Missing letter
+["🐱","c _ t",["a","o","u"],0],
+["🐶","d _ g",["i","o","e"],1],
+["☀️","s _ n",["a","i","u"],2],
+["🐷","p _ g",["i","a","o"],0],
+["🛏️","b _ d",["a","e","u"],1],
+["🐸","fr _ g",["a","i","o"],2],
+["🚌","b _ s",["u","e","o"],0],
+// Sentences
+["🔴","I ___ a red ball.",["tree","see","bee"],1],
+["🏃","I can ___ fast.",["run","sun","bun"],0],
+["👧","She ___ a girl.",["in","it","is"],2],
+["🏫","We ___ to school.",["no","go","so"],1],
+["🐕","Look at ___ big dog!",["the","she","was"],0],
+["⚽","I like ___ play.",["too","do","to"],2],
+["❤️","Mom and Dad ___ me.",["love","leaf","live"],0],
+["🌤️","The sky is ___.",["blow","blur","blue"],2],
+["🐦","A bird can ___.",["fly","fry","try"],0],
+["🧼","I ___ my hands.",["wish","wash","wasp"],1],
+// Picture words
+["🌳","Which word is this?",["three","true","tree"],2],
+["🏠","Which word is this?",["house","horse","mouse"],0],
+["🐴","Which word is this?",["house","hose","horse"],2],
+["🍞","Which word is this?",["bread","bear","bed"],0],
+["🚗","Which word is this?",["cat","car","cap"],1],
+// Understanding
+["🎩","Sam has a red hat. What color is the hat?",["blue","red","green"],1],
+["🏞️","The dog ran to the park. Who ran?",["the cat","the bird","the dog"],2],
+["🪨","Tom sat on a big rock. Where did Tom sit?",["in a car","on a rock","on a bed"],1],
+["🍪","Mia ate a snack. What did Mia eat?",["a snack","a hat","a bus"],0],
+["🧊","The sun is hot. The ice is cold. What is cold?",["the sun","fire","the ice"],2],
+["🌼","Bee is on a flower. Where is Bee?",["in a tree","on a flower","on a hat"],1],
+// Antonyms (opposites)
+["↔️","Which word is the opposite of hot?",["cold","warm","hat"],0],
+["↔️","Which word is the opposite of up?",["top","cup","down"],2],
+["↔️","Which word is the opposite of big?",["small","tall","bag"],0],
+["↔️","Which word is the opposite of happy?",["glad","sad","mad"],1],
+["↔️","Which word is the opposite of day?",["light","sun","night"],2],
+["↔️","Which word is the opposite of fast?",["slow","run","past"],0],
+["↔️","Which word is the opposite of open?",["door","shut","pen"],1],
+["↔️","Which word is the opposite of in?",["on","at","out"],2],
+["↔️","Which word is the opposite of old?",["new","cold","gold"],0],
+["↔️","Which word is the opposite of wet?",["web","dry","cry"],1],
+["↔️","Which word is the opposite of stop?",["top","hop","go"],2],
+["↔️","Which word is the opposite of yes?",["no","so","yet"],0],
+["↔️","Which word is the opposite of hard?",["card","soft","yard"],1],
+["↔️","Which word is the opposite of full?",["fall","pull","empty"],2],
+["↔️","Which word is the opposite of short?",["tall","shirt","sort"],0],
+// Synonyms (same meaning)
+["🤝","Which word means the same as big?",["small","large","bag"],1],
+["🤝","Which word means the same as little?",["huge","tiny","litter"],1],
+["🤝","Which word means the same as happy?",["sad","mad","glad"],2],
+["🤝","Which word means the same as begin?",["start","stop","bin"],0],
+["🤝","Which word means the same as quick?",["slow","kick","fast"],2],
+["🤝","Which word means the same as close?",["open","shut","clock"],1],
+["🤝","Which word means the same as pretty?",["ugly","petty","lovely"],2],
+["🤝","Which word means the same as jump?",["hop","sit","bump"],0],
+["🤝","Which word means the same as mad?",["glad","angry","sad"],1],
+["🤝","Which word means the same as sleep?",["leap","nip","nap"],2],
+["🤝","Which word means the same as talk?",["speak","walk","take"],0],
+["🤝","Which word means the same as smart?",["silly","clever","start"],1],
+["🤝","Which word means the same as home?",["horse","hole","house"],2],
+["🤝","Which word means the same as look?",["see","sit","lock"],0],
+["🤝","Which word means the same as yell?",["shell","shout","tell"],1]
 ];
 
-/* ---------- render ---------- */
-const main=document.getElementById("main"),chips=document.getElementById("chips");
-const li=s=>typeof s==="string"?`<li><div>${s}</div></li>`:`<li class="wide"><div>${s.wide}</div></li>`;
-SECS.forEach(([id,name,idea])=>{
-  const qs=Q.filter(q=>q.s===id);
-  chips.insertAdjacentHTML("beforeend",`<a href="#s${id}">${id}. ${name}</a>`);
-  let html=`<section class="sec" id="s${id}"><h2><small>Section ${id} · Questions ${qs[0].n}–${qs[qs.length-1].n}</small>${name}</h2><div class="idea">${idea}</div>`;
-  qs.forEach(q=>{
-    let steps=q.steps||[];
-    if(q.one)steps=[...(q.pre||[]),...oneSteps(...q.one)];
-    if(q.two)steps=[...(q.pre||[]),...twoSteps(...q.two)];
-    if(q.check)steps=[...steps,q.check];
-    html+=`<article class="card" id="q${q.n}"><p class="qn">Question ${q.n}</p><p class="q">${q.q}</p><ol class="steps">${steps.map(li).join("")}</ol>${q.tip?`<div class="tip"><b>Watch out:</b> ${q.tip}</div>`:""}<div class="ans"><span>Answer</span><strong>${q.a}</strong></div></article>`;
+const $=id=>document.getElementById(id);
+let i=0,score=0,order=[];
+const show=id=>["start","quiz","end"].forEach(s=>$(s).classList.toggle("hide",s!==id));
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+
+function speak(t){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.8;speechSynthesis.speak(u)}catch(e){}
+}
+function spoken(q){
+  // "c _ t" style: read as a blank
+  return q[1].replace(/_+/g,"blank").replace(/…/g,"").replace(/^(\w+) starts with/,"What letter does $1 start with?").replace(/^(\w+) ends with/,"What letter does $1 end with?");
+}
+
+function start(){i=0;score=0;order=shuffle(Q.map((_,k)=>k));show("quiz");render()}
+
+function render(){
+  const q=Q[order[i]];
+  $("num").textContent="Question "+(i+1)+" of "+Q.length;
+  $("sc").textContent="⭐ "+score;
+  $("pg").style.width=(i/Q.length*100)+"%";
+  $("em").textContent=q[0];
+  $("qt").textContent=q[1];
+  $("fb").textContent="";
+  $("nx").classList.add("hide");
+  $("nx").textContent=i===Q.length-1?"See my score":"Next";
+  const box=$("op");box.innerHTML="";
+  shuffle(q[2].map((t,k)=>[t,k])).forEach(([t,k])=>{
+    const b=document.createElement("button");
+    b.className="opt";b.textContent=t;
+    b.onclick=()=>pick(b,k===q[3]);
+    b.dataset.ok=k===q[3];
+    box.appendChild(b);
   });
-  html+=`<a class="top" href="#s1">Back to top ↑</a></section>`;
-  main.insertAdjacentHTML("beforeend",html);
-});
+}
+
+function pick(btn,ok){
+  const all=[...document.querySelectorAll(".opt")];
+  all.forEach(b=>{b.disabled=true;if(b.dataset.ok==="true")b.classList.add("right")});
+  if(ok){score++;$("fb").textContent="🎉 Great job!";$("sc").textContent="⭐ "+score}
+  else{btn.classList.add("wrong");$("fb").textContent="Nice try! The answer is green."}
+  $("nx").classList.remove("hide");$("nx").focus();
+}
+
+function finish(){
+  show("end");
+  const n=score,stars=n>=72?5:n>=56?4:n>=40?3:n>=24?2:1;
+  $("st").textContent="⭐".repeat(stars)+"☆".repeat(5-stars);
+  $("fs").textContent=n+" / "+Q.length;
+  $("msg").textContent=n>=72?"Amazing reader! 🏆":n>=56?"Super reading! 🌟":n>=40?"Good work! Keep going! 📖":"Nice try! Practice makes you stronger. 💪";
+}
+
+$("go").onclick=start;
+$("again").onclick=start;
+$("nx").onclick=()=>{i++;i<Q.length?render():finish()};
+$("say").onclick=()=>speak(spoken(Q[order[i]]));
 </script>
+</body>
+</html>
