@@ -65,7 +65,16 @@ h1,h2,h3{margin:0}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .btn{border:none;border-radius:18px;padding:14px 24px;font-size:1.15rem;font-weight:800;font-family:inherit;cursor:pointer;background:#6c5ce7;color:#fff;box-shadow:0 5px 0 #4c3fb8}
 .btn.alt{background:#ffd166;color:#1d1b4b;box-shadow:0 5px 0 #c99a2e}
+.btn:disabled{opacity:.6;cursor:default}
 .foot{color:#c7d2fe;text-align:center;font-size:.9rem;margin-top:22px}
+/* fill in the gap */
+.gap{display:inline-block;min-width:70px;border-bottom:5px solid #6c5ce7;margin:0 4px;vertical-align:baseline;height:1.1em}
+.fillrow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.fillhint{text-align:center;font-weight:800;color:#6c5ce7;margin-top:6px;font-size:1.05rem}
+#fi{width:150px;border:4px solid #c7d2fe;background:#eef2ff;border-radius:20px;padding:12px 10px;font-size:2rem;font-weight:800;text-align:center;font-family:inherit;color:#1d1b4b;outline:none}
+#fi:focus{border-color:#6c5ce7;background:#fff}
+#fi.right{background:#d1fae5;border-color:#10b981}
+#fi.wrong{background:#fee2e2;border-color:#ef4444;animation:shake .35s}
 /* visuals */
 .blocks{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap;justify-content:center}
 .tens{display:flex;gap:8px;align-items:flex-end}
@@ -125,6 +134,10 @@ function opts(correct,cands,n){
 function mk(text,visual,correct,options,explain){
   const o=shuffle(options.map(String));
   return {text:text,visual:visual||'',options:o,answer:o.indexOf(String(correct)),explain:explain,key:text+'|'+(visual||'')+'|'+correct};
+}
+/* fill in the gap: the child types the missing number */
+function mkFill(text,visual,ans,explain){
+  return {text:text,visual:visual||'',options:[],fill:true,fillAnswer:String(ans),explain:explain,key:'F|'+text+'|'+(visual||'')+'|'+ans};
 }
 /* ---------- visual helpers ---------- */
 function blocks(t,o){
@@ -519,11 +532,107 @@ function genSub3(i){
 }
 TOPICS.forEach(function(T,k){T.gen3=[genPlace3,genTen3,genTally3,genEO3,genBond3,genHundred3,genSub3][k];});
 
+/* ================= SET D: 100 new questions + FILL IN THE GAP ================= */
+function genPlace4(i){
+  const ty=i%10,t=R(1,9);let o=R(1,9);while(o===t)o=R(1,9);const n=t*10+o;
+  if(ty===0)return mkFill(n+' = ___ tens and '+o+' ones','',t,n+' has '+t+' tens. The tens digit is '+t+'.');
+  if(ty===1)return mkFill(n+' = '+t+' tens and ___ ones','',o,'The ones digit of '+n+' is '+o+'.');
+  if(ty===2)return mkFill((t*10)+' + '+o+' = ___','',n,(t*10)+' is '+t+' tens. Add '+o+' ones and you get '+n+'.');
+  if(ty===3)return mkFill('How many are there in all? Type the number.',blocks(t,o),n,t+' tens is '+(t*10)+'. Plus '+o+' ones makes '+n+'.');
+  if(ty===4){const u=R(1,8),m=u*10+o;return mk('The number is '+m+'. If you add 1 more ten, what is the new number?','',m+10,opts(m+10,[m+1,m+100,m-10,m+11,m+9]),'1 more ten makes the tens digit go up by 1. '+m+' → '+(m+10)+'.');}
+  if(ty===5)return mkFill('Zion has '+t+' bundles of 10 sticks and '+o+' loose sticks. How many sticks in all? ___','',n,t+' tens is '+(t*10)+'. Add '+o+' loose ones to get '+n+'.');
+  if(ty===6){const ws=[];let g=0;while(ws.length<3&&g++<200){let x=R(1,9);const y=R(0,9);if(x===t)continue;const v=x*10+y;if(!ws.includes(v)&&v!==n)ws.push(v);}return mk('Which number has the digit '+t+' in the TENS place?','',n,[n].concat(ws),'In '+n+' the tens digit is '+t+'.');}
+  if(ty===7)return mkFill('Look at the blocks. How many small orange cubes (ones) are there? ___',blocks(t,o),o,'The small orange cubes are the ones. Count them: '+o+'.');
+  if(ty===8){const c=R(0,1)?t:o;return tfq(n+' has '+c+' tens.',c===t,c===t?'Yes. The tens digit of '+n+' is '+t+'.':'No. '+o+' is the ones digit. '+n+' has '+t+' tens.');}
+  return mkFill((t*10)+' + ___ = '+n,'',o,'From '+(t*10)+' up to '+n+' is '+o+' more.');
+}
+function genTen4(i){
+  const ty=i%10,n=R(11,79),m=R(21,99);
+  if(ty===0)return mkFill(n+' + 10 = ___','',n+10,'Adding 10 makes the tens digit go up by 1. '+n+' + 10 = '+(n+10)+'.');
+  if(ty===1)return mkFill(m+' − 10 = ___','',m-10,'Taking away 10 makes the tens digit go down by 1. '+m+' − 10 = '+(m-10)+'.');
+  if(ty===2)return mkFill('___ − 10 = '+n,'',n+10,'Add 10 back to find the start. '+n+' + 10 = '+(n+10)+'.');
+  if(ty===3){const s=R(4,9)*10+R(0,9);return mkFill('Count back by 10s: '+s+', '+(s-10)+', ___, '+(s-30),'',s-20,'Each number is 10 less. '+(s-10)+' − 10 = '+(s-20)+'.');}
+  if(ty===4)return mk('What is 10 less than '+(n+10)+'?','',n,opts(n,[n+10,n+1,n-1,n+20,n+9]),(n+10)+' − 10 = '+n+'.');
+  if(ty===5)return mkFill('Zion has '+n+' stickers ⭐. He buys 10 more. Now he has ___ stickers.','',n+10,n+' + 10 = '+(n+10)+'.');
+  if(ty===6)return mk('Which number sentence is TRUE?','',n+' + 10 = '+(n+10),[n+' + 10 = '+(n+10),n+' + 10 = '+(n+1),n+' − 10 = '+(n+10),n+' − 10 = '+(n-1)],n+' + 10 = '+(n+10)+' is true. Adding 10 only changes the tens digit.');
+  if(ty===7)return mkFill('Mia has '+m+' marbles 🔵. She gives 10 to Zion. Mia has ___ marbles left.','',m-10,m+' − 10 = '+(m-10)+'.');
+  if(ty===8)return mk('Which number is exactly 20 more than '+n+'?','',n+20,opts(n+20,[n+10,n+2,n+21,n+19,n+30]),'20 is 2 tens. '+n+' + 10 + 10 = '+(n+20)+'.');
+  return mkFill(n+' + 20 = ___','',n+20,'Add 2 tens. '+n+' → '+(n+10)+' → '+(n+20)+'.');
+}
+function genTally4(i){
+  const ty=i%10,g=R(1,4),r=R(1,4),tot=5*g+r;
+  if(ty===0)return mkFill('How many tally marks are there? ___',tally(g,r),tot,g+' groups of 5 is '+(5*g)+'. Plus '+r+' more is '+tot+'.');
+  if(ty===1){const a=5*R(1,6);return mkFill('Count by 5s: ___, '+(a+5)+', '+(a+10)+', '+(a+15),'',a,'Each number is 5 more. 5 less than '+(a+5)+' is '+a+'.');}
+  if(ty===2){const k=R(2,8);return mkFill(k+' groups of 5 = ___','',5*k,'Count by 5s '+k+' times to get '+(5*k)+'.');}
+  if(ty===3)return mk('Which number matches the tally marks?',tally(g,r),tot,opts(tot,[g+r,4*g+r,tot+1,tot-1,5*g]),g+' red-line groups = '+(5*g)+'. Then '+r+' more marks. Total '+tot+'.');
+  if(ty===4){const k=R(2,9);return mkFill('There are '+(5*k)+' marks. How many full groups of 5 is that? ___','',k,(5*k)+' ÷ 5: count by 5s '+k+' times.');}
+  if(ty===5)return mk('How many FULL groups of 5 can you see?',tally(g,r),g,opts(g,[g+1,g-1,tot,r,g+2]),'Each group with a red line is a full 5. There are '+g+'.');
+  if(ty===6){const n=5*R(5,10);return mkFill('Count back by 5s: '+n+', '+(n-5)+', '+(n-10)+', ___','',n-15,'Each number is 5 less. '+(n-10)+' − 5 = '+(n-15)+'.');}
+  if(ty===7){const k=R(2,9);const ms=[];const bad=R(1,k*5-1);let gg=0;const fives=[];for(let j=1;j<=9;j++)fives.push(5*j);const pickF=shuffle(fives).slice(0,3);let nf;do{nf=R(6,48);}while(nf%5===0);return mk('Which number is NOT said when you count by 5s?','',nf,pickF.concat([nf]),'Counting by 5s: 5, 10, 15, 20... '+nf+' does not end in 0 or 5.');}
+  if(ty===8){const truth=R(0,1)===1;const shown=truth?tot:tot+R(1,2);return tfq(g+' tally groups of 5 and '+r+' more makes '+shown+'.',truth,truth?(5*g)+' + '+r+' = '+tot+'.':(5*g)+' + '+r+' = '+tot+', not '+shown+'.');}
+  return mkFill('How many marks are NOT in a full group of 5? ___',tally(g,r),r,'The single marks on the end are the ones left over: '+r+'.');
+}
+function genEO4(i){
+  const ty=i%10;
+  if(ty===0){const e=2*R(2,30);return mkFill('Type the next EVEN number after '+e+'. ___','',e+2,'Even numbers go up by 2. '+e+' + 2 = '+(e+2)+'.');}
+  if(ty===1){const d=R(0,9),ev=d%2===0;return mk('A number ends in '+d+'. Is it even or odd?','',ev?'Even':'Odd',['Even','Odd'],'Only the ones digit matters. '+d+' is '+(ev?'even':'odd')+', so the number is '+(ev?'even':'odd')+'.');}
+  if(ty===2){const s=R(3,30);return mkFill('Fill the gap: '+s+', '+(s+2)+', ___, '+(s+6),'',s+4,'We add 2 each time. '+(s+2)+' + 2 = '+(s+4)+'.');}
+  if(ty===3){const k=2*R(2,10);return mkFill('Zion has '+k+' marbles 🔵. He puts them in pairs. How many pairs? ___','',k/2,'Each pair is 2 marbles. '+k+' marbles make '+(k/2)+' pairs.');}
+  if(ty===4){const o=2*R(1,20)+1;return mk('What comes next? '+o+', '+(o+2)+', '+(o+4)+', ___','',o+6,opts(o+6,[o+5,o+7,o+8,o+3,o+4]),'These are odd numbers going up by 2. '+(o+4)+' + 2 = '+(o+6)+'.');}
+  if(ty===5){const o=2*R(5,24)+1;return mkFill('The biggest EVEN number smaller than '+o+' is ___','',o-1,o+' is odd. The even number just before it is '+(o-1)+'.');}
+  if(ty===6){const n=R(10,60),say=R(0,1)?'even':'odd',truth=(n%2===0)===(say==='even');return tfq(n+' is '+say+'.',truth,n+' ends in '+(n%10)+', so it is '+(n%2===0?'even':'odd')+'.');}
+  if(ty===7){const e=2*R(1,20);return mkFill('Count by 2s: '+e+', '+(e+2)+', '+(e+4)+', ___','',e+6,'Each number is 2 more. '+(e+4)+' + 2 = '+(e+6)+'.');}
+  if(ty===8){const n=R(3,15),ev=n%2===0;return mk('Put the dots in pairs. Is the number of dots even or odd?',pairDots(n),ev?'Even':'Odd',['Even','Odd'],ev?'Every dot has a partner, so '+n+' is even.':'One dot has no partner, so '+n+' is odd.');}
+  const k=R(3,19);return mkFill('Zion puts '+k+' grapes 🍇 in pairs. How many grapes are left over with no partner? ___','',k%2,k%2?k+' is odd, so 1 grape has no partner.':k+' is even, so every grape has a partner. 0 are left over.');
+}
+function genBond4(i){
+  const ty=i%10,w=R(5,10),a=R(1,w-1),b=w-a;
+  if(ty===0)return mkFill('Finish the number bond. What is the missing part? ___',bond(w,a,b,'b'),b,a+' + ? = '+w+'. The missing part is '+b+'.');
+  if(ty===1)return mkFill(w+' = '+a+' + ___','',b,a+' + '+b+' = '+w+'.');
+  if(ty===2)return mkFill(a+' + '+b+' = ___','',w,'Put the two parts together. '+a+' + '+b+' = '+w+'.');
+  if(ty===3){const x=R(1,9);return mkFill(x+' and ___ make 10','',10-x,x+' + '+(10-x)+' = 10.');}
+  if(ty===4)return mk('Finish the number bond. What is the whole?',bond(w,a,b,'w'),w,opts(w,[Math.abs(a-b),w+1,w-1,a,b]),'The parts '+a+' and '+b+' make '+w+'.');
+  if(ty===5)return mkFill('Fact family: '+a+', '+b+', '+w+'.   '+w+' − '+a+' = ___','',b,'The whole '+w+' take away '+a+' leaves '+b+'.');
+  if(ty===6)return mkFill(w+' − ___ = '+a,'',b,w+' − '+b+' = '+a+'.');
+  if(ty===7)return mkFill('Zion has '+w+' pencils ✏️. '+a+' are sharp and the rest are blunt. How many are blunt? ___','',b,'The whole is '+w+'. '+w+' − '+a+' = '+b+'.');
+  if(ty===8){const truth=R(0,1)===1;const shown=truth?w:w+R(1,2);return tfq(a+' + '+b+' = '+shown,truth,a+' + '+b+' = '+w+(truth?'.':', not '+shown+'.'));}
+  const x=R(1,9);return mkFill('Zion needs 10 cards. He has '+x+'. How many more does he need? ___','',10-x,x+' + '+(10-x)+' = 10.');
+}
+function ordList(a){return a.slice().sort(function(x,y){return x-y;}).join(', ');}
+function genHundred4(i){
+  const ty=i%10;
+  if(ty===0){const n=R(12,100);return mkFill('What number comes right BEFORE '+n+'? ___','',n-1,'Count back by 1. Before '+n+' comes '+(n-1)+'.');}
+  if(ty===1){const n=R(3,20);return mkFill('How many dots are in the ten frame'+(n>10?'s':'')+'? ___',frames(n),n,n>10?'10 + '+(n-10)+' = '+n+'.':'Count the red dots: '+n+'.');}
+  if(ty===2){const s=10*R(1,6);return mkFill('Count by 10s: '+s+', '+(s+10)+', ___, '+(s+30),'',s+20,'Each number is 10 more. '+(s+10)+' + 10 = '+(s+20)+'.');}
+  if(ty===3){const nums=distinctNums(3,11,99,3);const good=ordList(nums);const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(function(p){return p.map(function(k){return nums[k];}).join(', ');}).filter(function(s){return s!==good;});return mk('Put the numbers in order from SMALLEST to BIGGEST.','',good,[good].concat(shuffle(perms).slice(0,3)),'Compare the tens first. The smallest goes first: '+good+'.');}
+  if(ty===4){const t0=10*R(2,9);return mkFill(t0+' + ___ = 100','',100-t0,t0+' is '+(t0/10)+' tens. You need '+((100-t0)/10)+' more tens to reach 10 tens, which is 100.');}
+  if(ty===5){const n=R(21,100);return mkFill('What number is 1 LESS than '+n+'? ___','',n-1,n+' − 1 = '+(n-1)+'.');}
+  if(ty===6){const n=R(11,20);return mk('How many dots are in the ten frames?',frames(n),n,opts(n,[n+1,n-1,n+10,n-10,10]),'One frame is full (10). The other has '+(n-10)+'. 10 + '+(n-10)+' = '+n+'.');}
+  if(ty===7){const n=R(21,95);return mkFill('Fill the gap: '+n+', '+(n+1)+', ___, '+(n+3),'',n+2,'Count on by 1. '+(n+1)+' is followed by '+(n+2)+'.');}
+  if(ty===8){const a=R(11,99);let b=R(11,99);while(a===b)b=R(11,99);return tfq(a+' is greater than '+b+'.',a>b,a>b?'Yes. '+a+' is greater than '+b+'.':'No. '+b+' is greater than '+a+'.');}
+  const n=R(10,89);return mkFill('What number is 10 MORE than '+n+'? ___','',n+10,n+' + 10 = '+(n+10)+'.');
+}
+function genSub4(i){
+  const ty=i%10,a=R(4,10),b=R(1,a-1),c=a-b;
+  if(ty===0)return mkFill(a+' − '+b+' = ___','',c,'Start with '+a+' and take away '+b+'. '+c+' are left.');
+  if(ty===1)return mkFill(a+' − ___ = '+c,'',b,a+' − '+b+' = '+c+'.');
+  if(ty===2)return mkFill('___ − '+b+' = '+c,'',a,c+' + '+b+' = '+a+', so '+a+' − '+b+' = '+c+'.');
+  if(ty===3){const w=pick([['cookies','🍪','are eaten'],['balloons','🎈','pop'],['ducks','🦆','swim away'],['stars','⭐','fall down']]);return mkFill('Zion has '+a+' '+w[0]+' '+w[1]+'. '+b+' '+w[2]+'. How many are left? ___','',c,a+' − '+b+' = '+c+'.');}
+  if(ty===4){const th=pick([['apples','🍎'],['fish','🐟'],['frogs','🐸']]);return mk('There are '+a+' '+th[0]+'. '+b+' have a cross. How many do NOT have a cross?',crossRow(a,b,th[1]),c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'.');}
+  if(ty===5)return mkFill(b+' + ___ = '+a,'',c,'Think of the addition friend. '+b+' + '+c+' = '+a+'.');
+  if(ty===6)return mkFill('Start at '+a+' and count back '+b+'. Where do you land? ___','',c,a+' − '+b+' = '+c+'.');
+  if(ty===7){const truth=R(0,1)===1;const shown=truth?c:c+R(1,2);return tfq(a+' − '+b+' = '+shown,truth,a+' − '+b+' = '+c+(truth?'.':', not '+shown+'.'));}
+  if(ty===8)return mk('Which one has the SAME answer as '+a+' − '+b+'?','',(a+1)+' − '+(b+1),[(a+1)+' − '+(b+1),(a+1)+' − '+b,a+' − '+(b+1),(a+2)+' − '+b],'Both numbers go up by 1, so the gap stays the same. '+(a+1)+' − '+(b+1)+' = '+c+'.');
+  const n=R(2,10);if(R(0,1))return mkFill(n+' − '+n+' = ___','',0,'Taking away everything leaves 0.');
+  return mkFill(n+' − 0 = ___','',n,'Taking away nothing leaves '+n+'.');
+}
+TOPICS.forEach(function(T,k){T.gen4=[genPlace4,genTen4,genTally4,genEO4,genBond4,genHundred4,genSub4][k];});
+
 function build(ti,N){
-  const T=TOPICS[ti],G=(EDITION===3?T.gen3:EDITION===2?T.gen2:T.gen),seen=new Set(),out=[];let g=0,miss=0;
+  const T=TOPICS[ti],G=(EDITION===4?T.gen4:EDITION===3?T.gen3:EDITION===2?T.gen2:T.gen),seen=new Set(),out=[];let g=0,miss=0;
   N=N||10;while(out.length<N&&g++<1500){
     const q=G(out.length+miss);
-    if(seen.has(q.key)){miss++;continue;}
+    if(!q||seen.has(q.key)){miss++;continue;}
     seen.add(q.key);q.topic=ti;out.push(q);
   }
   return out;
@@ -533,6 +642,7 @@ function build(ti,N){
 /* ---------- app ---------- */
 let S=null,soundOn=true,AC=null;
 const app=document.getElementById('app');
+function sfx(){return ['','B','C','D'][EDITION-1];}
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 function beep(freqs){
   if(!soundOn)return;
@@ -575,27 +685,33 @@ function bindSound(){
   const b=document.getElementById('snd');
   if(b)b.onclick=function(){soundOn=!soundOn;b.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';};
 }
+function setBtn(id,n,label){
+  return '<button class="iconbtn" id="'+id+'" style="'+(EDITION===n?'background:#ffd166;color:#1d1b4b;font-weight:800':'')+'">'+label+'</button>';
+}
 function home(){
   S=null;
-  let h=topBar()+'<div class="hero"><span class="rocket">🚀</span><h1>Hi Zion! Ready for blast off?</h1><p>Visit each planet and answer 10 number questions. Collect all the stars!</p><div class="btns" style="margin-top:12px"><button class="iconbtn" id="setA" style="'+(EDITION===1?'background:#ffd166;color:#1d1b4b;font-weight:800':'')+'">Set A</button><button class="iconbtn" id="setB" style="'+(EDITION===2?'background:#ffd166;color:#1d1b4b;font-weight:800':'')+'">✨ Set B (new questions)</button><button class="iconbtn" id="setC" style="'+(EDITION===3?'background:#ffd166;color:#1d1b4b;font-weight:800':'')+'">🌟 Set C (100 new)</button></div></div><div class="grid">';
+  let h=topBar()+'<div class="hero"><span class="rocket">🚀</span><h1>Hi Zion! Ready for blast off?</h1><p>Visit each planet and answer 10 number questions. Collect all the stars!</p><div class="btns" style="margin-top:12px">'+
+    setBtn('setA',1,'Set A')+setBtn('setB',2,'✨ Set B (new questions)')+setBtn('setC',3,'🌟 Set C (100 new)')+setBtn('setD',4,'✏️ Set D (100 new + fill in the gap)')+
+    '</div></div><div class="grid">';
   TOPICS.forEach(function(T,i){
-    const best=store('zion_best'+['','B','C'][EDITION-1]+'_'+T.id);
+    const best=store('zion_best'+sfx()+'_'+T.id);
     const st=best===null?'☆☆☆':starStr(starsFor(Number(best)*10));
     h+='<button class="planet" style="background:'+T.color+'" data-i="'+i+'"><span class="em">'+T.emoji+'</span><span class="nm">'+T.name+'</span><span class="ds">'+T.desc+'</span><span class="st">'+st+'</span></button>';
   });
-  h+='</div><button class="full" id="fullbtn">'+(EDITION===3?'🌌 Mega Mission: 100 new questions':'🌌 Full Mission: all 70 questions')+'</button><div class="foot">Tip: tap 🔊 Read to me on any question to hear it.</div>';
+  h+='</div><button class="full" id="fullbtn">'+(EDITION>=3?'🌌 Mega Mission: 100 new questions':'🌌 Full Mission: all 70 questions')+'</button><div class="foot">Tip: tap 🔊 Read to me on any question to hear it.</div>';
   app.innerHTML=h;bindSound();
   app.querySelectorAll('.planet').forEach(function(b){b.onclick=function(){start('topic',Number(b.dataset.i));};});
   document.getElementById('fullbtn').onclick=function(){start('full');};
   document.getElementById('setA').onclick=function(){EDITION=1;store('zion_set','1');home();};
-  document.getElementById('setC').onclick=function(){EDITION=3;store('zion_set','3');home();};
   document.getElementById('setB').onclick=function(){EDITION=2;store('zion_set','2');home();};
+  document.getElementById('setC').onclick=function(){EDITION=3;store('zion_set','3');home();};
+  document.getElementById('setD').onclick=function(){EDITION=4;store('zion_set','4');home();};
   window.scrollTo(0,0);
 }
 function start(mode,ti){
   let qs=[];
   if(mode==='topic')qs=build(ti);
-  else TOPICS.forEach(function(_,k){qs=qs.concat(build(k,EDITION===3?(k<2?15:14):10));});
+  else TOPICS.forEach(function(_,k){qs=qs.concat(build(k,EDITION>=3?(k<2?15:14):10));});
   S={mode:mode,ti:ti,qs:qs,i:0,score:0,done:false,by:TOPICS.map(function(){return [0,0];})};
   showQ();
 }
@@ -604,26 +720,54 @@ function showQ(){
   const pct=Math.round(S.i/S.qs.length*100);
   let h=topBar()+'<div class="bar"><button class="iconbtn" id="back">⬅ Home</button><div class="prog"><i style="width:'+pct+'%"></i></div><div class="pill">'+(S.i+1)+' / '+S.qs.length+'</div><div class="pill">⭐ '+S.score+'</div></div>';
   h+='<div class="card"><div class="qhead"><span class="tag" style="background:'+T.color+'">'+T.emoji+' '+T.name+'</span><button class="say" id="say">🔊 Read to me</button></div>';
-  h+='<div class="qtext">'+q.text+'</div>'+(q.visual?'<div class="visual">'+q.visual+'</div>':'')+'<div class="opts">';
-  q.options.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>';});
-  h+='</div><div id="fb"></div></div>';
+  h+='<div class="qtext">'+q.text.replace(/___/g,'<span class="gap"></span>')+'</div>'+(q.visual?'<div class="visual">'+q.visual+'</div>':'');
+  if(q.fill){
+    h+='<div class="fillhint">✏️ Fill in the gap: type your answer</div><div class="fillrow"><input id="fi" type="text" inputmode="numeric" autocomplete="off" placeholder="?"><button class="btn" id="chk">Check ✔</button></div>';
+  }else{
+    h+='<div class="opts">';
+    q.options.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>';});
+    h+='</div>';
+  }
+  h+='<div id="fb"></div></div>';
   app.innerHTML=h;bindSound();
   document.getElementById('back').onclick=function(){if(confirm('Go back home? Your answers in this round will be lost.'))home();};
   document.getElementById('say').onclick=function(){speak(q.text);};
-  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answer(Number(b.dataset.k));};});
+  if(q.fill){
+    const inp=document.getElementById('fi');
+    document.getElementById('chk').onclick=answerFill;
+    inp.onkeydown=function(e){if(e.key==='Enter')answerFill();};
+    setTimeout(function(){try{inp.focus({preventScroll:true});}catch(e){}},50);
+  }else{
+    app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answer(Number(b.dataset.k));};});
+  }
   window.scrollTo(0,0);
 }
 function answer(k){
   if(S.done)return;
-  S.done=true;
-  const q=S.qs[S.i],ok=k===q.answer;
+  const q=S.qs[S.i];
   const btns=app.querySelectorAll('.opt');
   btns.forEach(function(b,j){b.disabled=true;if(j===q.answer)b.classList.add('right');else if(j===k)b.classList.add('wrong');});
+  finish(k===q.answer,q.options[q.answer]);
+}
+function answerFill(){
+  if(S.done)return;
+  const q=S.qs[S.i],inp=document.getElementById('fi');
+  const v=inp.value.replace(/\s+/g,'');
+  if(!v){inp.focus();return;}
+  const ok=v===q.fillAnswer;
+  inp.disabled=true;inp.classList.add(ok?'right':'wrong');
+  document.getElementById('chk').disabled=true;
+  finish(ok,q.fillAnswer);
+}
+function finish(ok,correctLabel){
+  if(S.done)return;
+  S.done=true;
+  const q=S.qs[S.i];
   S.by[q.topic][1]++;
   if(ok){S.score++;S.by[q.topic][0]++;burst();beep([523,659,784]);}else beep([262,196]);
   const praise=['Awesome!','Great job, Zion!','You got it!','Super!','Brilliant!'];
   const last=S.i===S.qs.length-1;
-  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'<b class="big">✅ '+pick(praise)+'</b>':'<b class="big">Not quite. The answer is '+q.options[q.answer]+'.</b>')+q.explain+'</div><button class="next" id="nx">'+(last?'See my stars ⭐':'Next ➜')+'</button>';
+  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'<b class="big">✅ '+pick(praise)+'</b>':'<b class="big">Not quite. The answer is '+correctLabel+'.</b>')+q.explain+'</div><button class="next" id="nx">'+(last?'See my stars ⭐':'Next ➜')+'</button>';
   const nx=document.getElementById('nx');
   nx.onclick=function(){S.done=false;if(last)results();else{S.i++;showQ();}};
   nx.scrollIntoView({behavior:'smooth',block:'center'});
@@ -632,8 +776,8 @@ function results(){
   const tot=S.qs.length,p=Math.round(S.score/tot*100),n=starsFor(p);
   const msg=p>=90?'Super Space Captain! 🧑‍🚀':p>=70?'Great Astronaut! 🌟':p>=40?'Good try, keep practising! 🚀':'Let\'s try again, you can do it! 💪';
   if(S.mode==='topic'){
-    const id=TOPICS[S.ti].id,old=Number(store('zion_best'+['','B','C'][EDITION-1]+'_'+id)||0);
-    if(S.score>old)store('zion_best'+['','B','C'][EDITION-1]+'_'+id,String(S.score));
+    const id=TOPICS[S.ti].id,old=Number(store('zion_best'+sfx()+'_'+id)||0);
+    if(S.score>old)store('zion_best'+sfx()+'_'+id,String(S.score));
   }
   let h=topBar()+'<div class="card res"><div class="big">'+(n>=2?'🏆':'🚀')+'</div><h2>'+msg+'</h2><div class="stars">'+starStr(n)+'</div><div class="sc">'+S.score+' out of '+tot+' correct</div>';
   if(S.mode==='full'){
@@ -648,7 +792,7 @@ function results(){
   document.getElementById('hm').onclick=home;
   window.scrollTo(0,0);
 }
-EDITION=store('zion_set')==='3'?3:store('zion_set')==='2'?2:1;
+EDITION=({'2':2,'3':3,'4':4})[store('zion_set')]||1;
 home();
 </script>
 </body>
