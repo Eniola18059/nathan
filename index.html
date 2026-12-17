@@ -1,799 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zion's Number Mission</title>
+<title>Number Adventures: Learn Maths and Take the Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--ink:#23305e;--sun:#ffc83d;--coral:#ff6f59;--mint:#2fae88;--sky:#e2f2ff;--paper:#fffdf6;--line:#d9e2f2;color-scheme:light}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{font-family:"Trebuchet MS","Chalkboard SE","Comic Sans MS",system-ui,sans-serif;color:#1d1b4b;background:linear-gradient(160deg,#0b1030 0%,#231a63 55%,#3b1f7a 100%);background-attachment:fixed;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#ffe66d,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),radial-gradient(2px 2px at 230px 170px,#fff,transparent),radial-gradient(1.5px 1.5px at 300px 90px,#a5f3fc,transparent);background-size:320px 220px;opacity:.7;animation:tw 4s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.35}to{opacity:.85}}
-#app{position:relative;max-width:860px;margin:0 auto;padding:16px 14px 40px}
-h1,h2,h3{margin:0}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;margin-bottom:12px}
-.logo{font-size:1.25rem;font-weight:800}
-.iconbtn{border:none;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:8px 14px;font-size:1rem;cursor:pointer;font-family:inherit}
-.iconbtn:hover{background:rgba(255,255,255,.28)}
-.hero{text-align:center;color:#fff;padding:14px 8px 8px}
-.hero .rocket{font-size:4.2rem;display:inline-block;animation:fly 3s ease-in-out infinite}
-@keyframes fly{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
-.hero h1{font-size:2rem;margin-top:4px}
-.hero p{margin:8px auto 0;max-width:520px;font-size:1.1rem;opacity:.92}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:18px}
-.planet{border:none;border-radius:22px;padding:16px;text-align:left;cursor:pointer;color:#1d1b4b;font-family:inherit;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s;position:relative;overflow:hidden}
-.planet:hover{transform:translateY(-4px)}
-.planet:active{transform:translateY(2px)}
-.planet .em{font-size:2.6rem;display:block}
-.planet .nm{font-size:1.15rem;font-weight:800;margin-top:4px;display:block}
-.planet .ds{font-size:.92rem;opacity:.85;display:block;margin-top:2px}
-.planet .st{margin-top:8px;font-size:1.15rem;letter-spacing:2px;display:block;min-height:1.4em}
-.full{display:block;width:100%;margin-top:18px;border:none;border-radius:22px;padding:18px;font-family:inherit;font-size:1.35rem;font-weight:800;cursor:pointer;color:#1d1b4b;background:linear-gradient(90deg,#ffd166,#ff9f1c);box-shadow:0 6px 0 rgba(0,0,0,.3)}
-.full:hover{filter:brightness(1.06)}
-.card{background:#fff;border-radius:26px;padding:20px 18px;box-shadow:0 8px 0 rgba(0,0,0,.22)}
-.bar{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:12px;flex-wrap:wrap}
-.prog{flex:1;min-width:140px;height:16px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,#06d6a0,#ffd166);border-radius:99px;transition:width .3s}
-.pill{background:rgba(255,255,255,.18);border-radius:99px;padding:6px 12px;font-weight:700;white-space:nowrap}
-.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
-.tag{font-size:.9rem;font-weight:800;padding:4px 12px;border-radius:99px;color:#1d1b4b}
-.say{border:none;background:#e0f2fe;border-radius:99px;padding:8px 14px;font-size:1rem;cursor:pointer;font-family:inherit;font-weight:700;color:#075985}
-.say:hover{background:#bae6fd}
-.qtext{font-size:1.6rem;font-weight:800;line-height:1.3;margin:10px 0}
-.visual{display:flex;justify-content:center;margin:10px 0 14px;overflow-x:auto}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.opt{border:4px solid #c7d2fe;background:#eef2ff;border-radius:20px;padding:16px 10px;font-size:1.5rem;font-weight:800;font-family:inherit;color:#1d1b4b;cursor:pointer;transition:transform .12s;min-height:70px}
-.opt:hover:not(:disabled){transform:scale(1.03);background:#e0e7ff}
-.opt:disabled{cursor:default}
-.opt.right{background:#d1fae5;border-color:#10b981}
-.opt.wrong{background:#fee2e2;border-color:#ef4444;animation:shake .35s}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.fb{margin-top:14px;border-radius:18px;padding:14px 16px;font-size:1.15rem;line-height:1.45}
-.fb.good{background:#ecfdf5;border:3px solid #10b981}
-.fb.bad{background:#fff7ed;border:3px solid #fb923c}
-.fb b.big{display:block;font-size:1.35rem;margin-bottom:4px}
-.next{display:block;margin:14px 0 0 auto;border:none;border-radius:18px;padding:14px 28px;font-size:1.3rem;font-weight:800;font-family:inherit;background:#6c5ce7;color:#fff;cursor:pointer;box-shadow:0 5px 0 #4c3fb8}
-.next:hover{filter:brightness(1.08)}
-.res{text-align:center}
-.res .big{font-size:4rem}
-.res h2{font-size:1.9rem;margin:6px 0}
-.res .stars{font-size:3rem;letter-spacing:6px}
-.res .sc{font-size:1.5rem;font-weight:800;margin:8px 0}
-.brk{display:grid;gap:8px;margin:16px 0;text-align:left}
-.brk div{display:flex;justify-content:space-between;gap:8px;background:#f1f5f9;border-radius:14px;padding:10px 14px;font-size:1.05rem}
-.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.btn{border:none;border-radius:18px;padding:14px 24px;font-size:1.15rem;font-weight:800;font-family:inherit;cursor:pointer;background:#6c5ce7;color:#fff;box-shadow:0 5px 0 #4c3fb8}
-.btn.alt{background:#ffd166;color:#1d1b4b;box-shadow:0 5px 0 #c99a2e}
-.btn:disabled{opacity:.6;cursor:default}
-.foot{color:#c7d2fe;text-align:center;font-size:.9rem;margin-top:22px}
-/* fill in the gap */
-.gap{display:inline-block;min-width:70px;border-bottom:5px solid #6c5ce7;margin:0 4px;vertical-align:baseline;height:1.1em}
-.fillrow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.fillhint{text-align:center;font-weight:800;color:#6c5ce7;margin-top:6px;font-size:1.05rem}
-#fi{width:150px;border:4px solid #c7d2fe;background:#eef2ff;border-radius:20px;padding:12px 10px;font-size:2rem;font-weight:800;text-align:center;font-family:inherit;color:#1d1b4b;outline:none}
-#fi:focus{border-color:#6c5ce7;background:#fff}
-#fi.right{background:#d1fae5;border-color:#10b981}
-#fi.wrong{background:#fee2e2;border-color:#ef4444;animation:shake .35s}
-/* visuals */
-.blocks{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap;justify-content:center}
-.tens{display:flex;gap:8px;align-items:flex-end}
-.rod{display:flex;flex-direction:column;border:2px solid #1d4ed8;border-radius:5px;overflow:hidden;background:#3b82f6}
-.rod i{display:block;width:16px;height:9px;border-top:1px solid #bfdbfe}
-.rod i:first-child{border-top:none}
-.ones{display:grid;grid-template-columns:repeat(3,18px);gap:4px}
-.ones b{display:block;width:18px;height:18px;border-radius:4px;background:#f59e0b;border:2px solid #b45309}
-.cap{width:100%;text-align:center;font-size:.95rem;color:#475569;margin-top:6px}
-.tallysvg{max-width:100%;height:auto}
-.tallysvg line{stroke:#312e81;stroke-width:5;stroke-linecap:round}
-.tallysvg line.d{stroke:#ef476f}
-.tfs{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-.tf{display:grid;grid-template-columns:repeat(5,34px);grid-template-rows:repeat(2,34px);gap:0;border:3px solid #0f766e;background:#fff}
-.tf .cell{border:1px solid #0f766e;display:flex;align-items:center;justify-content:center}
-.tf i{display:block;width:24px;height:24px;border-radius:50%;background:#ef476f}
-.bond line{stroke:#6c5ce7;stroke-width:4}
-.bond circle{fill:#fff;stroke:#6c5ce7;stroke-width:4}
-.bond circle.q{fill:#ffe66d}
-.bond text{font-size:34px;font-weight:800;text-anchor:middle;fill:#1d1b4b;font-family:inherit}
-.items{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:2rem}
-.it{position:relative;display:inline-block}
-.it.gone{opacity:.35}
-.it.gone::after{content:"✖";position:absolute;inset:0;color:#ef4444;font-size:1.3rem;display:flex;align-items:center;justify-content:center;opacity:1}
-.dots{display:grid;grid-template-columns:repeat(2,34px);gap:8px 14px}
-.dots span{width:34px;height:34px;border-radius:50%;background:#06b6d4;display:block}
-.dots span.lone{background:#f97316}
-.conf{position:fixed;font-size:1.8rem;pointer-events:none;z-index:50;animation:up 1.2s ease-out forwards}
-@keyframes up{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-240px) scale(1.3) rotate(40deg);opacity:0}}
-@media(max-width:520px){.qtext{font-size:1.35rem}.opt{font-size:1.3rem}.hero h1{font-size:1.6rem}.tf{grid-template-columns:repeat(5,28px);grid-template-rows:repeat(2,28px)}.tf i{width:20px;height:20px}}
+body{margin:0;background:var(--paper);color:var(--ink);font:600 18px/1.55 Nunito,system-ui,sans-serif}
+h1,h2,h3,.fun{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0}
+header{background:var(--ink);color:#fff;padding:28px 20px 22px}
+.wrap{max-width:860px;margin:0 auto}
+.tiles{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tiles span{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:700 26px Fredoka,sans-serif;color:var(--ink);transform:rotate(-4deg)}
+.tiles span:nth-child(2n){transform:rotate(3deg)}
+header h1{font-size:clamp(30px,6vw,46px)}
+header p{margin:8px 0 0;color:#cdd8f7;max-width:46ch}
+nav{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:3px solid var(--ink);overflow-x:auto}
+nav .wrap{display:flex;gap:8px;padding:10px 14px;width:max-content;min-width:100%}
+nav button{font:700 15px Nunito,sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav button[aria-current=true]{background:var(--ink);color:#fff}
+nav button.q{background:var(--coral);color:#fff}
+nav button.q[aria-current=true]{background:var(--ink)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+main{padding:26px 16px 60px}
+.lesson h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
+.lead{color:#47558a;margin:0 0 18px}
+.box{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:5px 5px 0 var(--ink)}
+.box h3{font-size:21px;margin-bottom:6px}
+.tip{background:var(--sun)}
+.ex{background:var(--sky)}
+.big{font:700 24px Fredoka,sans-serif}
+.pv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-top:10px}
+.pv div{background:var(--sky);border:2px solid var(--ink);border-radius:12px;padding:8px 2px}
+.pv b{display:block;font:700 34px Fredoka,sans-serif}
+.pv small{font-weight:800;font-size:14px}
+input[type=number]{font:700 22px Fredoka,sans-serif;width:150px;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chips button{font:700 20px Fredoka,sans-serif;width:52px;height:52px;border-radius:14px;border:3px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--coral);color:#fff}
+.table{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;font:700 20px Fredoka,sans-serif}
+.table div{background:var(--sky);border-radius:10px;padding:6px 10px}
+.steps li{margin:4px 0}
+.nextrow{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.btn{font:700 19px Fredoka,sans-serif;background:var(--mint);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 20px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;border:2px solid var(--ink)}
+.bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;font-weight:800;margin:10px 0 6px;color:#47558a}
+.qtext{font:700 clamp(22px,4.5vw,30px) Fredoka,sans-serif;margin:14px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;font:700 21px Nunito,sans-serif;padding:14px 16px;border:3px solid var(--ink);background:#fff;border-radius:14px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){background:var(--sky)}
+.opt.right{background:var(--mint);color:#fff}
+.opt.wrong{background:var(--coral);color:#fff}
+.fb{min-height:30px;margin:14px 0 0;font:700 21px Fredoka,sans-serif}
+.score{font:700 64px Fredoka,sans-serif}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:12px 0}
+.res div{background:var(--sky);border-radius:10px;padding:8px 12px;font-size:16px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<header><div class="wrap">
+<div class="tiles" aria-hidden="true"><span style="background:var(--sun)">6</span><span style="background:var(--coral)">7</span><span style="background:var(--mint)">8</span><span style="background:#9ccbff">9</span></div>
+<h1>Number Adventures</h1>
+<p>Learn big numbers, times tables, sharing and clever tricks. Then test yourself with 60 quiz questions.</p>
+</div></header>
+<nav aria-label="Lessons"><div class="wrap" id="nav"></div></nav>
+<main><div class="wrap" id="view"></div></main>
+
 <script>
-//GEN-START
-const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const pick=a=>a[R(0,a.length-1)];
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
-function opts(correct,cands,n){
-  n=n||4;
-  const num=typeof correct==='number';
-  const out=[String(correct)];
-  for(const c of shuffle(cands)){
-    if(num&&(!Number.isInteger(c)||c<0||c>100))continue;
-    const s=String(c);
-    if(!out.includes(s))out.push(s);
-    if(out.length>=n)break;
-  }
-  let g=0;
-  while(num&&out.length<n&&g++<300){
-    const c=correct+R(-6,6);
-    if(c>=0&&c<=100&&!out.includes(String(c)))out.push(String(c));
-  }
-  return out;
-}
-function mk(text,visual,correct,options,explain){
-  const o=shuffle(options.map(String));
-  return {text:text,visual:visual||'',options:o,answer:o.indexOf(String(correct)),explain:explain,key:text+'|'+(visual||'')+'|'+correct};
-}
-/* fill in the gap: the child types the missing number */
-function mkFill(text,visual,ans,explain){
-  return {text:text,visual:visual||'',options:[],fill:true,fillAnswer:String(ans),explain:explain,key:'F|'+text+'|'+(visual||'')+'|'+ans};
-}
-/* ---------- visual helpers ---------- */
-function blocks(t,o){
-  let h='<div class="blocks"><div class="tens">';
-  for(let i=0;i<t;i++)h+='<div class="rod">'+'<i></i>'.repeat(10)+'</div>';
-  h+='</div><div class="ones">';
-  for(let i=0;i<o;i++)h+='<b></b>';
-  return h+'</div><div class="cap">A tall blue rod is 1 ten (10). A small orange cube is 1 one.</div></div>';
-}
-function tally(g,r){
-  const gw=64,w=(g+(r?1:0))*gw+10;
-  let s='<svg class="tallysvg" viewBox="0 0 '+w+' 70" width="'+w+'" height="70">';
-  let x=14;
-  for(let k=0;k<g;k++){
-    for(let j=0;j<4;j++)s+='<line x1="'+(x+j*11)+'" y1="8" x2="'+(x+j*11)+'" y2="62"/>';
-    s+='<line class="d" x1="'+(x-6)+'" y1="50" x2="'+(x+40)+'" y2="18"/>';
-    x+=gw;
-  }
-  for(let j=0;j<r;j++)s+='<line x1="'+(x+j*11)+'" y1="8" x2="'+(x+j*11)+'" y2="62"/>';
-  return s+'</svg>';
-}
-function frames(n){
-  let h='<div class="tfs">',left=n;
-  for(let f=0;f<Math.ceil(n/10);f++){
-    h+='<div class="tf">';
-    for(let c=0;c<10;c++)h+='<span class="cell">'+(c<Math.min(10,left)?'<i></i>':'')+'</span>';
-    h+='</div>';left-=10;
-  }
-  return h+'</div>';
-}
-function bond(w,a,b,miss){
-  const t=function(v,k){return miss===k?'?':v;};
-  const c=function(k){return miss===k?'q':'';};
-  return '<svg class="bond" viewBox="0 0 260 190" width="260" height="190"><line x1="116" y1="68" x2="76" y2="110"/><line x1="144" y1="68" x2="184" y2="110"/>'+
-  '<circle class="'+c('w')+'" cx="130" cy="38" r="34"/><circle class="'+c('a')+'" cx="62" cy="142" r="34"/><circle class="'+c('b')+'" cx="198" cy="142" r="34"/>'+
-  '<text x="130" y="49">'+t(w,'w')+'</text><text x="62" y="153">'+t(a,'a')+'</text><text x="198" y="153">'+t(b,'b')+'</text></svg>';
-}
-function crossRow(a,b,emo){
-  let h='<div class="items">';
-  for(let i=0;i<a;i++)h+='<span class="it'+(i>=a-b?' gone':'')+'">'+emo+'</span>';
-  return h+'</div>';
-}
-function pairDots(n){
-  let h='<div class="dots">';
-  for(let i=0;i<n;i++)h+='<span class="'+((n%2===1&&i===n-1)?'lone':'')+'"></span>';
-  return h+'</div>';
-}
-/* ---------- topic 1: place value ---------- */
-function genPlace(i){
-  const t=R(1,9);let o=R(1,9);while(o===t)o=R(1,9);
-  const n=t*10+o;
-  const ty=i%4;
-  if(ty===0)return mk('How many are there in all?',blocks(t,o),n,opts(n,[o*10+t,t+o,n+10,n-10,n+1,n-1]),t+' tens is '+(t*10)+'. Add '+o+' ones and you get '+n+'.');
-  if(ty===1)return mk(n+' = ___ tens and ___ ones','',t+' tens and '+o+' ones',opts(t+' tens and '+o+' ones',[o+' tens and '+t+' ones',(t+1)+' tens and '+o+' ones',t+' tens and '+Math.abs(o-1)+' ones',(t-1)+' tens and '+o+' ones']),'In '+n+', the first digit '+t+' is the tens and the second digit '+o+' is the ones.');
-  if(ty===2)return mk('In the number '+n+', what does the '+o+' stand for?','',o+' ones',opts(o+' ones',[o+' tens',t+' ones',t+' tens',n+' ones']),'The digit on the right is the ones place. So the '+o+' means '+o+' ones.');
-  return mk(t+' tens and '+o+' ones make which number?','',n,opts(n,[o*10+t,t+o,n+10,n-10,t*10]),t+' tens is '+(t*10)+', plus '+o+' ones makes '+n+'.');
-}
-/* ---------- topic 2: add / subtract 10 ---------- */
-function genTen(i){
-  const ty=i%6;
-  const nm=R(1,89),ns=R(11,99);
-  const names=[['stickers','⭐'],['marbles','🔵'],['stamps','🏷️'],['beads','🟣']];
-  const it=pick(names);
-  if(ty===0)return mk('What is 10 more than '+nm+'?','',nm+10,opts(nm+10,[nm+1,nm-1,nm+20,nm-10,nm+9]),'10 more means the tens digit goes up by 1. '+nm+' → '+(nm+10)+'.');
-  if(ty===1)return mk('What is 10 less than '+ns+'?','',ns-10,opts(ns-10,[ns-1,ns+1,ns-20,ns+10,ns-9]),'10 less means the tens digit goes down by 1. '+ns+' → '+(ns-10)+'.');
-  if(ty===2)return mk(nm+' + 10 = ?','',nm+10,opts(nm+10,[nm+1,nm+20,nm-10,nm+11,nm+9]),'Adding 10 adds one more ten. '+nm+' + 10 = '+(nm+10)+'.');
-  if(ty===3)return mk(ns+' − 10 = ?','',ns-10,opts(ns-10,[ns-1,ns-20,ns+10,ns-11,ns+1]),'Taking away 10 takes away one ten. '+ns+' − 10 = '+(ns-10)+'.');
-  if(ty===4)return mk('Zion has '+nm+' '+it[0]+' '+it[1]+'. He gets 10 more. How many does he have now?','',nm+10,opts(nm+10,[nm+1,nm-10,nm+20,nm+11,nm+9]),nm+' + 10 = '+(nm+10)+'. The tens digit goes up by 1.');
-  return mk('Zion has '+ns+' '+it[0]+' '+it[1]+'. He gives away 10. How many are left?','',ns-10,opts(ns-10,[ns-1,ns+10,ns-20,ns-11,ns+1]),ns+' − 10 = '+(ns-10)+'. The tens digit goes down by 1.');
-}
-/* ---------- topic 3: counting and tallying by 5 ---------- */
-function genTally(i){
-  const ty=[0,1,0,2,0,1,0,2,0,1][i%10];
-  if(ty===0){
-    const g=R(1,4),r=R(0,4),tot=5*g+r;
-    return mk('How many tally marks are there?',tally(g,r),tot,opts(tot,[4*g+r,g+r,tot+1,tot-1,5*g+r+5,5*g-1+r]),'Each group with the red line is 5. '+g+' group'+(g>1?'s':'')+' = '+(5*g)+(r?', plus '+r+' more = '+tot:'')+'.');
-  }
-  if(ty===1){
-    if(R(0,1)){
-      const a=5*R(1,6),ans=a+15;
-      return mk('Count by 5s: '+a+', '+(a+5)+', '+(a+10)+', ___','',ans,opts(ans,[ans-4,ans+1,ans+5,ans-5,ans+10,ans-1]),'Each number is 5 more. '+(a+10)+' + 5 = '+ans+'.');
-    }
-    const a=5*R(5,9),ans=a-15;
-    return mk('Count back by 5s: '+a+', '+(a-5)+', '+(a-10)+', ___','',ans,opts(ans,[ans-1,ans+1,ans+5,ans-5,ans+4,ans-4]),'Each number is 5 less. '+(a-10)+' − 5 = '+ans+'.');
-  }
-  if(R(0,1)){
-    const k=R(2,6);
-    return mk('One tally group shows 5. How many marks are in '+k+' tally groups?','',5*k,opts(5*k,[4*k,k+5,5*k+5,5*k-5,10*k,5*k+1]),k+' groups of 5 is '+(5*k)+'. Count by 5s '+k+' times.');
-  }
-  const k=R(2,6);
-  return mk('How many groups of 5 are in '+(5*k)+'?','',k,opts(k,[k+1,k-1,k+2,5,k*2]),'Count by 5s: '+Array.from({length:k},function(_,j){return 5*(j+1);}).join(', ')+'. That is '+k+' groups.');
-}
-/* ---------- topic 4: even and odd ---------- */
-function threeOdd(){const s=new Set();while(s.size<3)s.add(2*R(0,24)+1);return Array.from(s);}
-function threeEven(){const s=new Set();while(s.size<3)s.add(2*R(1,25));return Array.from(s);}
-function genEO(i){
-  const ty=[0,2,4,1,5,0,2,3,4,5][i%10];
-  if(ty===0){
-    const e=2*R(1,25),o=threeOdd();
-    return mk('Which number is EVEN?','',e,opts(e,o),'Even numbers end in 0, 2, 4, 6 or 8. '+e+' ends in '+(e%10)+'.');
-  }
-  if(ty===2){
-    const od=2*R(0,24)+1,ev=threeEven();
-    return mk('Which number is ODD?','',od,opts(od,ev),'Odd numbers end in 1, 3, 5, 7 or 9. '+od+' ends in '+(od%10)+'.');
-  }
-  if(ty===1){
-    const n=R(10,49);
-    const right=n%2===0?'Even':'Odd';
-    return mk('Is '+n+' an even number or an odd number?','',right,['Even','Odd'],n+' ends in '+(n%10)+', so it is '+right.toLowerCase()+'.');
-  }
-  if(ty===3){
-    const n=R(3,13);
-    const right=n%2===0?'Even':'Odd';
-    return mk('Put the dots in pairs. Is the number of dots even or odd?',pairDots(n),right,['Even','Odd'],n%2===0?'Every dot has a partner, so '+n+' is even.':'One dot is left without a partner, so '+n+' is odd.');
-  }
-  if(ty===4){
-    if(R(0,1)){
-      const a=2*R(1,10),ans=a+6;
-      return mk('What comes next? '+a+', '+(a+2)+', '+(a+4)+', ___','',ans,opts(ans,[ans+1,ans-1,ans+2,ans+3,ans-2]),'These are even numbers. They go up by 2 each time. '+(a+4)+' + 2 = '+ans+'.');
-    }
-    const a=2*R(0,9)+1,ans=a+6;
-    return mk('What comes next? '+a+', '+(a+2)+', '+(a+4)+', ___','',ans,opts(ans,[ans+1,ans-1,ans+2,ans+3,ans-2]),'These are odd numbers. They go up by 2 each time. '+(a+4)+' + 2 = '+ans+'.');
-  }
-  const mkList=function(arr){return arr.slice().sort(function(x,y){return x-y;}).join(', ');};
-  const good=threeEven();
-  const badS=new Set();let gg=0;
-  while(badS.size<3&&gg++<200){const e=threeEven();e[R(0,2)]=2*R(0,24)+1;const s=mkList(e);if(s!==mkList(good))badS.add(s);}
-  return mk('Which group has ONLY even numbers?','',mkList(good),[mkList(good)].concat(Array.from(badS)),'Every number in the right group ends in 0, 2, 4, 6 or 8.');
-}
-/* ---------- topic 5: number bonds & fact families ---------- */
-function genBond(i){
-  const ty=[0,1,2,3,4,5,0,2,3,4][i%10];
-  const w=R(4,10),a=R(1,w-1),b=w-a;
-  if(ty===0){
-    const m=R(0,1)?'a':'b';
-    const ans=m==='a'?a:b,shown=m==='a'?b:a;
-    return mk('Finish the number bond. What is the missing part?',bond(w,a,b,m),ans,opts(ans,[w,shown,ans+1,ans-1,w+shown]),'The two parts make the whole. '+shown+' + ? = '+w+'. The missing part is '+ans+'.');
-  }
-  if(ty===1)return mk('Finish the number bond. What is the whole?',bond(w,a,b,'w'),w,opts(w,[Math.abs(a-b),w+1,w-1,a,b+a+1]),'Put the parts together. '+a+' + '+b+' = '+w+'.');
-  if(ty===2)return mk(a+' + ___ = '+w,'',b,opts(b,[w,a,b+1,b-1,w+a]),'Think: what goes with '+a+' to make '+w+'? '+a+' + '+b+' = '+w+'.');
-  if(ty===3){
-    let x=R(1,8),y=R(1,9-x);while(x===y){x=R(1,8);y=R(1,9-x);}
-    const z=x+y;
-    return mk('Fact family: '+x+', '+y+', '+z+'.   '+x+' + '+y+' = '+z+'   '+y+' + '+x+' = '+z+'   '+z+' − '+x+' = '+y+'   '+z+' − '+y+' = ___','',x,opts(x,[y,z,x+1,x-1,z+x]),'The whole '+z+' take away '+y+' leaves the other part, '+x+'.');
-  }
-  if(ty===4){
-    let x=R(1,8),y=R(1,9-x);while(x===y){x=R(1,8);y=R(1,9-x);}
-    const z=x+y,mx=Math.max(x,y),mn=Math.min(x,y);
-    const right=z+' − '+x+' = '+y;
-    return mk('Which number sentence is in the same fact family as '+x+' + '+y+' = '+z+'?','',right,[right,z+' + '+x+' = '+(z+x),mx+' − '+mn+' = '+(mx-mn),x+' + '+(y+1)+' = '+(z+1)],'A fact family uses the same three numbers: '+x+', '+y+' and '+z+'. The big number '+z+' is the whole.');
-  }
-  const x=R(1,9),right=x+' and '+(10-x);
-  const wrongSums=shuffle([9,11,12,8]);
-  const wr=[];
-  wrongSums.forEach(function(s){const p=R(Math.max(1,s-9),Math.min(9,s-1));wr.push(p+' and '+(s-p));});
-  return mk('Which pair of numbers makes 10?','',right,[right].concat(wr.slice(0,3)),x+' + '+(10-x)+' = 10.');
-}
-/* ---------- topic 6: counting to 100 & ten frames ---------- */
-function genHundred(i){
-  const ty=[0,1,0,3,4,5,0,2,3,1][i%10];
-  if(ty===0){
-    const n=R(3,20);
-    return mk('How many dots are in the ten frame'+(n>10?'s':'')+'?',frames(n),n,opts(n,[n+1,n-1,n+10,n-10,10,n+2]),n>10?'One frame is full (10). The next frame has '+(n-10)+'. 10 + '+(n-10)+' = '+n+'.':'Count the red dots: '+n+'.');
-  }
-  if(ty===1){
-    const n=R(10,98);
-    return mk('What number comes right AFTER '+n+'?','',n+1,opts(n+1,[n+10,n-1,n+2,n-10,n+11]),'Count on by 1. After '+n+' comes '+(n+1)+'.');
-  }
-  if(ty===2){
-    const n=R(12,100);
-    return mk('What number comes right BEFORE '+n+'?','',n-1,opts(n-1,[n+1,n-10,n-2,n+10,n-11]),'Count back by 1. Before '+n+' comes '+(n-1)+'.');
-  }
-  if(ty===3){
-    const a=10*R(1,8)+R(5,8),ans=a+3;
-    return mk('Count on: '+a+', '+(a+1)+', '+(a+2)+', ___','',ans,opts(ans,[ans-10,ans+1,ans-1,ans+10,ans+2]),'Keep counting on by 1. '+(a+2)+' is followed by '+ans+'.');
-  }
-  if(ty===4){
-    const n=R(1,9);
-    return mk('How many EMPTY spaces are in this ten frame?',frames(n),10-n,opts(10-n,[n,10,10-n+1,10-n-1,n+1]),'The frame holds 10. There are '+n+' dots, so 10 − '+n+' = '+(10-n)+' empty spaces.');
-  }
-  if(R(0,1)){
-    const s=10*R(1,5),ans=s+30;
-    return mk('Count by 10s: '+s+', '+(s+10)+', '+(s+20)+', ___','',ans,opts(ans,[ans+1,ans+5,ans+10,ans-1,ans-5,ans+11]),'Each number is 10 more. '+(s+20)+' + 10 = '+ans+'.');
-  }
-  const s=10*R(5,9),ans=s-30;
-  return mk('Count back by 10s: '+s+', '+(s-10)+', '+(s-20)+', ___','',ans,opts(ans,[ans+1,ans+5,ans-10,ans-1,ans+10,ans-5]),'Each number is 10 less. '+(s-20)+' − 10 = '+ans+'.');
-}
-/* ---------- topic 7: Chapter 4 subtraction to 10 ---------- */
-function genSub(i){
-  const ty=[0,1,2,3,4,5,6,1,2,0][i%10];
-  const a=R(3,10),b=R(1,a-1),c=a-b;
-  const things=[['apples','🍎'],['stars','⭐'],['fish','🐟'],['balloons','🎈'],['cookies','🍪'],['ducks','🦆']];
-  const th=pick(things);
-  if(ty===0)return mk(a+' − '+b+' = ?','',c,opts(c,[a+b,c+1,c-1,b,a]),'Start with '+a+' and take away '+b+'. '+a+' − '+b+' = '+c+'.');
-  if(ty===1)return mk('There are '+a+' '+th[0]+'. '+b+' have a cross on them. How many do NOT have a cross?',crossRow(a,b,th[1]),c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'. Count the ones with no cross.');
-  if(ty===2){
-    const w=[['balloons','🎈','float away'],['cookies','🍪','are eaten'],['toy cars','🚗','roll away'],['stickers','⭐','are given to a friend'],['ducks','🦆','swim away']];
-    const q=pick(w);
-    return mk('Zion has '+a+' '+q[0]+' '+q[1]+'. '+b+' '+q[2]+'. How many are left?','',c,opts(c,[a+b,c+1,c-1,b,a]),'Taking away means subtract. '+a+' − '+b+' = '+c+'.');
-  }
-  if(ty===3)return mk(a+' − ___ = '+c,'',b,opts(b,[a,c,b+1,b-1,a+c]),'Think: '+a+' take away what leaves '+c+'? '+a+' − '+b+' = '+c+'.');
-  if(ty===4)return mk('To solve '+a+' − '+b+', think addition: '+b+' + ___ = '+a,'',c,opts(c,[a,b,c+1,c-1,a+b]),'Subtraction and addition are friends. '+b+' + '+c+' = '+a+', so '+a+' − '+b+' = '+c+'.');
-  if(ty===5){
-    const steps=[];for(let k=1;k<=b;k++)steps.push(a-k);
-    return mk('Start at '+a+' and count back '+b+'. Where do you land?','',c,opts(c,[c+1,c-1,a+b,b,c+2]),'Count back one at a time: '+a+', '+steps.join(', ')+'. You land on '+c+'.');
-  }
-  const n=R(2,10);
-  if(R(0,1))return mk(n+' − 0 = ?','',n,opts(n,[0,n-1,n+1,1,2*n]),'Taking away nothing leaves the same number. '+n+' − 0 = '+n+'.');
-  return mk(n+' − '+n+' = ?','',0,opts(0,[n,1,n-1,n+1,2*n]),'Taking away everything leaves nothing. '+n+' − '+n+' = 0.');
-}
-/* ================= SET B: new question styles ================= */
-var EDITION=1;
-const TF=['True','False'];
-function tfq(stmt,truth,why){return mk('True or False?  '+stmt,'',truth?'True':'False',TF,why);}
-function distinctNums(n,lo,hi,minGap){const s=[];let g=0;while(s.length<n&&g++<300){const v=R(lo,hi);if(s.every(function(x){return Math.abs(x-v)>=(minGap||1);}))s.push(v);}return s;}
-function genPlace2(i){
-  const ty=i%8;
-  const t=R(1,9);let o=R(1,9);while(o===t)o=R(1,9);const n=t*10+o;
-  if(ty===0){const t2=t+R(1,2)<=9?t+R(1,2):t-1;const m=t2*10+R(0,9);if(m===n||t2===t)return genPlace2(i+1);
-    return mk('Which number has MORE tens: '+n+' or '+m+'?','',t>t2?n:m,[n,m],'Look at the tens digit. '+t+' tens and '+t2+' tens: the bigger one wins.');}
-  if(ty===1)return mk('How many tens are in '+n+'?','',t,opts(t,[o,t+1,t-1,n,t+o]),'The digit in the tens place is '+t+'. So '+n+' has '+t+' tens.');
-  if(ty===2)return mk((t*10)+' + '+o+' = ?','',n,opts(n,[t+o,o*10+t,n+10,n-10,n+1]),(t*10)+' is '+t+' tens. Add '+o+' ones to get '+n+'.');
-  if(ty===3)return mk('Look at the blocks. How many are there in all?',blocks(t,0),t*10,opts(t*10,[t,t*10+1,t*10-10,t*10+10,t*10+t]),t+' tens rods. Each rod is 10. So '+t+' tens is '+(t*10)+'.');
-  if(ty===4)return mk('Which number has '+o+' ones and '+t+' tens?','',n,opts(n,[o*10+t,t+o,n+10,n-1]),'Tens digit first ('+t+'), then ones digit ('+o+'): '+n+'.');
-  if(ty===5)return tfq(n+' is '+t+' tens and '+o+' ones.',true,'Yes. The '+t+' is tens and the '+o+' is ones.');
-  if(ty===6)return tfq(n+' is '+o+' tens and '+t+' ones.',false,'It is the other way round. '+n+' is '+t+' tens and '+o+' ones.');
-  const k=t*10+R(0,9),tw=(t+1)*10;
-  return mk('Which number is the same as '+t+' tens and 0 ones?','',t*10,opts(t*10,[t,t*10+t,t+10,t*10+1,tw]),t+' tens and no ones is '+(t*10)+'.');
-}
-function genTen2(i){
-  const ty=i%8,n=R(11,79);
-  if(ty===0){const s=R(1,6)*10+R(0,9);return mk('Fill the gap: '+s+', '+(s+10)+', ___, '+(s+30),'',s+20,opts(s+20,[s+11,s+21,s+10,s+19,s+30]),'We add 10 each time. '+(s+10)+' + 10 = '+(s+20)+'.');}
-  if(ty===1)return mk('___ + 10 = '+(n+10),'',n,opts(n,[n+10,n+1,n-1,n+20,n+9]),'Take away 10 from '+(n+10)+' to find the missing number. '+n);
-  if(ty===2)return mk('10 + '+n+' = ?','',n+10,opts(n+10,[n+1,n+20,n-10,n+11,n+9]),'Order does not matter. '+n+' + 10 = '+(n+10)+'.');
-  if(ty===3)return mk(n+' − ___ = '+(n-10),'',10,opts(10,[1,9,11,20,n-10]),n+' − 10 = '+(n-10)+'. We took away 10.');
-  if(ty===4)return tfq(n+' + 10 = '+(n+10),true,'Yes! Adding 10 makes the tens digit go up by 1.');
-  if(ty===5){const wrong=n+R(1,2)===n+10?n+1:n+R(1,2);return tfq(n+' − 10 = '+(n-1),false,n+' − 10 = '+(n-10)+', not '+(n-1)+'. Taking away 10 changes the tens digit, not the ones digit.');}
-  if(ty===6)return mk('Which number is 10 more than '+n+'?','',n+10,opts(n+10,[n+1,n+9,n-10,n+11,n+20]),n+' + 10 = '+(n+10)+'. Only the tens digit changes.');
-  return mk('Which number is 10 less than '+n+'?','',n-10,opts(n-10,[n-1,n-9,n+10,n-11,n-20]),n+' − 10 = '+(n-10)+'. Only the tens digit changes.');
-}
-function genTally2(i){
-  const ty=i%8;
-  if(ty===0){const a=5*R(1,6);return mk('Count by 5s: '+a+', '+(a+5)+', ___, '+(a+15),'',a+10,opts(a+10,[a+9,a+11,a+6,a+14,a+5]),'Each number is 5 more. '+(a+5)+' + 5 = '+(a+10)+'.');}
-  if(ty===1){const k=R(2,8);return mk('Zion has '+k+' hands. Each hand has 5 fingers. How many fingers in all?','',5*k,opts(5*k,[k+5,5*k+5,5*k-5,4*k,5*k+1]),'Count by 5s '+k+' times. That is '+(5*k)+'.');}
-  if(ty===2){const g=R(1,4),r=R(1,4);return mk('How many more marks make one more group of 5?',tally(g,r),5-r,opts(5-r,[r,5,r+1,4-r+2,6-r]),'There are '+r+' marks in the last group. 5 − '+r+' = '+(5-r)+'.');}
-  if(ty===3){const g=R(2,5);return mk('How many full tally groups of 5 can you see?',tally(g,0),g,opts(g,[g+1,g-1,5*g,g+2,4*g]),'Each group with a red line is a full 5. There are '+g+' groups.');}
-  if(ty===4){const n=5*R(2,9);return mk('Count back by 5s: '+n+', '+(n-5)+', ___','',n-10,opts(n-10,[n-9,n-11,n-6,n-4,n-5]),'5 less each time. '+(n-5)+' − 5 = '+(n-10)+'.');}
-  if(ty===5){const k=R(2,8);return tfq('There are '+(5*k)+' marks in '+k+' tally groups.',true,k+' groups of 5 is '+(5*k)+'.');}
-  if(ty===6){const k=R(3,8);return tfq('There are '+(4*k)+' marks in '+k+' tally groups.',false,'Each group has 5 marks, not 4. '+k+' groups = '+(5*k)+'.');}
-  const g=R(1,4),r=R(1,4),tot=5*g+r;return mk('Is '+tot+' a number you say when counting by 5s?','',tot%5===0?'Yes':'No',['Yes','No'],'Counting by 5s: 5, 10, 15, 20, 25... '+tot+' ends in '+(tot%10)+', '+(tot%5===0?'so yes.':'so no.'));
-}
-function genEO2(i){
-  const ty=i%8,n=R(10,59);
-  if(ty===0){const o=2*R(1,25)+1,ev=threeEven();return mk('Which number is NOT even?','',o,opts(o,ev),o+' ends in '+(o%10)+', so it is odd, not even.');}
-  if(ty===1){const e=2*R(1,25),od=threeOdd();return mk('Which number is NOT odd?','',e,opts(e,od),e+' ends in '+(e%10)+', so it is even, not odd.');}
-  if(ty===2)return tfq(n+' is '+(n%2?'odd':'even')+'.',true,n+' ends in '+(n%10)+'.');
-  if(ty===3)return tfq(n+' is '+(n%2?'even':'odd')+'.',false,n+' ends in '+(n%10)+', so it is '+(n%2?'odd':'even')+'.');
-  if(ty===4){const e=2*R(2,24);return mk('What is the next EVEN number after '+e+'?','',e+2,opts(e+2,[e+1,e+3,e-2,e+4]),'Even numbers go up by 2. '+e+' + 2 = '+(e+2)+'.');}
-  if(ty===5){const o=2*R(1,24)+1;return mk('What is the next ODD number after '+o+'?','',o+2,opts(o+2,[o+1,o+3,o-2,o+4]),'Odd numbers go up by 2. '+o+' + 2 = '+(o+2)+'.');}
-  if(ty===6){const k=R(4,18);return mk('Zion shares '+k+' grapes 🍇 equally between 2 friends. Is there one grape left over?','',k%2?'Yes':'No',['Yes','No'],k%2?k+' is odd, so one is left over.':k+' is even, so both friends get the same and nothing is left.');}
-  const a=2*R(1,5);return mk('Which number is between '+a+' and '+(a+4)+' and is EVEN?','',a+2,opts(a+2,[a+1,a+3,a+4,a,a+5]),'The numbers in between are '+(a+1)+', '+(a+2)+', '+(a+3)+'. Only '+(a+2)+' is even.');
-}
-function genBond2(i){
-  const ty=i%8,w=R(5,10),a=R(1,w-1),b=w-a;
-  if(ty===0){const x=R(1,9);return mk(x+' and ___ make 10','',10-x,opts(10-x,[x,10,10-x+1,10-x-1,x+1]),x+' + '+(10-x)+' = 10.');}
-  if(ty===1)return mk('Zion has '+a+' red cars 🚗 and '+b+' blue cars 🚙. How many cars in all?','',w,opts(w,[a,b,w+1,w-1,Math.abs(a-b)]),'The parts '+a+' and '+b+' make the whole. '+a+' + '+b+' = '+w+'.');
-  if(ty===2)return mk('There are '+w+' birds 🐦. '+a+' are on a branch and the rest are on the ground. How many are on the ground?','',b,opts(b,[w,a,w+a,b+1,b-1]),'The whole is '+w+'. One part is '+a+'. '+w+' − '+a+' = '+b+'.');
-  if(ty===3)return mk(w+' = '+a+' + ___','',b,opts(b,[w,a,b+1,b-1,w+a]),a+' + '+b+' = '+w+'.');
-  if(ty===4)return mk(w+' = ___ + '+b,'',a,opts(a,[w,b,a+1,a-1,w+b]),a+' + '+b+' = '+w+'.');
-  if(ty===5)return mk(a+' + '+b+' = '+w+'. So '+b+' + '+a+' = ?','',w,opts(w,[Math.abs(a-b),w+1,w-1,a,b]),'We can add in any order. The answer is still '+w+'.');
-  if(ty===6)return mk(w+' − '+a+' = '+b+'. So '+w+' − '+b+' = ?','',a,opts(a,[w,b,a+1,a-1,w+a]),'The two parts swap. '+w+' − '+b+' = '+a+'.');
-  const x=R(1,4),y=R(5,9)-x>0?R(1,9-x):R(1,3);
-  return mk('The whole is '+w+'. One part is '+a+'. Which number sentence finds the other part?','',w+' − '+a,[w+' − '+a,w+' + '+a,a+' − '+w,a+' + '+a],'To find a missing part, take the part you know away from the whole: '+w+' − '+a+'.');
-}
-function genHundred2(i){
-  const ty=i%8;
-  if(ty===0){const a=R(11,98);let b=R(11,98);while(a===b)b=R(11,98);return mk('Which number is greater: '+a+' or '+b+'?','',Math.max(a,b),[a,b],'Compare the tens first, then the ones. '+Math.max(a,b)+' is greater.');}
-  if(ty===1){const a=R(11,98);let b=R(11,98);while(a===b)b=R(11,98);return mk('Which number is smaller: '+a+' or '+b+'?','',Math.min(a,b),[a,b],'Compare the tens first, then the ones. '+Math.min(a,b)+' is smaller.');}
-  if(ty===2){const t=R(1,8);const n=t*10+9;return mk('What number comes after '+n+'?','',n+1,opts(n+1,[n+10,n+2,n-1,t*10,n+11]),'After '+n+' we start a new ten: '+(n+1)+'.');}
-  if(ty===3){const n=R(1,8);return mk('How many more dots make this ten frame full?',frames(n),10-n,opts(10-n,[n,10,n+1,10-n+1,10-n-1]),'Full is 10. '+n+' are there. 10 − '+n+' = '+(10-n)+'.');}
-  if(ty===4){const a=R(21,95);return mk('Which number is between '+(a-1)+' and '+(a+1)+'?','',a,opts(a,[a-2,a+2,a+10,a-10,a+1]),'Count on: '+(a-1)+', '+a+', '+(a+1)+'.');}
-  if(ty===5){const s=R(2,10)*2;return mk('Count by 2s: '+s+', '+(s+2)+', '+(s+4)+', ___','',s+6,opts(s+6,[s+5,s+7,s+8,s+3,s+4]),'Each number is 2 more. '+(s+4)+' + 2 = '+(s+6)+'.');}
-  if(ty===6){const n=R(11,19);return mk('A ten frame is full and another has '+(n-10)+' dots. How many dots in all?',frames(n),n,opts(n,[n-10,n+1,n-1,n+10,10]),'10 + '+(n-10)+' = '+n+'.');}
-  const a=R(30,95);return tfq(a+' comes right after '+(a-1)+'.',true,'Counting on from '+(a-1)+' gives '+a+'.');
-}
-function genSub2(i){
-  const ty=i%9,a=R(4,10),b=R(1,a-1),c=a-b;
-  if(ty===0)return mk('Which subtraction sentence is the same as '+b+' + '+c+' = '+a+'?','',a+' − '+b+' = '+c,[a+' − '+b+' = '+c,a+' + '+b+' = '+(a+b),b+' − '+c+' = '+a,a+' − '+c+' = '+(a+c)],'The big number '+a+' goes first in the subtraction. '+a+' − '+b+' = '+c+'.');
-  if(ty===1){const x=R(2,9),y=R(1,x-1);return mk('Mia has '+x+' stickers ⭐. Zion has '+y+' stickers. How many MORE does Mia have?','',x-y,opts(x-y,[x+y,x,y,x-y+1,x-y-1]),'To find how many more, subtract. '+x+' − '+y+' = '+(x-y)+'.');}
-  if(ty===2)return tfq(a+' − '+b+' = '+c,true,a+' take away '+b+' leaves '+c+'.');
-  if(ty===3)return tfq(a+' − '+b+' = '+(c+1),false,a+' − '+b+' = '+c+', not '+(c+1)+'. Count back '+b+' from '+a+'.');
-  if(ty===4)return mk('Which number sentence has the answer '+c+'?','',a+' − '+b,[a+' − '+b,a+' − '+(b+1),(a+1)+' − '+b,a+' + '+b],a+' − '+b+' = '+c+'.');
-  if(ty===5)return mk(a+' − '+c+' = ?','',b,opts(b,[a,c,b+1,b-1,a+c]),'Take '+c+' away from '+a+' and '+b+' are left.');
-  if(ty===6){const th=pick([['birds','🐦'],['frogs','🐸'],['candies','🍬'],['crayons','🖍️'],['leaves','🍃']]);return mk('There are '+a+' '+th[0]+' '+th[1]+'. '+b+' fly, hop or go away. How many are left?','',c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'.');}
-  if(ty===7)return mk('What is '+a+' take away '+b+'?','',c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'.');
-  return mk('Start at '+a+' and jump back '+b+'. Where do you land?','',c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'.');
-}
-const TOPICS=[
- {id:'place',name:'Tens & Ones Planet',emoji:'🪐',desc:'Place value: tens and ones',color:'#ffb347',gen:genPlace},
- {id:'ten',name:'Ten More Moon',emoji:'🌕',desc:'Add and subtract 10',color:'#fde68a',gen:genTen},
- {id:'tally',name:'Tally Star',emoji:'⭐',desc:'Count and tally in 5s',color:'#fca5a5',gen:genTally},
- {id:'eo',name:'Even-Odd Earth',emoji:'🌍',desc:'Even and odd numbers',color:'#86efac',gen:genEO},
- {id:'bond',name:'Bond Comet',emoji:'☄️',desc:'Number bonds and fact families',color:'#c4b5fd',gen:genBond},
- {id:'hundred',name:'Hundred Station',emoji:'🛰️',desc:'Count to 100 and ten frames',color:'#7dd3fc',gen:genHundred},
- {id:'sub',name:'Subtraction Rocket',emoji:'🚀',desc:'Chapter 4: Subtraction to 10',color:'#f9a8d4',gen:genSub}
+const L=[
+{t:"Numbers up to 10,000",s:"Count, build, compare and order big numbers.",h:`
+<div class="box"><h3>Place value</h3><p>Every digit has a home. The home decides how much the digit is worth. In <span class="big">3,742</span> the 3 is in the thousands home, so it is worth 3,000.</p>
+<p><b>3,742 = 3,000 + 700 + 40 + 2</b></p></div>
+<div class="box ex"><h3>Try it: build a number</h3><label for="pvIn">Type a number from 0 to 9,999: </label><input id="pvIn" type="number" min="0" max="9999" value="3742">
+<div class="pv" id="pv"></div></div>
+<div class="box"><h3>Comparing and ordering</h3><ol class="steps"><li>Compare the thousands first. The bigger digit wins.</li><li>If they match, compare the hundreds, then tens, then ones.</li></ol><p>Example: 4,<b>8</b>20 &gt; 4,<b>5</b>90 because 8 hundreds is more than 5 hundreds.</p></div>
+<div class="box tip"><h3>Number patterns</h3><p>Look at how much the numbers jump. 1,000 → 1,500 → 2,000 → 2,500 jumps by 500 each time, so next is 3,000.</p></div>`},
+{t:"Adding and subtracting",s:"Work with numbers up to 10,000, column by column.",h:`
+<div class="box"><h3>Add in columns</h3><p>Line up ones under ones, tens under tens. Start on the right. If a column makes 10 or more, carry to the next one.</p>
+<p class="big">3,468 + 1,975</p><ol class="steps"><li>8 + 5 = 13: write 3, carry 1 ten</li><li>6 + 7 + 1 = 14: write 4, carry 1 hundred</li><li>4 + 9 + 1 = 14: write 4, carry 1 thousand</li><li>3 + 1 + 1 = 5</li></ol><p>Answer: <b>5,443</b></p></div>
+<div class="box"><h3>Subtract in columns</h3><p>If the top digit is too small, borrow 1 from the next column. It becomes 10 in the column you are working on.</p>
+<p class="big">6,000 − 1,248 = 4,752</p></div>
+<div class="box tip"><h3>Check your answer</h3><p>Add and subtract undo each other. If 6,000 − 1,248 = 4,752, then 4,752 + 1,248 must give 6,000.</p></div>`},
+{t:"Times tables: 6, 7, 8, 9",s:"Learn the facts and the tricks that make them stick.",h:`
+<div class="box ex"><h3>Pick a table</h3><div class="chips" id="chips"></div><div class="table" id="tbl"></div></div>
+<div class="box"><h3>Tricks</h3><ul class="steps"><li><b>9s:</b> the digits of the answer add up to 9 (9 × 4 = 36, and 3 + 6 = 9).</li><li><b>9s:</b> 9 × a number = 10 × it, minus the number.</li><li><b>6s:</b> double the 3s. 3 × 8 = 24, so 6 × 8 = 48.</li><li><b>8s:</b> double three times. 8 × 3: 3, 6, 12, 24.</li><li><b>7s:</b> 7 × 8 = 56. Remember “5, 6, 7, 8”: 56 = 7 × 8.</li></ul></div>
+<div class="box tip"><h3>Swap the order</h3><p>6 × 7 and 7 × 6 are the same! If you know one, you know both.</p></div>`},
+{t:"Multiply and divide",s:"Use a 3-digit number and a 1-digit number.",h:`
+<div class="box"><h3>Multiply by splitting</h3><p>Break the big number into hundreds, tens and ones. Multiply each part, then add.</p>
+<p class="big">248 × 3</p><p>200 × 3 = 600<br>40 × 3 = 120<br>8 × 3 = 24<br>600 + 120 + 24 = <b>744</b></p></div>
+<div class="box"><h3>Divide by sharing</h3><p>Share each place equally, starting with the biggest.</p>
+<p class="big">639 ÷ 3</p><p>600 ÷ 3 = 200<br>30 ÷ 3 = 10<br>9 ÷ 3 = 3<br>200 + 10 + 3 = <b>213</b></p></div>
+<div class="box tip"><h3>Multiplying and dividing are partners</h3><p>213 × 3 = 639, so 639 ÷ 3 = 213. Use this to check.</p></div>`},
+{t:"Division with remainders",s:"What happens when things do not share out evenly.",h:`
+<div class="box"><h3>Leftovers</h3><p>Sometimes there is something left over after sharing. That is the <b>remainder</b>.</p>
+<p class="big">17 ÷ 5</p><p>5 × 3 = 15, and 17 − 15 = 2.<br>So 17 ÷ 5 = <b>3 remainder 2</b>.</p></div>
+<div class="box ex"><h3>How to do it</h3><ol class="steps"><li>Find the biggest times-table fact that fits without going over.</li><li>Subtract it from the number to find what is left.</li><li>Say the answer and the remainder.</li></ol></div>
+<div class="box tip"><h3>The big rule</h3><p>The remainder is always <b>smaller</b> than the number you divide by. If you divide by 5, the remainder can only be 0, 1, 2, 3 or 4.</p></div>`},
+{t:"Mental maths tricks",s:"Quick ways to calculate in your head.",h:`
+<div class="box"><h3>Round and fix</h3><p>98 + 47: add 100 instead, then take 2 away. 147 − 2 = <b>145</b>.</p><p>399 + 250: use 400 + 250 = 650, then take 1 away. <b>649</b>.</p></div>
+<div class="box"><h3>Double and halve</h3><p>6 × 8: double 3 × 8. 24 doubled is <b>48</b>.</p><p>5 × 18: do 10 × 18 = 180, then halve it. <b>90</b>.</p></div>
+<div class="box"><h3>Make friendly numbers</h3><p>25 × 4 = 100, so 25 × 8 = 200.</p><p>7 × 9 = 7 × 10 − 7 = 70 − 7 = <b>63</b>.</p></div>
+<div class="box tip"><h3>Count on to subtract</h3><p>1,000 − 997: how far from 997 up to 1,000? Just <b>3</b>.</p></div>`},
+{t:"Word problems",s:"Read, plan, solve, check. One step or two.",h:`
+<div class="box"><h3>Four steps</h3><ol class="steps"><li><b>Read</b> the story twice.</li><li><b>Plan</b>: is it adding, taking away, groups of, or sharing?</li><li><b>Solve</b> it.</li><li><b>Check</b>: does the answer make sense?</li></ol></div>
+<div class="box ex"><h3>One step</h3><p>8 boxes hold 9 pencils each. How many pencils?</p><p>Groups of → 8 × 9 = <b>72 pencils</b>.</p></div>
+<div class="box ex"><h3>Two steps</h3><p>Tola has 120 marbles. She gives 25 each to 3 friends. How many are left?</p><p>Step 1: 3 × 25 = 75 given away.<br>Step 2: 120 − 75 = <b>45 left</b>.</p></div>
+<div class="box tip"><h3>Clue words</h3><p><b>altogether, more, total</b> → add. <b>left, fewer, difference</b> → subtract. <b>each, groups</b> → multiply. <b>shared equally</b> → divide.</p></div>`}
 ];
-TOPICS.forEach(function(T,k){T.gen2=[genPlace2,genTen2,genTally2,genEO2,genBond2,genHundred2,genSub2][k];});
-/* ================= SET C: 100 more new questions ================= */
-function genPlace3(i){
-  const ty=i%9,t=R(1,9);let o=R(1,9);while(o===t)o=R(1,9);const n=t*10+o;
-  if(ty===0)return mk('In the number '+n+', the '+t+' is worth how much?','',t*10,opts(t*10,[t,o,o*10,n,t*10+o]),'The '+t+' is in the tens place, so it is worth '+(t*10)+'.');
-  if(ty===1)return mk(t+' tens is the same as how many ones?','',t*10,opts(t*10,[t,t+10,t*10+1,t*10-10,t*100]),'1 ten is 10 ones. So '+t+' tens is '+(t*10)+' ones.');
-  if(ty===2)return mk('Using the digits '+t+' and '+o+', what is the BIGGEST number you can make?','',Math.max(t*10+o,o*10+t),[t*10+o,o*10+t,t+o,Math.abs(t-o)+10].map(function(x){return x;}).filter(function(x,k,a){return a.indexOf(x)===k;}),'Put the bigger digit in the tens place: '+Math.max(t*10+o,o*10+t)+'.');
-  if(ty===3)return mk('Using the digits '+t+' and '+o+', what is the SMALLEST number you can make?','',Math.min(t*10+o,o*10+t),[t*10+o,o*10+t,t+o,Math.abs(t-o)+20].filter(function(x,k,a){return a.indexOf(x)===k;}),'Put the smaller digit in the tens place: '+Math.min(t*10+o,o*10+t)+'.');
-  if(ty===4)return mk('10 ones make 1 ten. How many tens can you make from '+(t*10)+' ones?','',t,opts(t,[t*10,t+1,t-1,10,t+10]),(t*10)+' ones is '+t+' groups of 10, so '+t+' tens.');
-  if(ty===5)return mk('How many ones are in '+n+'?','',o,opts(o,[t,n,t+o,o+1,o*10]),'The digit in the ones place is '+o+'.');
-  if(ty===6){const m=R(1,9)*10+o;if(m===n)return genPlace3(i+1);const o2=o===9?8:o+1,o3=o===1?2:o-1;const cs=[m,R(1,9)*10+o2,R(1,9)*10+o3,t*10+o2].filter(function(x,k,a){return a.indexOf(x)===k&&x!==n;});return mk('Which number has the same ones digit as '+n+'?','',m,cs,'The ones digit of '+n+' is '+o+'. Look for another number that ends in '+o+'.');}
-  if(ty===7){const k=R(1,4);return mk('Zion has '+k+' full boxes of 10 crayons 🖍️ and '+o+' crayons on the table. How many crayons?','',k*10+o,opts(k*10+o,[k+o,o*10+k,k*10+o+10,k*10,k*10+o-1]),k+' tens is '+(k*10)+'. Plus '+o+' ones is '+(k*10+o)+'.');}
-  return tfq((t*10)+' has '+t+(t===1?' ten':' tens')+' and 0 ones.',true,'Yes. '+(t*10)+' is '+t+(t===1?' ten':' tens')+' and no ones.');
-}
-function genTen3(i){
-  const ty=i%9,n=R(21,79);
-  if(ty===0)return mk('Start at '+n+'. Add 10 and then add 10 again. Where do you land?','',n+20,opts(n+20,[n+10,n+2,n+11,n+30,n+21]),n+' + 10 = '+(n+10)+', and '+(n+10)+' + 10 = '+(n+20)+'.');
-  if(ty===1)return mk(n+' + 10 − 10 = ?','',n,opts(n,[n+10,n-10,n+1,n+20,n-1]),'Add 10, then take 10 away. You are back at '+n+'.');
-  if(ty===2)return mk('Start at '+n+'. Jump back 10 on the number line. Where do you land?','',n-10,opts(n-10,[n-1,n+10,n-9,n-11,n-20]),'Jumping back 10 is '+n+' − 10 = '+(n-10)+'.');
-  if(ty===3){const a=R(1,8)*10+R(1,9);return mk('Which pair of numbers is exactly 10 apart?','',a+' and '+(a+10),[a+' and '+(a+10),a+' and '+(a+1),a+' and '+(a+9),a+' and '+(a+11)],'10 apart means one number is 10 more than the other: '+a+' and '+(a+10)+'.');}
-  if(ty===4)return mk('Zion has '+n+' points ⭐. He wins 10 more, then loses 10. How many points now?','',n,opts(n,[n+10,n-10,n+1,n-1,n+20]),'+10 and then −10 cancel out. He is back at '+n+'.');
-  if(ty===5){const s=R(1,5)*10+R(0,9);return mk('Count by 10s: '+s+', '+(s+10)+', '+(s+20)+', '+(s+30)+', ___','',s+40,opts(s+40,[s+31,s+41,s+50,s+39,s+35]),'Keep adding 10. '+(s+30)+' + 10 = '+(s+40)+'.');}
-  if(ty===6)return mk('Which number is 10 more than '+(n-10)+'?','',n,opts(n,[n-9,n-11,n+10,n-20,n+1]),(n-10)+' + 10 = '+n+'.');
-  if(ty===7){const m=n+10;return mk('Mia has '+m+' marbles 🔵. Zion has 10 fewer. How many does Zion have?','',n,opts(n,[m+10,m-1,m-9,m+1,n-10]),'10 fewer means subtract 10. '+m+' − 10 = '+n+'.');}
-  return mk('Which number is 10 less than '+n+' and 10 more than '+(n-20)+'?','',n-10,opts(n-10,[n-9,n-11,n-1,n+10,n-20]),n+' − 10 = '+(n-10)+', and '+(n-20)+' + 10 = '+(n-10)+'. Same number!');
-}
-function genTally3(i){
-  const ty=i%9;
-  if(ty===0){const g=R(2,5),r=R(1,4);return mk('Zion draws '+g+' full tally groups of 5 and '+r+(r===1?' single mark':' single marks')+'. How many marks in all?','',5*g+r,opts(5*g+r,[g+r,4*g+r,5*g,5*g+r+1,5*g+r-1]),g+' groups is '+(5*g)+'. Add '+r+' more to get '+(5*g+r)+'.');}
-  if(ty===1){const k=R(2,8);return mk(Array(k).fill(5).join(' + ')+' = ?','',5*k,opts(5*k,[5*k+5,5*k-5,5*k+1,5*k-1,k+5]),k+' fives make '+(5*k)+'. Count by 5s.');}
-  if(ty===2){const k=R(2,6),r=R(1,4);return mk('What is '+k+' groups of 5 and '+r+' more?','',5*k+r,opts(5*k+r,[k+r,4*k+r,5*k,5*k+r+1,5*k+r-1]),(5*k)+' + '+r+' = '+(5*k+r)+'.');}
-  if(ty===3){const good=5*R(1,9);const bs=new Set();let gg=0;while(bs.size<3&&gg++<100){const x=R(1,49);if(x%5!==0)bs.add(x);}return mk('Which number do you say when you count by 5s?','',good,[good].concat(Array.from(bs)),'Counting by 5s: 5, 10, 15, 20... '+good+' is one of them because it ends in 0 or 5.');}
-  if(ty===4){const g=R(2,9);return mk('Zion has '+g+' tally groups and adds 1 more full group. How many marks now?','',5*g+5,opts(5*g+5,[5*g+1,5*g,6*g,g+5,5*g+4]),'One more group adds 5. '+(5*g)+' + 5 = '+(5*g+5)+'.');}
-  if(ty===5){const n=5*R(3,9);return mk('Count by 5s: '+(n-10)+', '+(n-5)+', '+n+', ___','',n+5,opts(n+5,[n+1,n+4,n+10,n+6,n-5]),'Add 5 each time. '+n+' + 5 = '+(n+5)+'.');}
-  if(ty===6){const n=5*R(3,9);return mk('What number comes just BEFORE '+n+' when counting by 5s?','',n-5,opts(n-5,[n-1,n-4,n-10,n+5,n-6]),'Count back by 5. '+n+' − 5 = '+(n-5)+'.');}
-  if(ty===7){const g=R(2,9);return mk('Zion counts by 5s and says '+(5*g)+'. How many groups of 5 has he counted?','',g,opts(g,[5*g,g+1,g-1,g+5,g*2]),(5*g)+' is '+g+' fives: '+Array.from({length:g},function(_,j){return 5*(j+1);}).join(', ')+'.');}
-  const g=R(2,5),r=R(1,4);return mk('How many marks are there?',tally(g,r),5*g+r,opts(5*g+r,[g+r,4*g+r,5*g+r+1,5*g+r-1,5*g,10*g+r]),g+' red-line groups = '+(5*g)+'. Then '+r+' single marks. Total '+(5*g+r)+'.');
-}
-function genEO3(i){
-  const ty=i%9;
-  if(ty===0){const e=R(10,40);const r=(e+2)%2?'Odd':'Even';return mk(e+' + 2 = '+(e+2)+'. Is the answer even or odd?','',r,['Even','Odd'],'Adding 2 never changes even or odd. '+(e+2)+' ends in '+((e+2)%10)+', so it is '+r.toLowerCase()+'.');}
-  if(ty===1){const o=R(10,40);const r=(o+1)%2?'Odd':'Even';return mk(o+' + 1 = ?  Is the answer even or odd?','',r,['Even','Odd'],o+' + 1 = '+(o+1)+'. It ends in '+((o+1)%10)+', so it is '+r.toLowerCase()+'.');}
-  if(ty===2){const s=2*R(3,15);return mk('Fill the gap: '+s+', '+(s+2)+', ___, '+(s+6),'',s+4,opts(s+4,[s+3,s+5,s+1,s+2,s+6]),'These are even numbers going up by 2. '+(s+2)+' + 2 = '+(s+4)+'.');}
-  if(ty===3){const s=2*R(3,15)+1;return mk('Fill the gap: '+s+', '+(s+2)+', ___, '+(s+6),'',s+4,opts(s+4,[s+3,s+5,s+1,s+2,s+6]),'These are odd numbers going up by 2. '+(s+2)+' + 2 = '+(s+4)+'.');}
-  if(ty===4){const e=2*R(1,8),a=R(1,16),sm=e+a,r=sm%2?'Odd':'Even';return mk(e+' + '+a+' = '+sm+'. Is '+sm+' even or odd?','',r,['Even','Odd'],sm+' ends in '+(sm%10)+', so it is '+r.toLowerCase()+'.');}
-  if(ty===5){const lst=[];for(let k=0;k<5;k++)lst.push(R(1,40));const c=lst.filter(function(x){return x%2===0;}).length;return mk('How many EVEN numbers are in this list?  '+lst.join(', '),'',c,['0','1','2','3','4','5'].filter(function(x){return Math.abs(Number(x)-c)<=2||x==='0';}).slice(0,4).concat(String(c)).filter(function(x,k,a){return a.indexOf(x)===k;}),'Even numbers end in 0, 2, 4, 6 or 8. There are '+c+' in the list.');}
-  if(ty===6){const k=R(3,19);const ok=k%2===0;return mk('Zion has '+k+' shoes 👟. Can he make pairs with none left over?','',ok?'Yes':'No',['Yes','No'],ok?k+' is even, so every shoe has a partner.':k+' is odd, so one shoe is left without a partner.');}
-  if(ty===7){const k=R(3,19);const ok=k%2===0;return mk('Zion shares '+k+' cookies 🍪 equally between 2 friends. Is there one cookie left over?','',ok?'No':'Yes',['Yes','No'],ok?k+' is even, so each friend gets the same and none is left.':k+' is odd, so one cookie is left over.');}
-  const e=2*R(3,24);return mk('Which number is just BEFORE '+e+' and is even?','',e-2,opts(e-2,[e-1,e-3,e+2,e-4]),'Even numbers go down by 2. '+e+' − 2 = '+(e-2)+'.');
-}
-function genBond3(i){
-  const ty=i%9,w=R(5,10),a=R(1,w-1),b=w-a;
-  if(ty===0){const wr=[];let g=0;while(wr.length<3&&g++<100){const x=R(1,w-1),y=R(1,w-1);if(x+y!==w&&!wr.includes(x+' and '+y))wr.push(x+' and '+y);}return mk('Which pair of parts makes '+w+'?','',a+' and '+b,[a+' and '+b].concat(wr),a+' + '+b+' = '+w+'.');}
-  if(ty===1){const x=R(1,5);return mk(x+' + '+x+' = ?','',2*x,opts(2*x,[x,x+1,2*x+1,2*x-1,x*3]),'Double '+x+' is '+(2*x)+'.');}
-  if(ty===2){const x=R(1,9);return tfq(x+' and '+(10-x)+' make 10.',true,x+' + '+(10-x)+' = 10.');}
-  if(ty===3){const x=R(1,8);return tfq(x+' and '+(10-x+1)+' make 10.',false,x+' + '+(10-x+1)+' = 11, not 10.');}
-  if(ty===4)return mk('The whole is '+w+'. The parts are '+a+' and ___.','',b,opts(b,[w,a,b+1,b-1,w+a]),a+' + '+b+' = '+w+'.');
-  if(ty===5){const o=R(1,w-1);return mk('Zion has '+w+' toy cars 🚗. '+o+' are red and the rest are blue. How many are blue?','',w-o,opts(w-o,[w,o,w+o,w-o+1,w-o-1]),'Whole '+w+', one part '+o+'. Other part: '+w+' − '+o+' = '+(w-o)+'.');}
-  if(ty===6)return mk('In a fact family, the biggest number is the whole. The whole is '+w+' and one part is '+a+'. What is the other part?','',b,opts(b,[w,a,b+1,b-1,w+a]),w+' − '+a+' = '+b+'.');
-  if(ty===7){const wr=[a+' + '+(b+1)+' = '+w,w+' + '+a+' = '+b];return mk('Which number sentence is TRUE?','',a+' + '+b+' = '+w,[a+' + '+b+' = '+w,a+' + '+(b+1)+' = '+w,w+' + '+a+' = '+b,w+' − '+b+' = '+b],a+' + '+b+' = '+w+' is true.');}
-  const x=R(1,9);return mk('Which number sentence is in the fact family of '+x+', '+(10-x)+' and 10?','',(10-x)+' + '+x+' = 10',[(10-x)+' + '+x+' = 10',x+' + '+(10-x)+' = '+(x+10),'10 + '+x+' = '+(10-x),x+' − '+(10-x)+' = 10'],'The three numbers '+x+', '+(10-x)+' and 10 make '+(10-x)+' + '+x+' = 10.');
-}
-function genHundred3(i){
-  const ty=i%9;
-  if(ty===0){const n=R(21,98);return mk('What number comes between '+(n-1)+' and '+(n+1)+'?','',n,opts(n,[n-2,n+2,n+10,n-10,n+1]),n+' sits between '+(n-1)+' and '+(n+1)+'.');}
-  if(ty===1){const n=R(21,95);return mk('Fill the gap: '+n+', '+(n+1)+', ___, '+(n+3),'',n+2,opts(n+2,[n+4,n+1,n+12,n+20,n+3]),'Count on by 1. '+(n+1)+' is followed by '+(n+2)+'.');}
-  if(ty===2){const k=R(2,9);return mk('How many tens are in '+(k*10)+'?','',k,opts(k,[k*10,k+1,k-1,10,k+10]),k+' tens make '+(k*10)+'.');}
-  if(ty===3){const n=R(11,29);const f=Math.floor(n/10);return mk('How many ten frames are completely FULL?',frames(n),f,opts(f,[f+1,f-1,n,n-10,3]),'A full frame has 10 dots. Here '+f+' frame'+(f>1?'s are':' is')+' full.');}
-  if(ty===4){const n=R(1,9),m=R(11,18);return mk('One ten frame is full. The next one has '+n+' dots. How many dots in all?',frames(10+n),10+n,opts(10+n,[n,10,10+n+1,10+n-1,20+n]),'10 + '+n+' = '+(10+n)+'.');}
-  if(ty===5){const t=R(2,9)*10;return mk('Which number comes right AFTER '+(t+9)+'?','',t+10,opts(t+10,[t+8,t+11,t,t+19,t+20]),'After '+(t+9)+' comes the next tens number, '+(t+10)+'.');}
-  if(ty===6){const a=R(11,99),b=R(11,99),c=R(11,99);if(a===b||b===c||a===c)return genHundred3(i+1);const mx=Math.max(a,b,c);return mk('Which number is the biggest: '+a+', '+b+' or '+c+'?','',mx,[a,b,c],'Compare the tens first. '+mx+' is the biggest.');}
-  if(ty===7){const a=R(11,99),b=R(11,99),c=R(11,99);if(a===b||b===c||a===c)return genHundred3(i+1);const mn=Math.min(a,b,c);return mk('Which number is the smallest: '+a+', '+b+' or '+c+'?','',mn,[a,b,c],'Compare the tens first. '+mn+' is the smallest.');}
-  const s=R(2,9)*10+R(0,9);return mk('Count back: '+(s+3)+', '+(s+2)+', '+(s+1)+', ___','',s,opts(s,[s-1,s+4,s+1,s-10,s+2]),'Count back by 1. After '+(s+1)+' comes '+s+'.');
-}
-function genSub3(i){
-  const ty=i%9,a=R(4,10),b=R(1,a-1),c=a-b;
-  if(ty===0)return mk('Check your answer: '+a+' − '+b+' = '+c+'. So '+c+' + '+b+' = ?','',a,opts(a,[c,b,a+1,a-1,a+b]),'Adding the answer and the part you took away gets you back to the whole: '+c+' + '+b+' = '+a+'.');
-  if(ty===1)return mk('Which number sentence matches this story? "There are '+a+' ducks. '+b+' swim away."','',a+' − '+b,[a+' − '+b,a+' + '+b,b+' − '+a,a+' − '+(b+1)],'Swimming away means take away. '+a+' − '+b+'.');
-  if(ty===2){const n=R(2,10);return mk('What is 1 less than '+n+'?','',n-1,opts(n-1,[n+1,n,n-2,n-3,10]),n+' − 1 = '+(n-1)+'.');}
-  if(ty===3){const n=R(3,10);return mk('What is 2 less than '+n+'?','',n-2,opts(n-2,[n+2,n-1,n-3,n,n-4]),n+' − 2 = '+(n-2)+'.');}
-  if(ty===4){const x=R(1,9);return mk('10 − '+x+' = ?','',10-x,opts(10-x,[10+x,x,10-x+1,10-x-1,9]),'Think: '+x+' and what make 10? '+(10-x)+'. So 10 − '+x+' = '+(10-x)+'.');}
-  if(ty===5)return mk('Zion has '+a+' apples 🍎. He eats '+b+'. Then how many are left?',crossRow(a,b,'🍎'),c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'. The crossed apples were eaten.');
-  if(ty===6)return mk('Mia has '+a+' sweets 🍬. Her brother has '+b+' fewer. How many does her brother have?','',c,opts(c,[a+b,c+1,c-1,b,a]),'Fewer means subtract. '+a+' − '+b+' = '+c+'.');
-  if(ty===7)return mk(a+' − '+a+' = ?  and  '+a+' − 0 = ?  Pick the correct pair.','',"0 and "+a,['0 and '+a,a+' and 0','0 and 0',a+' and '+a],'Taking away all leaves 0. Taking away none leaves all '+a+'.');
-  return tfq(a+' − '+b+' is less than '+a+'.',true,'Taking away makes the number smaller. '+a+' − '+b+' = '+c+', which is less than '+a+'.');
-}
-TOPICS.forEach(function(T,k){T.gen3=[genPlace3,genTen3,genTally3,genEO3,genBond3,genHundred3,genSub3][k];});
-
-/* ================= SET D: 100 new questions + FILL IN THE GAP ================= */
-function genPlace4(i){
-  const ty=i%10,t=R(1,9);let o=R(1,9);while(o===t)o=R(1,9);const n=t*10+o;
-  if(ty===0)return mkFill(n+' = ___ tens and '+o+' ones','',t,n+' has '+t+' tens. The tens digit is '+t+'.');
-  if(ty===1)return mkFill(n+' = '+t+' tens and ___ ones','',o,'The ones digit of '+n+' is '+o+'.');
-  if(ty===2)return mkFill((t*10)+' + '+o+' = ___','',n,(t*10)+' is '+t+' tens. Add '+o+' ones and you get '+n+'.');
-  if(ty===3)return mkFill('How many are there in all? Type the number.',blocks(t,o),n,t+' tens is '+(t*10)+'. Plus '+o+' ones makes '+n+'.');
-  if(ty===4){const u=R(1,8),m=u*10+o;return mk('The number is '+m+'. If you add 1 more ten, what is the new number?','',m+10,opts(m+10,[m+1,m+100,m-10,m+11,m+9]),'1 more ten makes the tens digit go up by 1. '+m+' → '+(m+10)+'.');}
-  if(ty===5)return mkFill('Zion has '+t+' bundles of 10 sticks and '+o+' loose sticks. How many sticks in all? ___','',n,t+' tens is '+(t*10)+'. Add '+o+' loose ones to get '+n+'.');
-  if(ty===6){const ws=[];let g=0;while(ws.length<3&&g++<200){let x=R(1,9);const y=R(0,9);if(x===t)continue;const v=x*10+y;if(!ws.includes(v)&&v!==n)ws.push(v);}return mk('Which number has the digit '+t+' in the TENS place?','',n,[n].concat(ws),'In '+n+' the tens digit is '+t+'.');}
-  if(ty===7)return mkFill('Look at the blocks. How many small orange cubes (ones) are there? ___',blocks(t,o),o,'The small orange cubes are the ones. Count them: '+o+'.');
-  if(ty===8){const c=R(0,1)?t:o;return tfq(n+' has '+c+' tens.',c===t,c===t?'Yes. The tens digit of '+n+' is '+t+'.':'No. '+o+' is the ones digit. '+n+' has '+t+' tens.');}
-  return mkFill((t*10)+' + ___ = '+n,'',o,'From '+(t*10)+' up to '+n+' is '+o+' more.');
-}
-function genTen4(i){
-  const ty=i%10,n=R(11,79),m=R(21,99);
-  if(ty===0)return mkFill(n+' + 10 = ___','',n+10,'Adding 10 makes the tens digit go up by 1. '+n+' + 10 = '+(n+10)+'.');
-  if(ty===1)return mkFill(m+' − 10 = ___','',m-10,'Taking away 10 makes the tens digit go down by 1. '+m+' − 10 = '+(m-10)+'.');
-  if(ty===2)return mkFill('___ − 10 = '+n,'',n+10,'Add 10 back to find the start. '+n+' + 10 = '+(n+10)+'.');
-  if(ty===3){const s=R(4,9)*10+R(0,9);return mkFill('Count back by 10s: '+s+', '+(s-10)+', ___, '+(s-30),'',s-20,'Each number is 10 less. '+(s-10)+' − 10 = '+(s-20)+'.');}
-  if(ty===4)return mk('What is 10 less than '+(n+10)+'?','',n,opts(n,[n+10,n+1,n-1,n+20,n+9]),(n+10)+' − 10 = '+n+'.');
-  if(ty===5)return mkFill('Zion has '+n+' stickers ⭐. He buys 10 more. Now he has ___ stickers.','',n+10,n+' + 10 = '+(n+10)+'.');
-  if(ty===6)return mk('Which number sentence is TRUE?','',n+' + 10 = '+(n+10),[n+' + 10 = '+(n+10),n+' + 10 = '+(n+1),n+' − 10 = '+(n+10),n+' − 10 = '+(n-1)],n+' + 10 = '+(n+10)+' is true. Adding 10 only changes the tens digit.');
-  if(ty===7)return mkFill('Mia has '+m+' marbles 🔵. She gives 10 to Zion. Mia has ___ marbles left.','',m-10,m+' − 10 = '+(m-10)+'.');
-  if(ty===8)return mk('Which number is exactly 20 more than '+n+'?','',n+20,opts(n+20,[n+10,n+2,n+21,n+19,n+30]),'20 is 2 tens. '+n+' + 10 + 10 = '+(n+20)+'.');
-  return mkFill(n+' + 20 = ___','',n+20,'Add 2 tens. '+n+' → '+(n+10)+' → '+(n+20)+'.');
-}
-function genTally4(i){
-  const ty=i%10,g=R(1,4),r=R(1,4),tot=5*g+r;
-  if(ty===0)return mkFill('How many tally marks are there? ___',tally(g,r),tot,g+' groups of 5 is '+(5*g)+'. Plus '+r+' more is '+tot+'.');
-  if(ty===1){const a=5*R(1,6);return mkFill('Count by 5s: ___, '+(a+5)+', '+(a+10)+', '+(a+15),'',a,'Each number is 5 more. 5 less than '+(a+5)+' is '+a+'.');}
-  if(ty===2){const k=R(2,8);return mkFill(k+' groups of 5 = ___','',5*k,'Count by 5s '+k+' times to get '+(5*k)+'.');}
-  if(ty===3)return mk('Which number matches the tally marks?',tally(g,r),tot,opts(tot,[g+r,4*g+r,tot+1,tot-1,5*g]),g+' red-line groups = '+(5*g)+'. Then '+r+' more marks. Total '+tot+'.');
-  if(ty===4){const k=R(2,9);return mkFill('There are '+(5*k)+' marks. How many full groups of 5 is that? ___','',k,(5*k)+' ÷ 5: count by 5s '+k+' times.');}
-  if(ty===5)return mk('How many FULL groups of 5 can you see?',tally(g,r),g,opts(g,[g+1,g-1,tot,r,g+2]),'Each group with a red line is a full 5. There are '+g+'.');
-  if(ty===6){const n=5*R(5,10);return mkFill('Count back by 5s: '+n+', '+(n-5)+', '+(n-10)+', ___','',n-15,'Each number is 5 less. '+(n-10)+' − 5 = '+(n-15)+'.');}
-  if(ty===7){const k=R(2,9);const ms=[];const bad=R(1,k*5-1);let gg=0;const fives=[];for(let j=1;j<=9;j++)fives.push(5*j);const pickF=shuffle(fives).slice(0,3);let nf;do{nf=R(6,48);}while(nf%5===0);return mk('Which number is NOT said when you count by 5s?','',nf,pickF.concat([nf]),'Counting by 5s: 5, 10, 15, 20... '+nf+' does not end in 0 or 5.');}
-  if(ty===8){const truth=R(0,1)===1;const shown=truth?tot:tot+R(1,2);return tfq(g+' tally groups of 5 and '+r+' more makes '+shown+'.',truth,truth?(5*g)+' + '+r+' = '+tot+'.':(5*g)+' + '+r+' = '+tot+', not '+shown+'.');}
-  return mkFill('How many marks are NOT in a full group of 5? ___',tally(g,r),r,'The single marks on the end are the ones left over: '+r+'.');
-}
-function genEO4(i){
-  const ty=i%10;
-  if(ty===0){const e=2*R(2,30);return mkFill('Type the next EVEN number after '+e+'. ___','',e+2,'Even numbers go up by 2. '+e+' + 2 = '+(e+2)+'.');}
-  if(ty===1){const d=R(0,9),ev=d%2===0;return mk('A number ends in '+d+'. Is it even or odd?','',ev?'Even':'Odd',['Even','Odd'],'Only the ones digit matters. '+d+' is '+(ev?'even':'odd')+', so the number is '+(ev?'even':'odd')+'.');}
-  if(ty===2){const s=R(3,30);return mkFill('Fill the gap: '+s+', '+(s+2)+', ___, '+(s+6),'',s+4,'We add 2 each time. '+(s+2)+' + 2 = '+(s+4)+'.');}
-  if(ty===3){const k=2*R(2,10);return mkFill('Zion has '+k+' marbles 🔵. He puts them in pairs. How many pairs? ___','',k/2,'Each pair is 2 marbles. '+k+' marbles make '+(k/2)+' pairs.');}
-  if(ty===4){const o=2*R(1,20)+1;return mk('What comes next? '+o+', '+(o+2)+', '+(o+4)+', ___','',o+6,opts(o+6,[o+5,o+7,o+8,o+3,o+4]),'These are odd numbers going up by 2. '+(o+4)+' + 2 = '+(o+6)+'.');}
-  if(ty===5){const o=2*R(5,24)+1;return mkFill('The biggest EVEN number smaller than '+o+' is ___','',o-1,o+' is odd. The even number just before it is '+(o-1)+'.');}
-  if(ty===6){const n=R(10,60),say=R(0,1)?'even':'odd',truth=(n%2===0)===(say==='even');return tfq(n+' is '+say+'.',truth,n+' ends in '+(n%10)+', so it is '+(n%2===0?'even':'odd')+'.');}
-  if(ty===7){const e=2*R(1,20);return mkFill('Count by 2s: '+e+', '+(e+2)+', '+(e+4)+', ___','',e+6,'Each number is 2 more. '+(e+4)+' + 2 = '+(e+6)+'.');}
-  if(ty===8){const n=R(3,15),ev=n%2===0;return mk('Put the dots in pairs. Is the number of dots even or odd?',pairDots(n),ev?'Even':'Odd',['Even','Odd'],ev?'Every dot has a partner, so '+n+' is even.':'One dot has no partner, so '+n+' is odd.');}
-  const k=R(3,19);return mkFill('Zion puts '+k+' grapes 🍇 in pairs. How many grapes are left over with no partner? ___','',k%2,k%2?k+' is odd, so 1 grape has no partner.':k+' is even, so every grape has a partner. 0 are left over.');
-}
-function genBond4(i){
-  const ty=i%10,w=R(5,10),a=R(1,w-1),b=w-a;
-  if(ty===0)return mkFill('Finish the number bond. What is the missing part? ___',bond(w,a,b,'b'),b,a+' + ? = '+w+'. The missing part is '+b+'.');
-  if(ty===1)return mkFill(w+' = '+a+' + ___','',b,a+' + '+b+' = '+w+'.');
-  if(ty===2)return mkFill(a+' + '+b+' = ___','',w,'Put the two parts together. '+a+' + '+b+' = '+w+'.');
-  if(ty===3){const x=R(1,9);return mkFill(x+' and ___ make 10','',10-x,x+' + '+(10-x)+' = 10.');}
-  if(ty===4)return mk('Finish the number bond. What is the whole?',bond(w,a,b,'w'),w,opts(w,[Math.abs(a-b),w+1,w-1,a,b]),'The parts '+a+' and '+b+' make '+w+'.');
-  if(ty===5)return mkFill('Fact family: '+a+', '+b+', '+w+'.   '+w+' − '+a+' = ___','',b,'The whole '+w+' take away '+a+' leaves '+b+'.');
-  if(ty===6)return mkFill(w+' − ___ = '+a,'',b,w+' − '+b+' = '+a+'.');
-  if(ty===7)return mkFill('Zion has '+w+' pencils ✏️. '+a+' are sharp and the rest are blunt. How many are blunt? ___','',b,'The whole is '+w+'. '+w+' − '+a+' = '+b+'.');
-  if(ty===8){const truth=R(0,1)===1;const shown=truth?w:w+R(1,2);return tfq(a+' + '+b+' = '+shown,truth,a+' + '+b+' = '+w+(truth?'.':', not '+shown+'.'));}
-  const x=R(1,9);return mkFill('Zion needs 10 cards. He has '+x+'. How many more does he need? ___','',10-x,x+' + '+(10-x)+' = 10.');
-}
-function ordList(a){return a.slice().sort(function(x,y){return x-y;}).join(', ');}
-function genHundred4(i){
-  const ty=i%10;
-  if(ty===0){const n=R(12,100);return mkFill('What number comes right BEFORE '+n+'? ___','',n-1,'Count back by 1. Before '+n+' comes '+(n-1)+'.');}
-  if(ty===1){const n=R(3,20);return mkFill('How many dots are in the ten frame'+(n>10?'s':'')+'? ___',frames(n),n,n>10?'10 + '+(n-10)+' = '+n+'.':'Count the red dots: '+n+'.');}
-  if(ty===2){const s=10*R(1,6);return mkFill('Count by 10s: '+s+', '+(s+10)+', ___, '+(s+30),'',s+20,'Each number is 10 more. '+(s+10)+' + 10 = '+(s+20)+'.');}
-  if(ty===3){const nums=distinctNums(3,11,99,3);const good=ordList(nums);const perms=[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(function(p){return p.map(function(k){return nums[k];}).join(', ');}).filter(function(s){return s!==good;});return mk('Put the numbers in order from SMALLEST to BIGGEST.','',good,[good].concat(shuffle(perms).slice(0,3)),'Compare the tens first. The smallest goes first: '+good+'.');}
-  if(ty===4){const t0=10*R(2,9);return mkFill(t0+' + ___ = 100','',100-t0,t0+' is '+(t0/10)+' tens. You need '+((100-t0)/10)+' more tens to reach 10 tens, which is 100.');}
-  if(ty===5){const n=R(21,100);return mkFill('What number is 1 LESS than '+n+'? ___','',n-1,n+' − 1 = '+(n-1)+'.');}
-  if(ty===6){const n=R(11,20);return mk('How many dots are in the ten frames?',frames(n),n,opts(n,[n+1,n-1,n+10,n-10,10]),'One frame is full (10). The other has '+(n-10)+'. 10 + '+(n-10)+' = '+n+'.');}
-  if(ty===7){const n=R(21,95);return mkFill('Fill the gap: '+n+', '+(n+1)+', ___, '+(n+3),'',n+2,'Count on by 1. '+(n+1)+' is followed by '+(n+2)+'.');}
-  if(ty===8){const a=R(11,99);let b=R(11,99);while(a===b)b=R(11,99);return tfq(a+' is greater than '+b+'.',a>b,a>b?'Yes. '+a+' is greater than '+b+'.':'No. '+b+' is greater than '+a+'.');}
-  const n=R(10,89);return mkFill('What number is 10 MORE than '+n+'? ___','',n+10,n+' + 10 = '+(n+10)+'.');
-}
-function genSub4(i){
-  const ty=i%10,a=R(4,10),b=R(1,a-1),c=a-b;
-  if(ty===0)return mkFill(a+' − '+b+' = ___','',c,'Start with '+a+' and take away '+b+'. '+c+' are left.');
-  if(ty===1)return mkFill(a+' − ___ = '+c,'',b,a+' − '+b+' = '+c+'.');
-  if(ty===2)return mkFill('___ − '+b+' = '+c,'',a,c+' + '+b+' = '+a+', so '+a+' − '+b+' = '+c+'.');
-  if(ty===3){const w=pick([['cookies','🍪','are eaten'],['balloons','🎈','pop'],['ducks','🦆','swim away'],['stars','⭐','fall down']]);return mkFill('Zion has '+a+' '+w[0]+' '+w[1]+'. '+b+' '+w[2]+'. How many are left? ___','',c,a+' − '+b+' = '+c+'.');}
-  if(ty===4){const th=pick([['apples','🍎'],['fish','🐟'],['frogs','🐸']]);return mk('There are '+a+' '+th[0]+'. '+b+' have a cross. How many do NOT have a cross?',crossRow(a,b,th[1]),c,opts(c,[a+b,c+1,c-1,b,a]),a+' − '+b+' = '+c+'.');}
-  if(ty===5)return mkFill(b+' + ___ = '+a,'',c,'Think of the addition friend. '+b+' + '+c+' = '+a+'.');
-  if(ty===6)return mkFill('Start at '+a+' and count back '+b+'. Where do you land? ___','',c,a+' − '+b+' = '+c+'.');
-  if(ty===7){const truth=R(0,1)===1;const shown=truth?c:c+R(1,2);return tfq(a+' − '+b+' = '+shown,truth,a+' − '+b+' = '+c+(truth?'.':', not '+shown+'.'));}
-  if(ty===8)return mk('Which one has the SAME answer as '+a+' − '+b+'?','',(a+1)+' − '+(b+1),[(a+1)+' − '+(b+1),(a+1)+' − '+b,a+' − '+(b+1),(a+2)+' − '+b],'Both numbers go up by 1, so the gap stays the same. '+(a+1)+' − '+(b+1)+' = '+c+'.');
-  const n=R(2,10);if(R(0,1))return mkFill(n+' − '+n+' = ___','',0,'Taking away everything leaves 0.');
-  return mkFill(n+' − 0 = ___','',n,'Taking away nothing leaves '+n+'.');
-}
-TOPICS.forEach(function(T,k){T.gen4=[genPlace4,genTen4,genTally4,genEO4,genBond4,genHundred4,genSub4][k];});
-
-function build(ti,N){
-  const T=TOPICS[ti],G=(EDITION===4?T.gen4:EDITION===3?T.gen3:EDITION===2?T.gen2:T.gen),seen=new Set(),out=[];let g=0,miss=0;
-  N=N||10;while(out.length<N&&g++<1500){
-    const q=G(out.length+miss);
-    if(!q||seen.has(q.key)){miss++;continue;}
-    seen.add(q.key);q.topic=ti;out.push(q);
-  }
-  return out;
-}
-//GEN-END
-
-/* ---------- app ---------- */
-let S=null,soundOn=true,AC=null;
-const app=document.getElementById('app');
-function sfx(){return ['','B','C','D'][EDITION-1];}
-function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
-function beep(freqs){
-  if(!soundOn)return;
-  try{
-    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-    const d=.13;let t=AC.currentTime;
-    freqs.forEach(function(f,k){
-      const o=AC.createOscillator(),g=AC.createGain();
-      o.type='triangle';o.frequency.value=f;
-      g.gain.setValueAtTime(.16,t+k*d);g.gain.exponentialRampToValueAtTime(.001,t+(k+1)*d);
-      o.connect(g);g.connect(AC.destination);o.start(t+k*d);o.stop(t+(k+1)*d);
-    });
-  }catch(e){}
-}
-function speak(t){
-  try{
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(t.replace(/−/g,' minus ').replace(/\+/g,' plus ').replace(/=/g,' equals ').replace(/_+/g,' blank '));
-    u.rate=.85;speechSynthesis.speak(u);
-  }catch(e){}
-}
-function burst(){
-  const em=['⭐','✨','🎉','🌟','🚀'];
-  for(let i=0;i<18;i++){
-    const s=document.createElement('span');
-    s.className='conf';s.textContent=pick(em);
-    s.style.left=(15+Math.random()*70)+'vw';
-    s.style.top=(55+Math.random()*25)+'vh';
-    s.style.animationDelay=(Math.random()*.25)+'s';
-    document.body.appendChild(s);
-    setTimeout(function(){s.remove();},1700);
-  }
-}
-function starsFor(p){return p>=90?3:p>=70?2:p>=40?1:0;}
-function starStr(n){return '⭐'.repeat(n)+'☆'.repeat(3-n);}
-function topBar(){
-  return '<div class="top"><div class="logo">🚀 Zion\'s Number Mission</div><button class="iconbtn" id="snd">'+(soundOn?'🔊 Sound on':'🔇 Sound off')+'</button></div>';
-}
-function bindSound(){
-  const b=document.getElementById('snd');
-  if(b)b.onclick=function(){soundOn=!soundOn;b.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';};
-}
-function setBtn(id,n,label){
-  return '<button class="iconbtn" id="'+id+'" style="'+(EDITION===n?'background:#ffd166;color:#1d1b4b;font-weight:800':'')+'">'+label+'</button>';
-}
-function home(){
-  S=null;
-  let h=topBar()+'<div class="hero"><span class="rocket">🚀</span><h1>Hi Zion! Ready for blast off?</h1><p>Visit each planet and answer 10 number questions. Collect all the stars!</p><div class="btns" style="margin-top:12px">'+
-    setBtn('setA',1,'Set A')+setBtn('setB',2,'✨ Set B (new questions)')+setBtn('setC',3,'🌟 Set C (100 new)')+setBtn('setD',4,'✏️ Set D (100 new + fill in the gap)')+
-    '</div></div><div class="grid">';
-  TOPICS.forEach(function(T,i){
-    const best=store('zion_best'+sfx()+'_'+T.id);
-    const st=best===null?'☆☆☆':starStr(starsFor(Number(best)*10));
-    h+='<button class="planet" style="background:'+T.color+'" data-i="'+i+'"><span class="em">'+T.emoji+'</span><span class="nm">'+T.name+'</span><span class="ds">'+T.desc+'</span><span class="st">'+st+'</span></button>';
-  });
-  h+='</div><button class="full" id="fullbtn">'+(EDITION>=3?'🌌 Mega Mission: 100 new questions':'🌌 Full Mission: all 70 questions')+'</button><div class="foot">Tip: tap 🔊 Read to me on any question to hear it.</div>';
-  app.innerHTML=h;bindSound();
-  app.querySelectorAll('.planet').forEach(function(b){b.onclick=function(){start('topic',Number(b.dataset.i));};});
-  document.getElementById('fullbtn').onclick=function(){start('full');};
-  document.getElementById('setA').onclick=function(){EDITION=1;store('zion_set','1');home();};
-  document.getElementById('setB').onclick=function(){EDITION=2;store('zion_set','2');home();};
-  document.getElementById('setC').onclick=function(){EDITION=3;store('zion_set','3');home();};
-  document.getElementById('setD').onclick=function(){EDITION=4;store('zion_set','4');home();};
-  window.scrollTo(0,0);
-}
-function start(mode,ti){
-  let qs=[];
-  if(mode==='topic')qs=build(ti);
-  else TOPICS.forEach(function(_,k){qs=qs.concat(build(k,EDITION>=3?(k<2?15:14):10));});
-  S={mode:mode,ti:ti,qs:qs,i:0,score:0,done:false,by:TOPICS.map(function(){return [0,0];})};
-  showQ();
-}
-function showQ(){
-  const q=S.qs[S.i],T=TOPICS[q.topic];
-  const pct=Math.round(S.i/S.qs.length*100);
-  let h=topBar()+'<div class="bar"><button class="iconbtn" id="back">⬅ Home</button><div class="prog"><i style="width:'+pct+'%"></i></div><div class="pill">'+(S.i+1)+' / '+S.qs.length+'</div><div class="pill">⭐ '+S.score+'</div></div>';
-  h+='<div class="card"><div class="qhead"><span class="tag" style="background:'+T.color+'">'+T.emoji+' '+T.name+'</span><button class="say" id="say">🔊 Read to me</button></div>';
-  h+='<div class="qtext">'+q.text.replace(/___/g,'<span class="gap"></span>')+'</div>'+(q.visual?'<div class="visual">'+q.visual+'</div>':'');
-  if(q.fill){
-    h+='<div class="fillhint">✏️ Fill in the gap: type your answer</div><div class="fillrow"><input id="fi" type="text" inputmode="numeric" autocomplete="off" placeholder="?"><button class="btn" id="chk">Check ✔</button></div>';
-  }else{
-    h+='<div class="opts">';
-    q.options.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+o+'</button>';});
-    h+='</div>';
-  }
-  h+='<div id="fb"></div></div>';
-  app.innerHTML=h;bindSound();
-  document.getElementById('back').onclick=function(){if(confirm('Go back home? Your answers in this round will be lost.'))home();};
-  document.getElementById('say').onclick=function(){speak(q.text);};
-  if(q.fill){
-    const inp=document.getElementById('fi');
-    document.getElementById('chk').onclick=answerFill;
-    inp.onkeydown=function(e){if(e.key==='Enter')answerFill();};
-    setTimeout(function(){try{inp.focus({preventScroll:true});}catch(e){}},50);
-  }else{
-    app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){answer(Number(b.dataset.k));};});
-  }
-  window.scrollTo(0,0);
-}
-function answer(k){
-  if(S.done)return;
-  const q=S.qs[S.i];
-  const btns=app.querySelectorAll('.opt');
-  btns.forEach(function(b,j){b.disabled=true;if(j===q.answer)b.classList.add('right');else if(j===k)b.classList.add('wrong');});
-  finish(k===q.answer,q.options[q.answer]);
-}
-function answerFill(){
-  if(S.done)return;
-  const q=S.qs[S.i],inp=document.getElementById('fi');
-  const v=inp.value.replace(/\s+/g,'');
-  if(!v){inp.focus();return;}
-  const ok=v===q.fillAnswer;
-  inp.disabled=true;inp.classList.add(ok?'right':'wrong');
-  document.getElementById('chk').disabled=true;
-  finish(ok,q.fillAnswer);
-}
-function finish(ok,correctLabel){
-  if(S.done)return;
-  S.done=true;
-  const q=S.qs[S.i];
-  S.by[q.topic][1]++;
-  if(ok){S.score++;S.by[q.topic][0]++;burst();beep([523,659,784]);}else beep([262,196]);
-  const praise=['Awesome!','Great job, Zion!','You got it!','Super!','Brilliant!'];
-  const last=S.i===S.qs.length-1;
-  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'good':'bad')+'">'+(ok?'<b class="big">✅ '+pick(praise)+'</b>':'<b class="big">Not quite. The answer is '+correctLabel+'.</b>')+q.explain+'</div><button class="next" id="nx">'+(last?'See my stars ⭐':'Next ➜')+'</button>';
-  const nx=document.getElementById('nx');
-  nx.onclick=function(){S.done=false;if(last)results();else{S.i++;showQ();}};
-  nx.scrollIntoView({behavior:'smooth',block:'center'});
-}
-function results(){
-  const tot=S.qs.length,p=Math.round(S.score/tot*100),n=starsFor(p);
-  const msg=p>=90?'Super Space Captain! 🧑‍🚀':p>=70?'Great Astronaut! 🌟':p>=40?'Good try, keep practising! 🚀':'Let\'s try again, you can do it! 💪';
-  if(S.mode==='topic'){
-    const id=TOPICS[S.ti].id,old=Number(store('zion_best'+sfx()+'_'+id)||0);
-    if(S.score>old)store('zion_best'+sfx()+'_'+id,String(S.score));
-  }
-  let h=topBar()+'<div class="card res"><div class="big">'+(n>=2?'🏆':'🚀')+'</div><h2>'+msg+'</h2><div class="stars">'+starStr(n)+'</div><div class="sc">'+S.score+' out of '+tot+' correct</div>';
-  if(S.mode==='full'){
-    h+='<div class="brk">';
-    TOPICS.forEach(function(T,k){h+='<div><span>'+T.emoji+' '+T.name+'</span><b>'+S.by[k][0]+' / '+S.by[k][1]+'</b></div>';});
-    h+='</div>';
-  }
-  h+='<div class="btns"><button class="btn" id="again">Play again 🔁</button><button class="btn alt" id="hm">Choose a planet 🪐</button></div></div>';
-  app.innerHTML=h;bindSound();
-  if(n>=2){burst();beep([523,659,784,1047]);}
-  document.getElementById('again').onclick=function(){S.mode==='topic'?start('topic',S.ti):start('full');};
-  document.getElementById('hm').onclick=home;
-  window.scrollTo(0,0);
-}
-EDITION=({'2':2,'3':3,'4':4})[store('zion_set')]||1;
-home();
+const TOPICS=[["Numbers up to 10,000",10],["Add and subtract",9],["Times tables",10],["Multiply and divide",9],["Remainders",8],["Mental maths",7],["Word problems",7]];
+/* [question, correct, wrong, wrong, wrong] */
+const Q=[
+["What is the value of the 7 in 3,742?","700","70","7","7,000"],
+["5,000 + 300 + 40 + 2 = ?","5,342","5,432","3,542","5,324"],
+["Which number is the greatest?","8,201","8,102","2,801","8,021"],
+["Which number is the smallest?","6,045","6,405","6,450","6,504"],
+["What comes next? 2,500, 3,000, 3,500, ___","4,000","3,600","4,500","3,550"],
+["Which number comes just after 6,999?","7,000","6,990","7,999","6,000"],
+["How many tens are in 340?","34","3","4","340"],
+["Which digit is in the hundreds place in 9,685?","6","9","8","5"],
+["Which list goes from smallest to largest?","2,019; 2,190; 2,901","2,190; 2,019; 2,901","2,901; 2,190; 2,019","2,019; 2,901; 2,190"],
+["What comes next? 9,000, 8,000, 7,000, ___","6,000","7,100","6,900","5,000"],
+["4,236 + 2,351 = ?","6,587","6,577","6,487","7,587"],
+["3,468 + 1,975 = ?","5,443","5,343","4,443","5,433"],
+["7,500 − 2,300 = ?","5,200","5,300","4,200","9,800"],
+["6,000 − 1,248 = ?","4,752","4,852","5,752","4,862"],
+["5,284 − 3,169 = ?","2,115","2,125","2,215","1,115"],
+["2,999 + 1 = ?","3,000","2,000","3,009","2,990"],
+["1,764 + 3,589 = ?","5,353","5,253","4,353","5,343"],
+["9,000 − 4,500 = ?","4,500","5,500","4,000","5,000"],
+["What must you add to 4,650 to make 10,000?","5,350","5,450","6,350","4,350"],
+["6 × 7 = ?","42","36","48","49"],
+["8 × 6 = ?","48","54","42","46"],
+["9 × 7 = ?","63","56","72","61"],
+["7 × 8 = ?","56","54","64","49"],
+["9 × 9 = ?","81","72","90","99"],
+["6 × 9 = ?","54","56","63","45"],
+["8 × 8 = ?","64","56","72","48"],
+["7 × 7 = ?","49","42","56","47"],
+["6 × ? = 48","8","7","9","6"],
+["8 × 9 = ?","72","81","64","63"],
+["? × 7 = 56","8","7","9","6"],
+["123 × 3 = ?","369","363","396","339"],
+["214 × 4 = ?","856","846","826","816"],
+["305 × 2 = ?","610","600","615","710"],
+["126 × 5 = ?","630","620","530","631"],
+["248 × 3 = ?","744","724","644","754"],
+["96 ÷ 4 = ?","24","22","26","23"],
+["639 ÷ 3 = ?","213","223","231","203"],
+["848 ÷ 4 = ?","212","202","222","242"],
+["735 ÷ 5 = ?","147","157","137","145"],
+["17 ÷ 5 = ?","3 remainder 2","3 remainder 1","2 remainder 3","4 remainder 2"],
+["29 ÷ 6 = ?","4 remainder 5","4 remainder 4","5 remainder 1","3 remainder 11"],
+["50 ÷ 8 = ?","6 remainder 2","6 remainder 4","7 remainder 2","5 remainder 10"],
+["43 ÷ 7 = ?","6 remainder 1","5 remainder 8","6 remainder 3","7 remainder 1"],
+["38 ÷ 9 = ?","4 remainder 2","4 remainder 3","3 remainder 11","5 remainder 2"],
+["Which division has no remainder?","56 ÷ 7","56 ÷ 9","56 ÷ 6","56 ÷ 5"],
+["A remainder is always smaller than…","the number you divide by","the answer","10","the number you start with"],
+["100 ÷ 9 = ?","11 remainder 1","11 remainder 9","10 remainder 10","12 remainder 1"],
+["Use “add 100, then take 2 away” to solve 98 + 47.","145","147","155","135"],
+["25 × 4 = ?","100","110","80","90"],
+["10 × 18 = 180. Halve it to find 5 × 18.","90","80","100","180"],
+["Use 7 × 10 − 7 to find 7 × 9.","63","70","77","56"],
+["399 + 250 = ?","649","639","659","749"],
+["Double 3 × 8 to find 6 × 8.","48","24","42","54"],
+["1,000 − 997 = ?","3","13","7","30"],
+["Ade has 245 stickers and gets 130 more. How many now?","375","365","385","115"],
+["A shop has 1,500 mangoes and sells 650. How many are left?","850","950","750","2,150"],
+["8 boxes hold 9 pencils each. How many pencils in all?","72","17","63","81"],
+["45 sweets are shared equally among 6 children. How many each, and how many are left?","7 each, 3 left","8 each, 3 left","7 each, 2 left","6 each, 9 left"],
+["Tola has 120 marbles. She gives 25 to each of 3 friends. How many are left?","45","95","75","35"],
+["6 bags hold 7 oranges each. 15 oranges are eaten. How many are left?","27","57","22","37"],
+["A farmer packs 4 crates with 125 eggs in each. How many eggs altogether?","500","400","450","129"]
+];
+const $=s=>document.querySelector(s),view=$("#view"),nav=$("#nav");
+let cur=0;
+function drawNav(){nav.innerHTML="";L.forEach((l,i)=>{const b=document.createElement("button");b.textContent=l.t;b.onclick=()=>go(i);b.setAttribute("aria-current",cur===i);nav.appendChild(b)});
+const q=document.createElement("button");q.className="q";q.textContent="Quiz time!";q.onclick=()=>go(L.length);q.setAttribute("aria-current",cur===L.length);nav.appendChild(q)}
+function go(i){cur=i;drawNav();window.scrollTo({top:0});i<L.length?lesson(i):startQuiz()}
+function lesson(i){const l=L[i];
+view.innerHTML=`<section class="lesson"><h2>${l.t}</h2><p class="lead">${l.s}</p>${l.h}
+<div class="nextrow"><button class="btn alt" ${i?"":"hidden"} onclick="go(${i-1})">Back</button><button class="btn" onclick="go(${i+1})">${i<L.length-1?"Next lesson":"Start the quiz"}</button></div></section>`;
+if(i===0){const f=()=>{let n=Math.max(0,Math.min(9999,parseInt($("#pvIn").value)||0));const d=String(n).padStart(4,"0");
+$("#pv").innerHTML=["Thousands","Hundreds","Tens","Ones"].map((x,k)=>`<div><b>${+d[k]}</b><small>${x}</small></div>`).join("")};$("#pvIn").oninput=f;f()}
+if(i===2){let n=6;const f=()=>{$("#chips").innerHTML=[6,7,8,9].map(k=>`<button aria-pressed="${k===n}" data-k="${k}">${k}</button>`).join("");
+$("#chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{n=+b.dataset.k;f()});
+$("#tbl").innerHTML=Array.from({length:10},(_,k)=>`<div>${n} × ${k+1} = ${n*(k+1)}</div>`).join("")};f()}}
+/* quiz */
+let qs,qi,score,wrongBy,locked;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const topicOf=i=>{let c=0;for(let t=0;t<TOPICS.length;t++){c+=TOPICS[t][1];if(i<c)return t}};
+function startQuiz(){qs=shuf(Q.map((q,i)=>({q,t:topicOf(i)})));qi=0;score=0;wrongBy=TOPICS.map(()=>0);showQ()}
+function showQ(){locked=false;const {q,t}=qs[qi];
+view.innerHTML=`<section class="box"><div class="bar"><i style="width:${qi/qs.length*100}%"></i></div>
+<div class="qmeta"><span>Question ${qi+1} of ${qs.length}</span><span>Score: ${score}</span></div>
+<div class="qmeta"><span>${TOPICS[t][0]}</span></div>
+<p class="qtext">${q[0]}</p><div class="opts" id="opts"></div><p class="fb" id="fb" aria-live="polite"></p>
+<div class="nextrow"><span></span><button class="btn" id="nx" hidden>${qi<qs.length-1?"Next question":"See my score"}</button></div></section>`;
+const box=$("#opts");shuf(q.slice(1)).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>pick(b,o);box.appendChild(b)});
+$("#nx").onclick=()=>{qi++;qi<qs.length?showQ():done()}}
+function pick(b,o){if(locked)return;locked=true;const {q,t}=qs[qi],ok=o===q[1];
+document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add("right")});
+if(ok){score++;$("#fb").textContent=["Yes! Great job!","Correct! Well done!","You got it!","Brilliant!"][Math.floor(Math.random()*4)]}
+else{b.classList.add("wrong");wrongBy[t]++;$("#fb").textContent="Not quite. The answer is "+q[1]+"."}
+$("#nx").hidden=false;$("#nx").focus()}
+function done(){const p=Math.round(score/qs.length*100),stars=p>=90?3:p>=70?2:p>=50?1:0;
+const msg=stars===3?"Amazing! You are a number champion!":stars===2?"Great work! Almost perfect.":stars===1?"Good try! Read the lessons and try again.":"Keep going! Practice makes you stronger.";
+let tot=TOPICS.map(t=>t[1]);
+view.innerHTML=`<section class="box" style="text-align:center"><h2>Quiz finished!</h2><div class="score">${score} / ${qs.length}</div>
+<p class="big" aria-label="${stars} stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</p><p>${msg}</p>
+<div class="res" style="text-align:left">${TOPICS.map((t,i)=>`<div><b>${t[0]}</b><br>${t[1]-wrongBy[i]} / ${t[1]} correct</div>`).join("")}</div>
+<div class="nextrow" style="justify-content:center;flex-wrap:wrap"><button class="btn" onclick="startQuiz()">Try again</button><button class="btn alt" onclick="go(0)">Back to lessons</button></div></section>`}
+go(0);
 </script>
 </body>
 </html>
