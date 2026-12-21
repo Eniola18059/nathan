@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sound Buddies: th, wh, ch quiz</title>
+<title>Story Time: reading quiz</title>
 <style>
 :root{--bg:#e8f4ff;--card:#fff;--ink:#17325c;--pop:#ffd23f;--ok:#bff0c4;--no:#ffd0cc}
 *{box-sizing:border-box}
@@ -17,149 +17,39 @@ button:focus-visible{outline:4px solid #e8590c}
 .yellow{background:var(--pop)}
 #msg{min-height:56px}
 progress{width:100%;height:16px;accent-color:#2b9348}
+#story{text-align:left;background:#fff7d1;border-radius:18px;padding:16px;font-size:23px;line-height:1.7}
+#q{min-height:0;font-size:24px;padding:16px}
+#opts{grid-template-columns:1fr}
+#opts button{font-size:22px}
 </style></head><body><main id="app"></main>
 <script>
-// Each question: "question|right|wrong|wrong"
-const S={
-"th words":`👍 __umb|th|ch|wh
-3️⃣ __ree|th|ch|wh
-🛁 ba__|th|ch|wh
-📚 A fat book is __ick.|th|ch|wh
-📏 The opposite of fat is __in.|th|wh|ch
-🦷 You brush your tee__.|th|ch|wh
-➕ We add numbers in ma__.|th|ch|wh
-🚶 Walk on the pa__.|th|ch|wh
-Which word has th?|thin|chin|win
-Which word ends with th?|bath|much|back`,
-"wh words":`🛞 A car has a __eel.|wh|th|ch
-🥣 Stir the eggs with a __isk.|wh|ch|th
-🐳 A very big sea animal is a __ale.|wh|th|ch
-⚪ Milk is __ite.|wh|ch|th
-❓ __en is your birthday?|Wh|Th|Ch
-❓ __ich one do you want?|Wh|Th|Ch
-🌾 Bread is made from __eat.|wh|th|ch
-Which word starts with wh?|whip|ship|chip
-Which word starts with wh?|when|then|ten
-Which word has wh?|wheel|cheek|feel`,
-"ch words":`🍟 A potato __ip|ch|th|wh
-🙂 Your __in is under your mouth.|ch|th|wh
-🪓 __op the wood.|ch|wh|th
-🥪 We eat lun__ at noon.|ch|th|wh
-💰 A man with lots of money is ri__.|ch|th|wh
-🧀 Mice like __eese.|ch|th|wh
-🐥 A baby hen is a __ick.|ch|wh|th
-🪑 Sit on the __air.|ch|wh|th
-Which word ends with ch?|much|math|mud
-Which word starts with ch?|chop|shop|top`,
-"Pick the sound":`First sound in "thumb"?|th|ch|wh
-First sound in "chin"?|ch|th|wh
-First sound in "wheel"?|wh|th|ch
-Last sound in "bath"?|th|ch|sh
-Last sound in "lunch"?|ch|th|sh
-First sound in "three"?|th|wh|ch
-First sound in "whisk"?|wh|ch|th
-Last sound in "much"?|ch|th|ck
-First sound in "thick"?|th|ch|wh
-Last sound in "such"?|ch|sh|th`,
-"What is a digraph?":`How many letters are in a digraph?|2|1|3
-How many sounds does a digraph make?|1|2|3
-Which one is a digraph?|ch|c|a
-Which one is a digraph?|th|t|st
-Which one is a digraph?|wh|w|bl
-How many sounds are in "chip"?|3|4|2
-How many sounds are in "bath"?|3|4|2
-How many sounds are in "when"?|3|4|2
-Which letters make the digraph in "math"?|th|ma|at
-Which letters make the digraph in "which" at the start?|wh|hi|ic`,
-"th word chains":`thin → change in to is|this|that|then
-this → change is to at|that|thus|then
-bath → change b to p|path|math|with
-path → change p to m|math|bath|moth
-math → change m to b|bath|path|both
-that → change at to en|then|this|them
-then → change n to m|them|than|the
-thin → change n to ck|thick|think|thing
-moth → change o to a|math|mouth|myth
-than → change a to i|thin|then|this`,
-"wh word chains":`when → change en to eel|wheel|while|well
-whip → change p to z|whiz|which|wig
-whip → change p to ch, say "which"|which|whiz|wish
-when → change e to i|whin|then|wen
-whiz → change z to p|whip|whim|wit
-Which word comes next: when → wheel → ___|while|chin|that
-Which word comes next: whip → whiz → ___|which|much|path
-whim → change m to p|whip|chip|ship
-whit → change t to p|whip|whiz|when
-wheel → change wh to f|feel|heel|peel`,
-"ch word chains":`chip → change p to n|chin|chop|chip
-chin → change in to op|chop|chip|chap
-chop → change o to i|chip|chap|chin
-much → change m to s|such|rich|much
-such → which rhymes with it?|much|rich|back
-chop → change p to in your mouth: n|chon|chin|chip
-chat → change t to p|chap|chip|cat
-rich → change ch to p|rip|rid|rig
-chip → change ch to sh|ship|chip|sip
-lunch → change l to b|bunch|bench|lunch`,
-"Finish the sentence":`I ___ my hands in the bath.|wash|when|chin
-The man is very ___. He has lots of gold.|rich|which|thin
-___ cat is this one here?|Which|Whip|Chip
-I eat my ___ at school.|lunch|much|path
-We walk on the ___.|path|math|bath
-The ___ on my bike is flat.|wheel|while|when
-I can count to ___.|three|thin|whip
-Use a ___ to mix the eggs.|whisk|chin|thumb
-Thank you very ___!|much|such|math
-___ is my hat, over there.|That|Thin|Chat`,
-"Spell it right":`👍 Which is spelled right?|thumb|fumb|tumb
-🛁 Which is spelled right?|bath|baf|bat
-🛞 Which is spelled right?|wheel|weel|wheal
-🍟 Which is spelled right?|chip|tship|cip
-3️⃣ Which is spelled right?|three|free|tree
-🥪 Which is spelled right?|lunch|lunsh|luntch
-🥣 Which is spelled right?|whisk|wisk|whisc
-🙂 Which is spelled right?|chin|tchin|shin
-Which sentence has good spacing?|I can chop.|Ican chop.|I canchop.
-Which sentence is written correctly?|This is my bath.|this is my bath|This ismy bath.`};
-
-// Replace a few rows that have no single clear answer
-S["wh word chains"]=S["wh word chains"].replace('when → change e to i|whin|then|wen','when → change wh to t|ten|then|men');
-S["ch word chains"]=S["ch word chains"].replace('chop → change p to in your mouth: n|chon|chin|chip','chop → change ch to m|mop|map|top').replace('chip → change p to n|chin|chop|chip','chip → change p to n|chin|chop|chat').replace('much → change m to s|such|rich|much','much → change m to s|such|rich|mush').replace('lunch → change l to b|bunch|bench|lunch','lunch → change l to b|bunch|bench|punch');
-S["Finish the sentence"]=S["Finish the sentence"].replace('I ___ my hands in the bath.|wash|when|chin','I rest my hand on my ___.|chin|when|much');
-
-const app=document.getElementById('app'),names=Object.keys(S),best={};
-let set,list,i,score;
+const S=[["Beth's Bath", "Beth had mud on her chin. She got in the bath. She had a thin duck and a thick sponge. Mum said, \"Scrub three times!\" Then Beth was clean.", [["What was on Beth's chin?", "mud", "jam", "paint"], ["Where did Beth go?", "in the bath", "to bed", "to school"], ["What was the duck like?", "thin", "thick", "big"], ["How many times did Mum say to scrub?", "three", "two", "ten"], ["How did Beth end up?", "clean", "muddy", "sleepy"]]], ["Chad's Lunch", "Chad sat on a bench for lunch. He had chips and cheese. A chick came up to him. Chad gave it a chip. The chick was so happy!", [["Where did Chad sit?", "on a bench", "on a bed", "on a rug"], ["What food did Chad have?", "chips and cheese", "rice and fish", "bread and jam"], ["Who came up to Chad?", "a chick", "a dog", "a cat"], ["What did Chad give away?", "a chip", "the cheese", "a cup"], ["How did the chick feel?", "happy", "sad", "cross"]]], ["The Big Whale", "Seth went on a ship. He saw a big whale. The whale was black and white. It hit the water with its tail. Whack! Seth got wet.", [["What was Seth on?", "a ship", "a bus", "a bike"], ["What did Seth see?", "a whale", "a shark", "a seal"], ["What colour was the whale?", "black and white", "red and blue", "all green"], ["What did the whale use to hit the water?", "its tail", "its nose", "a stick"], ["What happened to Seth?", "He got wet.", "He fell asleep.", "He got hot."]]], ["The Broken Wheel", "Rich has a red cart. One wheel fell off on the path. Dad got his tools. He fixed the wheel. Then Rich gave Dad a big hug.", [["What colour is the cart?", "red", "blue", "yellow"], ["What fell off?", "a wheel", "a bell", "a seat"], ["Where did it fall off?", "on the path", "in the bath", "on the bed"], ["Who fixed it?", "Dad", "Mum", "Rich"], ["What did Rich give Dad?", "a hug", "a hat", "a cake"]]], ["Whisk and Mix", "Mum and Theo make a cake. Theo gets three eggs. He mixes them with a whisk. The cake bakes. When it is done, they share it with Gran.", [["What do Mum and Theo make?", "a cake", "a soup", "a kite"], ["How many eggs does Theo get?", "three", "four", "one"], ["What does Theo mix with?", "a whisk", "a fork", "a stick"], ["Who helps to make the cake?", "Mum", "Gran", "Dad"], ["Who do they share it with?", "Gran", "a chick", "Chad"]]], ["Which Hat?", "Chip the dog took a hat. Which hat did he take? It was not the thick wool hat. It was the thin green cap. Chip hid it under a chair.", [["What is Chip?", "a dog", "a cat", "a boy"], ["What did Chip take?", "a hat", "a shoe", "a sock"], ["Which hat was not taken?", "the thick wool hat", "the thin green cap", "both hats"], ["What colour was the cap?", "green", "white", "red"], ["Where did Chip hide it?", "under a chair", "in a box", "on a shelf"]]], ["The Math Test", "Thad has math at ten. He is a bit shy. His pal Chen says, \"You can do it!\" Thad thinks hard. He gets them all right.", [["What does Thad have at ten?", "math", "lunch", "a bath"], ["How does Thad feel at first?", "shy", "angry", "sleepy"], ["Who is Thad's pal?", "Chen", "Beth", "Theo"], ["What does Thad do hard?", "thinks", "runs", "claps"], ["How many did he get right?", "all of them", "none of them", "just one"]]], ["Chop the Wood", "It is a cold night. Dad will chop wood. Chet helps him stack it. They make a fire. Then they sit and chat with hot milk.", [["What is the night like?", "cold", "hot", "wet"], ["Who chops the wood?", "Dad", "Chet", "Mum"], ["What does Chet do?", "stacks the wood", "cooks the fish", "shuts the door"], ["What do they make?", "a fire", "a cake", "a bed"], ["What do they drink?", "hot milk", "cold juice", "tea"]]], ["The White Moth", "Whit saw a white moth. It sat on his thumb. It did not bite him. When Whit sneezed, the moth flew up to the porch light.", [["What did Whit see?", "a moth", "a bee", "a bird"], ["What colour was it?", "white", "black", "brown"], ["Where did it sit?", "on his thumb", "on his chin", "on his nose"], ["What did Whit do?", "sneezed", "sang", "jumped"], ["Where did the moth fly?", "to the porch light", "to a tree", "into a cup"]]], ["Three Little Chicks", "A hen has three chicks. They rest in a shed. One chick is thin. One chick is plump. The last chick chirps and chirps all day.", [["How many chicks are there?", "three", "two", "five"], ["Where do they rest?", "in a shed", "in a ship", "in a tree"], ["Who has the chicks?", "a hen", "a whale", "a dog"], ["How many chicks are thin?", "one", "two", "three"], ["What does the last chick do all day?", "chirps", "swims", "digs"]]], ["Whiz on Wheels", "Seth has a new bike. He can whiz down the path. His mum says, \"Stop when you see the gate.\" Seth stops with a screech. Mum claps.", [["What is new?", "a bike", "a ball", "a book"], ["Where can Seth whiz?", "down the path", "up the hill", "in the house"], ["When must he stop?", "when he sees the gate", "when it rains", "at lunch"], ["Who tells him to stop?", "Mum", "Dad", "Gran"], ["What does Mum do at the end?", "claps", "cries", "naps"]]], ["The Beach Trip", "Chaz and Beth go to the beach. They dig with thick sticks. Chaz finds a shell. Beth finds three rocks. Then they munch on peaches.", [["Where do they go?", "to the beach", "to the zoo", "to the shop"], ["What do they dig with?", "thick sticks", "thin spoons", "their feet"], ["What does Chaz find?", "a shell", "a coin", "a crab"], ["How many rocks does Beth find?", "three", "six", "one"], ["What do they munch on?", "peaches", "chips", "cheese"]]]];
+const app=document.getElementById('app'),best={};
+let s,i,score,all,total;
 const mix=a=>{for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
 function el(tag,text,fn,cls){const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;if(cls)e.className=cls;return e}
 function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.8;speechSynthesis.speak(u)}
-function spoken(q,a){
- let t=q.replace(/\p{Extended_Pictographic}|\uFE0F|\u20E3|^3/gu,'').replace(/→/g,', ');
- if(/\w*__\w*/.test(t)&&!t.includes('___'))t=t.replace('__',a); // read the whole word
- if(t.includes('spelled right'))t+=' '+a;
- return t.replace('___','blank')}
 function home(){
- app.replaceChildren(el('h1','🔤 Sound Buddies'),el('p','th, wh and ch: 100 questions. Pick a game!'));
+ app.replaceChildren(el('h1','📖 Story Time'),el('p','12 stories and 60 questions. Pick a story!'));
  const g=el('div','',null,'grid');
- names.forEach((n,k)=>g.append(el('button',n+(best[k]!=null?` ⭐ ${best[k]}/10`:''),()=>start(k))));
- app.append(g)}
-function start(k){set=k;list=mix(S[names[k]].split('\n').map(r=>r.split('|')));i=score=0;show()}
+ S.forEach((x,k)=>g.append(el('button',x[0]+(best[k]!=null?` ⭐ ${best[k]}/5`:''),()=>{all=false;s=k;i=score=0;show()})));
+ app.append(el('button','▶ Start: all 60 questions',()=>{all=true;s=i=score=total=0;show()},'yellow'),el('p','Or choose one story:'),g)}
 function show(){
- const [q,a,...w]=list[i];
- const bar=el('progress','');bar.max=10;bar.value=i;
- const box=el('div',q);box.id='q';
+ const [title,story,qs]=S[s],[q,a,...w]=qs[i];
+ const box=el('div',q);box.id='q';const st=el('p',story);st.id='story';
  const opts=el('div','',null,'grid');opts.id='opts';
  const msg=el('p','');msg.id='msg';msg.setAttribute('aria-live','polite');
  mix([a,...w]).forEach(o=>opts.append(el('button',o,e=>{
-  const right=o===a;if(right)score++;
+  const right=o===a;if(right){score++;if(all)total++}
   [...opts.children].forEach(b=>{b.disabled=true;if(b.textContent===a)b.className='ok'});
   if(!right)e.target.className='no';
   msg.textContent=right?'🎉 Great job!':`Good try! The answer is “${a}”.`;
-  app.append(el('button',i<9?'Next':'See my stars',()=>{++i<10?show():end()},'yellow'))})));
- app.replaceChildren(el('button','🏠 Home',home),el('p',`${names[set]}: question ${i+1} of 10`),bar,box,
-  el('button','🔊 Read to me',()=>say(spoken(q,a)),'yellow'),el('p',''),opts,msg)}
+  app.append(el('button',i<4?'Next':all&&s<S.length-1?'Next story':'See my stars',()=>{if(++i<5)show();else if(all&&s<S.length-1){best[s]=Math.max(score,best[s]||0);s++;i=score=0;show()}else end()},'yellow'))})));
+ app.replaceChildren(el('button','🏠 Home',home),el('h1',title),st,
+  el('button','🔊 Read the story',()=>say(story),'yellow'),el('p',all?`Question ${s*5+i+1} of 60`:`Question ${i+1} of 5`),box,
+  el('button','🔊 Read the question',()=>say(q)),el('p',''),opts,msg)}
 function end(){
- best[set]=Math.max(score,best[set]||0);
- app.replaceChildren(el('h1',score>7?'🌟 Amazing!':score>4?'👏 Well done!':'💪 Keep practising!'),
-  el('p',`You got ${score} out of 10.`),el('button','Play again',()=>start(set),'yellow'),el('p',''),el('button','Choose another game',home))}
+ best[s]=Math.max(score,best[s]||0);
+ app.replaceChildren(el('h1',(all?total>44:score>3)?'🌟 Amazing!':'💪 Keep practising!'),el('p',all?`You got ${total} out of 60.`:`You got ${score} out of 5.`),el('button','Choose a story',home,'yellow'))}
 home();
 </script></body></html>
