@@ -1,223 +1,165 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Number Adventures: Learn Maths and Take the Quiz</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound Buddies: th, wh, ch quiz</title>
 <style>
-:root{--ink:#23305e;--sun:#ffc83d;--coral:#ff6f59;--mint:#2fae88;--sky:#e2f2ff;--paper:#fffdf6;--line:#d9e2f2;color-scheme:light}
+:root{--bg:#e8f4ff;--card:#fff;--ink:#17325c;--pop:#ffd23f;--ok:#bff0c4;--no:#ffd0cc}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:600 18px/1.55 Nunito,system-ui,sans-serif}
-h1,h2,h3,.fun{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;line-height:1.15;margin:0}
-header{background:var(--ink);color:#fff;padding:28px 20px 22px}
-.wrap{max-width:860px;margin:0 auto}
-.tiles{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-.tiles span{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font:700 26px Fredoka,sans-serif;color:var(--ink);transform:rotate(-4deg)}
-.tiles span:nth-child(2n){transform:rotate(3deg)}
-header h1{font-size:clamp(30px,6vw,46px)}
-header p{margin:8px 0 0;color:#cdd8f7;max-width:46ch}
-nav{position:sticky;top:0;z-index:5;background:var(--sky);border-bottom:3px solid var(--ink);overflow-x:auto}
-nav .wrap{display:flex;gap:8px;padding:10px 14px;width:max-content;min-width:100%}
-nav button{font:700 15px Nunito,sans-serif;border:2px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
-nav button[aria-current=true]{background:var(--ink);color:#fff}
-nav button.q{background:var(--coral);color:#fff}
-nav button.q[aria-current=true]{background:var(--ink)}
-button:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
-main{padding:26px 16px 60px}
-.lesson h2{font-size:clamp(26px,5vw,36px);margin-bottom:6px}
-.lead{color:#47558a;margin:0 0 18px}
-.box{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:5px 5px 0 var(--ink)}
-.box h3{font-size:21px;margin-bottom:6px}
-.tip{background:var(--sun)}
-.ex{background:var(--sky)}
-.big{font:700 24px Fredoka,sans-serif}
-.pv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin-top:10px}
-.pv div{background:var(--sky);border:2px solid var(--ink);border-radius:12px;padding:8px 2px}
-.pv b{display:block;font:700 34px Fredoka,sans-serif}
-.pv small{font-weight:800;font-size:14px}
-input[type=number]{font:700 22px Fredoka,sans-serif;width:150px;padding:8px 12px;border:3px solid var(--ink);border-radius:12px;color:var(--ink)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.chips button{font:700 20px Fredoka,sans-serif;width:52px;height:52px;border-radius:14px;border:3px solid var(--ink);background:#fff;cursor:pointer;color:var(--ink)}
-.chips button[aria-pressed=true]{background:var(--coral);color:#fff}
-.table{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;font:700 20px Fredoka,sans-serif}
-.table div{background:var(--sky);border-radius:10px;padding:6px 10px}
-.steps li{margin:4px 0}
-.nextrow{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
-.btn{font:700 19px Fredoka,sans-serif;background:var(--mint);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px 20px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
-.btn.alt{background:#fff;color:var(--ink)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;border:2px solid var(--ink)}
-.bar i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
-.qmeta{display:flex;justify-content:space-between;font-weight:800;margin:10px 0 6px;color:#47558a}
-.qtext{font:700 clamp(22px,4.5vw,30px) Fredoka,sans-serif;margin:14px 0 16px}
-.opts{display:grid;gap:10px}
-.opt{text-align:left;font:700 21px Nunito,sans-serif;padding:14px 16px;border:3px solid var(--ink);background:#fff;border-radius:14px;cursor:pointer;color:var(--ink)}
-.opt:hover:not(:disabled){background:var(--sky)}
-.opt.right{background:var(--mint);color:#fff}
-.opt.wrong{background:var(--coral);color:#fff}
-.fb{min-height:30px;margin:14px 0 0;font:700 21px Fredoka,sans-serif}
-.score{font:700 64px Fredoka,sans-serif}
-.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:12px 0}
-.res div{background:var(--sky);border-radius:10px;padding:8px 12px;font-size:16px}
-[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<div class="tiles" aria-hidden="true"><span style="background:var(--sun)">6</span><span style="background:var(--coral)">7</span><span style="background:var(--mint)">8</span><span style="background:#9ccbff">9</span></div>
-<h1>Number Adventures</h1>
-<p>Learn big numbers, times tables, sharing and clever tricks. Then test yourself with 60 quiz questions.</p>
-</div></header>
-<nav aria-label="Lessons"><div class="wrap" id="nav"></div></nav>
-<main><div class="wrap" id="view"></div></main>
-
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 "Comic Sans MS","Chalkboard SE","Comic Neue",sans-serif;padding:16px}
+main{max-width:620px;margin:auto;text-align:center}
+h1{margin:8px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px;cursor:pointer;box-shadow:0 5px 0 var(--ink)}
+button:focus-visible{outline:4px solid #e8590c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#q{background:var(--card);border-radius:24px;padding:24px 12px;margin:14px 0;font-size:28px;min-height:130px}
+#opts button{font-size:28px}
+#opts .ok{background:var(--ok)}#opts .no{background:var(--no)}
+.yellow{background:var(--pop)}
+#msg{min-height:56px}
+progress{width:100%;height:16px;accent-color:#2b9348}
+</style></head><body><main id="app"></main>
 <script>
-const L=[
-{t:"Numbers up to 10,000",s:"Count, build, compare and order big numbers.",h:`
-<div class="box"><h3>Place value</h3><p>Every digit has a home. The home decides how much the digit is worth. In <span class="big">3,742</span> the 3 is in the thousands home, so it is worth 3,000.</p>
-<p><b>3,742 = 3,000 + 700 + 40 + 2</b></p></div>
-<div class="box ex"><h3>Try it: build a number</h3><label for="pvIn">Type a number from 0 to 9,999: </label><input id="pvIn" type="number" min="0" max="9999" value="3742">
-<div class="pv" id="pv"></div></div>
-<div class="box"><h3>Comparing and ordering</h3><ol class="steps"><li>Compare the thousands first. The bigger digit wins.</li><li>If they match, compare the hundreds, then tens, then ones.</li></ol><p>Example: 4,<b>8</b>20 &gt; 4,<b>5</b>90 because 8 hundreds is more than 5 hundreds.</p></div>
-<div class="box tip"><h3>Number patterns</h3><p>Look at how much the numbers jump. 1,000 → 1,500 → 2,000 → 2,500 jumps by 500 each time, so next is 3,000.</p></div>`},
-{t:"Adding and subtracting",s:"Work with numbers up to 10,000, column by column.",h:`
-<div class="box"><h3>Add in columns</h3><p>Line up ones under ones, tens under tens. Start on the right. If a column makes 10 or more, carry to the next one.</p>
-<p class="big">3,468 + 1,975</p><ol class="steps"><li>8 + 5 = 13: write 3, carry 1 ten</li><li>6 + 7 + 1 = 14: write 4, carry 1 hundred</li><li>4 + 9 + 1 = 14: write 4, carry 1 thousand</li><li>3 + 1 + 1 = 5</li></ol><p>Answer: <b>5,443</b></p></div>
-<div class="box"><h3>Subtract in columns</h3><p>If the top digit is too small, borrow 1 from the next column. It becomes 10 in the column you are working on.</p>
-<p class="big">6,000 − 1,248 = 4,752</p></div>
-<div class="box tip"><h3>Check your answer</h3><p>Add and subtract undo each other. If 6,000 − 1,248 = 4,752, then 4,752 + 1,248 must give 6,000.</p></div>`},
-{t:"Times tables: 6, 7, 8, 9",s:"Learn the facts and the tricks that make them stick.",h:`
-<div class="box ex"><h3>Pick a table</h3><div class="chips" id="chips"></div><div class="table" id="tbl"></div></div>
-<div class="box"><h3>Tricks</h3><ul class="steps"><li><b>9s:</b> the digits of the answer add up to 9 (9 × 4 = 36, and 3 + 6 = 9).</li><li><b>9s:</b> 9 × a number = 10 × it, minus the number.</li><li><b>6s:</b> double the 3s. 3 × 8 = 24, so 6 × 8 = 48.</li><li><b>8s:</b> double three times. 8 × 3: 3, 6, 12, 24.</li><li><b>7s:</b> 7 × 8 = 56. Remember “5, 6, 7, 8”: 56 = 7 × 8.</li></ul></div>
-<div class="box tip"><h3>Swap the order</h3><p>6 × 7 and 7 × 6 are the same! If you know one, you know both.</p></div>`},
-{t:"Multiply and divide",s:"Use a 3-digit number and a 1-digit number.",h:`
-<div class="box"><h3>Multiply by splitting</h3><p>Break the big number into hundreds, tens and ones. Multiply each part, then add.</p>
-<p class="big">248 × 3</p><p>200 × 3 = 600<br>40 × 3 = 120<br>8 × 3 = 24<br>600 + 120 + 24 = <b>744</b></p></div>
-<div class="box"><h3>Divide by sharing</h3><p>Share each place equally, starting with the biggest.</p>
-<p class="big">639 ÷ 3</p><p>600 ÷ 3 = 200<br>30 ÷ 3 = 10<br>9 ÷ 3 = 3<br>200 + 10 + 3 = <b>213</b></p></div>
-<div class="box tip"><h3>Multiplying and dividing are partners</h3><p>213 × 3 = 639, so 639 ÷ 3 = 213. Use this to check.</p></div>`},
-{t:"Division with remainders",s:"What happens when things do not share out evenly.",h:`
-<div class="box"><h3>Leftovers</h3><p>Sometimes there is something left over after sharing. That is the <b>remainder</b>.</p>
-<p class="big">17 ÷ 5</p><p>5 × 3 = 15, and 17 − 15 = 2.<br>So 17 ÷ 5 = <b>3 remainder 2</b>.</p></div>
-<div class="box ex"><h3>How to do it</h3><ol class="steps"><li>Find the biggest times-table fact that fits without going over.</li><li>Subtract it from the number to find what is left.</li><li>Say the answer and the remainder.</li></ol></div>
-<div class="box tip"><h3>The big rule</h3><p>The remainder is always <b>smaller</b> than the number you divide by. If you divide by 5, the remainder can only be 0, 1, 2, 3 or 4.</p></div>`},
-{t:"Mental maths tricks",s:"Quick ways to calculate in your head.",h:`
-<div class="box"><h3>Round and fix</h3><p>98 + 47: add 100 instead, then take 2 away. 147 − 2 = <b>145</b>.</p><p>399 + 250: use 400 + 250 = 650, then take 1 away. <b>649</b>.</p></div>
-<div class="box"><h3>Double and halve</h3><p>6 × 8: double 3 × 8. 24 doubled is <b>48</b>.</p><p>5 × 18: do 10 × 18 = 180, then halve it. <b>90</b>.</p></div>
-<div class="box"><h3>Make friendly numbers</h3><p>25 × 4 = 100, so 25 × 8 = 200.</p><p>7 × 9 = 7 × 10 − 7 = 70 − 7 = <b>63</b>.</p></div>
-<div class="box tip"><h3>Count on to subtract</h3><p>1,000 − 997: how far from 997 up to 1,000? Just <b>3</b>.</p></div>`},
-{t:"Word problems",s:"Read, plan, solve, check. One step or two.",h:`
-<div class="box"><h3>Four steps</h3><ol class="steps"><li><b>Read</b> the story twice.</li><li><b>Plan</b>: is it adding, taking away, groups of, or sharing?</li><li><b>Solve</b> it.</li><li><b>Check</b>: does the answer make sense?</li></ol></div>
-<div class="box ex"><h3>One step</h3><p>8 boxes hold 9 pencils each. How many pencils?</p><p>Groups of → 8 × 9 = <b>72 pencils</b>.</p></div>
-<div class="box ex"><h3>Two steps</h3><p>Tola has 120 marbles. She gives 25 each to 3 friends. How many are left?</p><p>Step 1: 3 × 25 = 75 given away.<br>Step 2: 120 − 75 = <b>45 left</b>.</p></div>
-<div class="box tip"><h3>Clue words</h3><p><b>altogether, more, total</b> → add. <b>left, fewer, difference</b> → subtract. <b>each, groups</b> → multiply. <b>shared equally</b> → divide.</p></div>`}
-];
-const TOPICS=[["Numbers up to 10,000",10],["Add and subtract",9],["Times tables",10],["Multiply and divide",9],["Remainders",8],["Mental maths",7],["Word problems",7]];
-/* [question, correct, wrong, wrong, wrong] */
-const Q=[
-["What is the value of the 7 in 3,742?","700","70","7","7,000"],
-["5,000 + 300 + 40 + 2 = ?","5,342","5,432","3,542","5,324"],
-["Which number is the greatest?","8,201","8,102","2,801","8,021"],
-["Which number is the smallest?","6,045","6,405","6,450","6,504"],
-["What comes next? 2,500, 3,000, 3,500, ___","4,000","3,600","4,500","3,550"],
-["Which number comes just after 6,999?","7,000","6,990","7,999","6,000"],
-["How many tens are in 340?","34","3","4","340"],
-["Which digit is in the hundreds place in 9,685?","6","9","8","5"],
-["Which list goes from smallest to largest?","2,019; 2,190; 2,901","2,190; 2,019; 2,901","2,901; 2,190; 2,019","2,019; 2,901; 2,190"],
-["What comes next? 9,000, 8,000, 7,000, ___","6,000","7,100","6,900","5,000"],
-["4,236 + 2,351 = ?","6,587","6,577","6,487","7,587"],
-["3,468 + 1,975 = ?","5,443","5,343","4,443","5,433"],
-["7,500 − 2,300 = ?","5,200","5,300","4,200","9,800"],
-["6,000 − 1,248 = ?","4,752","4,852","5,752","4,862"],
-["5,284 − 3,169 = ?","2,115","2,125","2,215","1,115"],
-["2,999 + 1 = ?","3,000","2,000","3,009","2,990"],
-["1,764 + 3,589 = ?","5,353","5,253","4,353","5,343"],
-["9,000 − 4,500 = ?","4,500","5,500","4,000","5,000"],
-["What must you add to 4,650 to make 10,000?","5,350","5,450","6,350","4,350"],
-["6 × 7 = ?","42","36","48","49"],
-["8 × 6 = ?","48","54","42","46"],
-["9 × 7 = ?","63","56","72","61"],
-["7 × 8 = ?","56","54","64","49"],
-["9 × 9 = ?","81","72","90","99"],
-["6 × 9 = ?","54","56","63","45"],
-["8 × 8 = ?","64","56","72","48"],
-["7 × 7 = ?","49","42","56","47"],
-["6 × ? = 48","8","7","9","6"],
-["8 × 9 = ?","72","81","64","63"],
-["? × 7 = 56","8","7","9","6"],
-["123 × 3 = ?","369","363","396","339"],
-["214 × 4 = ?","856","846","826","816"],
-["305 × 2 = ?","610","600","615","710"],
-["126 × 5 = ?","630","620","530","631"],
-["248 × 3 = ?","744","724","644","754"],
-["96 ÷ 4 = ?","24","22","26","23"],
-["639 ÷ 3 = ?","213","223","231","203"],
-["848 ÷ 4 = ?","212","202","222","242"],
-["735 ÷ 5 = ?","147","157","137","145"],
-["17 ÷ 5 = ?","3 remainder 2","3 remainder 1","2 remainder 3","4 remainder 2"],
-["29 ÷ 6 = ?","4 remainder 5","4 remainder 4","5 remainder 1","3 remainder 11"],
-["50 ÷ 8 = ?","6 remainder 2","6 remainder 4","7 remainder 2","5 remainder 10"],
-["43 ÷ 7 = ?","6 remainder 1","5 remainder 8","6 remainder 3","7 remainder 1"],
-["38 ÷ 9 = ?","4 remainder 2","4 remainder 3","3 remainder 11","5 remainder 2"],
-["Which division has no remainder?","56 ÷ 7","56 ÷ 9","56 ÷ 6","56 ÷ 5"],
-["A remainder is always smaller than…","the number you divide by","the answer","10","the number you start with"],
-["100 ÷ 9 = ?","11 remainder 1","11 remainder 9","10 remainder 10","12 remainder 1"],
-["Use “add 100, then take 2 away” to solve 98 + 47.","145","147","155","135"],
-["25 × 4 = ?","100","110","80","90"],
-["10 × 18 = 180. Halve it to find 5 × 18.","90","80","100","180"],
-["Use 7 × 10 − 7 to find 7 × 9.","63","70","77","56"],
-["399 + 250 = ?","649","639","659","749"],
-["Double 3 × 8 to find 6 × 8.","48","24","42","54"],
-["1,000 − 997 = ?","3","13","7","30"],
-["Ade has 245 stickers and gets 130 more. How many now?","375","365","385","115"],
-["A shop has 1,500 mangoes and sells 650. How many are left?","850","950","750","2,150"],
-["8 boxes hold 9 pencils each. How many pencils in all?","72","17","63","81"],
-["45 sweets are shared equally among 6 children. How many each, and how many are left?","7 each, 3 left","8 each, 3 left","7 each, 2 left","6 each, 9 left"],
-["Tola has 120 marbles. She gives 25 to each of 3 friends. How many are left?","45","95","75","35"],
-["6 bags hold 7 oranges each. 15 oranges are eaten. How many are left?","27","57","22","37"],
-["A farmer packs 4 crates with 125 eggs in each. How many eggs altogether?","500","400","450","129"]
-];
-const $=s=>document.querySelector(s),view=$("#view"),nav=$("#nav");
-let cur=0;
-function drawNav(){nav.innerHTML="";L.forEach((l,i)=>{const b=document.createElement("button");b.textContent=l.t;b.onclick=()=>go(i);b.setAttribute("aria-current",cur===i);nav.appendChild(b)});
-const q=document.createElement("button");q.className="q";q.textContent="Quiz time!";q.onclick=()=>go(L.length);q.setAttribute("aria-current",cur===L.length);nav.appendChild(q)}
-function go(i){cur=i;drawNav();window.scrollTo({top:0});i<L.length?lesson(i):startQuiz()}
-function lesson(i){const l=L[i];
-view.innerHTML=`<section class="lesson"><h2>${l.t}</h2><p class="lead">${l.s}</p>${l.h}
-<div class="nextrow"><button class="btn alt" ${i?"":"hidden"} onclick="go(${i-1})">Back</button><button class="btn" onclick="go(${i+1})">${i<L.length-1?"Next lesson":"Start the quiz"}</button></div></section>`;
-if(i===0){const f=()=>{let n=Math.max(0,Math.min(9999,parseInt($("#pvIn").value)||0));const d=String(n).padStart(4,"0");
-$("#pv").innerHTML=["Thousands","Hundreds","Tens","Ones"].map((x,k)=>`<div><b>${+d[k]}</b><small>${x}</small></div>`).join("")};$("#pvIn").oninput=f;f()}
-if(i===2){let n=6;const f=()=>{$("#chips").innerHTML=[6,7,8,9].map(k=>`<button aria-pressed="${k===n}" data-k="${k}">${k}</button>`).join("");
-$("#chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{n=+b.dataset.k;f()});
-$("#tbl").innerHTML=Array.from({length:10},(_,k)=>`<div>${n} × ${k+1} = ${n*(k+1)}</div>`).join("")};f()}}
-/* quiz */
-let qs,qi,score,wrongBy,locked;
-const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const topicOf=i=>{let c=0;for(let t=0;t<TOPICS.length;t++){c+=TOPICS[t][1];if(i<c)return t}};
-function startQuiz(){qs=shuf(Q.map((q,i)=>({q,t:topicOf(i)})));qi=0;score=0;wrongBy=TOPICS.map(()=>0);showQ()}
-function showQ(){locked=false;const {q,t}=qs[qi];
-view.innerHTML=`<section class="box"><div class="bar"><i style="width:${qi/qs.length*100}%"></i></div>
-<div class="qmeta"><span>Question ${qi+1} of ${qs.length}</span><span>Score: ${score}</span></div>
-<div class="qmeta"><span>${TOPICS[t][0]}</span></div>
-<p class="qtext">${q[0]}</p><div class="opts" id="opts"></div><p class="fb" id="fb" aria-live="polite"></p>
-<div class="nextrow"><span></span><button class="btn" id="nx" hidden>${qi<qs.length-1?"Next question":"See my score"}</button></div></section>`;
-const box=$("#opts");shuf(q.slice(1)).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o;b.onclick=()=>pick(b,o);box.appendChild(b)});
-$("#nx").onclick=()=>{qi++;qi<qs.length?showQ():done()}}
-function pick(b,o){if(locked)return;locked=true;const {q,t}=qs[qi],ok=o===q[1];
-document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add("right")});
-if(ok){score++;$("#fb").textContent=["Yes! Great job!","Correct! Well done!","You got it!","Brilliant!"][Math.floor(Math.random()*4)]}
-else{b.classList.add("wrong");wrongBy[t]++;$("#fb").textContent="Not quite. The answer is "+q[1]+"."}
-$("#nx").hidden=false;$("#nx").focus()}
-function done(){const p=Math.round(score/qs.length*100),stars=p>=90?3:p>=70?2:p>=50?1:0;
-const msg=stars===3?"Amazing! You are a number champion!":stars===2?"Great work! Almost perfect.":stars===1?"Good try! Read the lessons and try again.":"Keep going! Practice makes you stronger.";
-let tot=TOPICS.map(t=>t[1]);
-view.innerHTML=`<section class="box" style="text-align:center"><h2>Quiz finished!</h2><div class="score">${score} / ${qs.length}</div>
-<p class="big" aria-label="${stars} stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</p><p>${msg}</p>
-<div class="res" style="text-align:left">${TOPICS.map((t,i)=>`<div><b>${t[0]}</b><br>${t[1]-wrongBy[i]} / ${t[1]} correct</div>`).join("")}</div>
-<div class="nextrow" style="justify-content:center;flex-wrap:wrap"><button class="btn" onclick="startQuiz()">Try again</button><button class="btn alt" onclick="go(0)">Back to lessons</button></div></section>`}
-go(0);
-</script>
-</body>
-</html>
+// Each question: "question|right|wrong|wrong"
+const S={
+"th words":`👍 __umb|th|ch|wh
+3️⃣ __ree|th|ch|wh
+🛁 ba__|th|ch|wh
+📚 A fat book is __ick.|th|ch|wh
+📏 The opposite of fat is __in.|th|wh|ch
+🦷 You brush your tee__.|th|ch|wh
+➕ We add numbers in ma__.|th|ch|wh
+🚶 Walk on the pa__.|th|ch|wh
+Which word has th?|thin|chin|win
+Which word ends with th?|bath|much|back`,
+"wh words":`🛞 A car has a __eel.|wh|th|ch
+🥣 Stir the eggs with a __isk.|wh|ch|th
+🐳 A very big sea animal is a __ale.|wh|th|ch
+⚪ Milk is __ite.|wh|ch|th
+❓ __en is your birthday?|Wh|Th|Ch
+❓ __ich one do you want?|Wh|Th|Ch
+🌾 Bread is made from __eat.|wh|th|ch
+Which word starts with wh?|whip|ship|chip
+Which word starts with wh?|when|then|ten
+Which word has wh?|wheel|cheek|feel`,
+"ch words":`🍟 A potato __ip|ch|th|wh
+🙂 Your __in is under your mouth.|ch|th|wh
+🪓 __op the wood.|ch|wh|th
+🥪 We eat lun__ at noon.|ch|th|wh
+💰 A man with lots of money is ri__.|ch|th|wh
+🧀 Mice like __eese.|ch|th|wh
+🐥 A baby hen is a __ick.|ch|wh|th
+🪑 Sit on the __air.|ch|wh|th
+Which word ends with ch?|much|math|mud
+Which word starts with ch?|chop|shop|top`,
+"Pick the sound":`First sound in "thumb"?|th|ch|wh
+First sound in "chin"?|ch|th|wh
+First sound in "wheel"?|wh|th|ch
+Last sound in "bath"?|th|ch|sh
+Last sound in "lunch"?|ch|th|sh
+First sound in "three"?|th|wh|ch
+First sound in "whisk"?|wh|ch|th
+Last sound in "much"?|ch|th|ck
+First sound in "thick"?|th|ch|wh
+Last sound in "such"?|ch|sh|th`,
+"What is a digraph?":`How many letters are in a digraph?|2|1|3
+How many sounds does a digraph make?|1|2|3
+Which one is a digraph?|ch|c|a
+Which one is a digraph?|th|t|st
+Which one is a digraph?|wh|w|bl
+How many sounds are in "chip"?|3|4|2
+How many sounds are in "bath"?|3|4|2
+How many sounds are in "when"?|3|4|2
+Which letters make the digraph in "math"?|th|ma|at
+Which letters make the digraph in "which" at the start?|wh|hi|ic`,
+"th word chains":`thin → change in to is|this|that|then
+this → change is to at|that|thus|then
+bath → change b to p|path|math|with
+path → change p to m|math|bath|moth
+math → change m to b|bath|path|both
+that → change at to en|then|this|them
+then → change n to m|them|than|the
+thin → change n to ck|thick|think|thing
+moth → change o to a|math|mouth|myth
+than → change a to i|thin|then|this`,
+"wh word chains":`when → change en to eel|wheel|while|well
+whip → change p to z|whiz|which|wig
+whip → change p to ch, say "which"|which|whiz|wish
+when → change e to i|whin|then|wen
+whiz → change z to p|whip|whim|wit
+Which word comes next: when → wheel → ___|while|chin|that
+Which word comes next: whip → whiz → ___|which|much|path
+whim → change m to p|whip|chip|ship
+whit → change t to p|whip|whiz|when
+wheel → change wh to f|feel|heel|peel`,
+"ch word chains":`chip → change p to n|chin|chop|chip
+chin → change in to op|chop|chip|chap
+chop → change o to i|chip|chap|chin
+much → change m to s|such|rich|much
+such → which rhymes with it?|much|rich|back
+chop → change p to in your mouth: n|chon|chin|chip
+chat → change t to p|chap|chip|cat
+rich → change ch to p|rip|rid|rig
+chip → change ch to sh|ship|chip|sip
+lunch → change l to b|bunch|bench|lunch`,
+"Finish the sentence":`I ___ my hands in the bath.|wash|when|chin
+The man is very ___. He has lots of gold.|rich|which|thin
+___ cat is this one here?|Which|Whip|Chip
+I eat my ___ at school.|lunch|much|path
+We walk on the ___.|path|math|bath
+The ___ on my bike is flat.|wheel|while|when
+I can count to ___.|three|thin|whip
+Use a ___ to mix the eggs.|whisk|chin|thumb
+Thank you very ___!|much|such|math
+___ is my hat, over there.|That|Thin|Chat`,
+"Spell it right":`👍 Which is spelled right?|thumb|fumb|tumb
+🛁 Which is spelled right?|bath|baf|bat
+🛞 Which is spelled right?|wheel|weel|wheal
+🍟 Which is spelled right?|chip|tship|cip
+3️⃣ Which is spelled right?|three|free|tree
+🥪 Which is spelled right?|lunch|lunsh|luntch
+🥣 Which is spelled right?|whisk|wisk|whisc
+🙂 Which is spelled right?|chin|tchin|shin
+Which sentence has good spacing?|I can chop.|Ican chop.|I canchop.
+Which sentence is written correctly?|This is my bath.|this is my bath|This ismy bath.`};
+
+// Replace a few rows that have no single clear answer
+S["wh word chains"]=S["wh word chains"].replace('when → change e to i|whin|then|wen','when → change wh to t|ten|then|men');
+S["ch word chains"]=S["ch word chains"].replace('chop → change p to in your mouth: n|chon|chin|chip','chop → change ch to m|mop|map|top').replace('chip → change p to n|chin|chop|chip','chip → change p to n|chin|chop|chat').replace('much → change m to s|such|rich|much','much → change m to s|such|rich|mush').replace('lunch → change l to b|bunch|bench|lunch','lunch → change l to b|bunch|bench|punch');
+S["Finish the sentence"]=S["Finish the sentence"].replace('I ___ my hands in the bath.|wash|when|chin','I rest my hand on my ___.|chin|when|much');
+
+const app=document.getElementById('app'),names=Object.keys(S),best={};
+let set,list,i,score;
+const mix=a=>{for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
+function el(tag,text,fn,cls){const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;if(cls)e.className=cls;return e}
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.8;speechSynthesis.speak(u)}
+function spoken(q,a){
+ let t=q.replace(/\p{Extended_Pictographic}|\uFE0F|\u20E3|^3/gu,'').replace(/→/g,', ');
+ if(/\w*__\w*/.test(t)&&!t.includes('___'))t=t.replace('__',a); // read the whole word
+ if(t.includes('spelled right'))t+=' '+a;
+ return t.replace('___','blank')}
+function home(){
+ app.replaceChildren(el('h1','🔤 Sound Buddies'),el('p','th, wh and ch: 100 questions. Pick a game!'));
+ const g=el('div','',null,'grid');
+ names.forEach((n,k)=>g.append(el('button',n+(best[k]!=null?` ⭐ ${best[k]}/10`:''),()=>start(k))));
+ app.append(g)}
+function start(k){set=k;list=mix(S[names[k]].split('\n').map(r=>r.split('|')));i=score=0;show()}
+function show(){
+ const [q,a,...w]=list[i];
+ const bar=el('progress','');bar.max=10;bar.value=i;
+ const box=el('div',q);box.id='q';
+ const opts=el('div','',null,'grid');opts.id='opts';
+ const msg=el('p','');msg.id='msg';msg.setAttribute('aria-live','polite');
+ mix([a,...w]).forEach(o=>opts.append(el('button',o,e=>{
+  const right=o===a;if(right)score++;
+  [...opts.children].forEach(b=>{b.disabled=true;if(b.textContent===a)b.className='ok'});
+  if(!right)e.target.className='no';
+  msg.textContent=right?'🎉 Great job!':`Good try! The answer is “${a}”.`;
+  app.append(el('button',i<9?'Next':'See my stars',()=>{++i<10?show():end()},'yellow'))})));
+ app.replaceChildren(el('button','🏠 Home',home),el('p',`${names[set]}: question ${i+1} of 10`),bar,box,
+  el('button','🔊 Read to me',()=>say(spoken(q,a)),'yellow'),el('p',''),opts,msg)}
+function end(){
+ best[set]=Math.max(score,best[set]||0);
+ app.replaceChildren(el('h1',score>7?'🌟 Amazing!':score>4?'👏 Well done!':'💪 Keep practising!'),
+  el('p',`You got ${score} out of 10.`),el('button','Play again',()=>start(set),'yellow'),el('p',''),el('button','Choose another game',home))}
+home();
+</script></body></html>
