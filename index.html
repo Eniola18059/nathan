@@ -1,55 +1,57 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Story Time: reading quiz</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Term 1 Math Quiz</title>
 <style>
-:root{--bg:#e8f4ff;--card:#fff;--ink:#17325c;--pop:#ffd23f;--ok:#bff0c4;--no:#ffd0cc}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 "Comic Sans MS","Chalkboard SE","Comic Neue",sans-serif;padding:16px}
-main{max-width:620px;margin:auto;text-align:center}
-h1{margin:8px 0}
-button{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px;cursor:pointer;box-shadow:0 5px 0 var(--ink)}
-button:focus-visible{outline:4px solid #e8590c}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#q{background:var(--card);border-radius:24px;padding:24px 12px;margin:14px 0;font-size:28px;min-height:130px}
-#opts button{font-size:28px}
-#opts .ok{background:var(--ok)}#opts .no{background:var(--no)}
-.yellow{background:var(--pop)}
-#msg{min-height:56px}
-progress{width:100%;height:16px;accent-color:#2b9348}
-#story{text-align:left;background:#fff7d1;border-radius:18px;padding:16px;font-size:23px;line-height:1.7}
-#q{min-height:0;font-size:24px;padding:16px}
-#opts{grid-template-columns:1fr}
-#opts button{font-size:22px}
-</style></head><body><main id="app"></main>
+:root{--bg:#eaf4f4;--card:#fff;--ink:#17324d;--a:#0f7c80;--ok:#1f8a4c;--no:#c23b3b;--sun:#ffc83d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Trebuchet MS",system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:20px}h1{margin:8px 0}
+.c{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:20px}
+button{font:inherit;font-weight:bold;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:14px;width:100%;margin-top:10px;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sun)}.go{background:var(--sun)}
+.ok{background:var(--ok);color:#fff}.no{background:var(--no);color:#fff}
+#bar{height:14px;border:2px solid var(--ink);border-radius:9px;background:#fff;margin:10px 0}#fill{height:100%;background:var(--a);border-radius:9px}
+.q{font-size:1.4rem;margin:0 0 8px}
+</style></head><body><main><h1>Term 1 Math Quiz</h1><div id="app"></div></main>
 <script>
-const S=[["Beth's Bath", "Beth had mud on her chin. She got in the bath. She had a thin duck and a thick sponge. Mum said, \"Scrub three times!\" Then Beth was clean.", [["What was on Beth's chin?", "mud", "jam", "paint"], ["Where did Beth go?", "in the bath", "to bed", "to school"], ["What was the duck like?", "thin", "thick", "big"], ["How many times did Mum say to scrub?", "three", "two", "ten"], ["How did Beth end up?", "clean", "muddy", "sleepy"]]], ["Chad's Lunch", "Chad sat on a bench for lunch. He had chips and cheese. A chick came up to him. Chad gave it a chip. The chick was so happy!", [["Where did Chad sit?", "on a bench", "on a bed", "on a rug"], ["What food did Chad have?", "chips and cheese", "rice and fish", "bread and jam"], ["Who came up to Chad?", "a chick", "a dog", "a cat"], ["What did Chad give away?", "a chip", "the cheese", "a cup"], ["How did the chick feel?", "happy", "sad", "cross"]]], ["The Big Whale", "Seth went on a ship. He saw a big whale. The whale was black and white. It hit the water with its tail. Whack! Seth got wet.", [["What was Seth on?", "a ship", "a bus", "a bike"], ["What did Seth see?", "a whale", "a shark", "a seal"], ["What colour was the whale?", "black and white", "red and blue", "all green"], ["What did the whale use to hit the water?", "its tail", "its nose", "a stick"], ["What happened to Seth?", "He got wet.", "He fell asleep.", "He got hot."]]], ["The Broken Wheel", "Rich has a red cart. One wheel fell off on the path. Dad got his tools. He fixed the wheel. Then Rich gave Dad a big hug.", [["What colour is the cart?", "red", "blue", "yellow"], ["What fell off?", "a wheel", "a bell", "a seat"], ["Where did it fall off?", "on the path", "in the bath", "on the bed"], ["Who fixed it?", "Dad", "Mum", "Rich"], ["What did Rich give Dad?", "a hug", "a hat", "a cake"]]], ["Whisk and Mix", "Mum and Theo make a cake. Theo gets three eggs. He mixes them with a whisk. The cake bakes. When it is done, they share it with Gran.", [["What do Mum and Theo make?", "a cake", "a soup", "a kite"], ["How many eggs does Theo get?", "three", "four", "one"], ["What does Theo mix with?", "a whisk", "a fork", "a stick"], ["Who helps to make the cake?", "Mum", "Gran", "Dad"], ["Who do they share it with?", "Gran", "a chick", "Chad"]]], ["Which Hat?", "Chip the dog took a hat. Which hat did he take? It was not the thick wool hat. It was the thin green cap. Chip hid it under a chair.", [["What is Chip?", "a dog", "a cat", "a boy"], ["What did Chip take?", "a hat", "a shoe", "a sock"], ["Which hat was not taken?", "the thick wool hat", "the thin green cap", "both hats"], ["What colour was the cap?", "green", "white", "red"], ["Where did Chip hide it?", "under a chair", "in a box", "on a shelf"]]], ["The Math Test", "Thad has math at ten. He is a bit shy. His pal Chen says, \"You can do it!\" Thad thinks hard. He gets them all right.", [["What does Thad have at ten?", "math", "lunch", "a bath"], ["How does Thad feel at first?", "shy", "angry", "sleepy"], ["Who is Thad's pal?", "Chen", "Beth", "Theo"], ["What does Thad do hard?", "thinks", "runs", "claps"], ["How many did he get right?", "all of them", "none of them", "just one"]]], ["Chop the Wood", "It is a cold night. Dad will chop wood. Chet helps him stack it. They make a fire. Then they sit and chat with hot milk.", [["What is the night like?", "cold", "hot", "wet"], ["Who chops the wood?", "Dad", "Chet", "Mum"], ["What does Chet do?", "stacks the wood", "cooks the fish", "shuts the door"], ["What do they make?", "a fire", "a cake", "a bed"], ["What do they drink?", "hot milk", "cold juice", "tea"]]], ["The White Moth", "Whit saw a white moth. It sat on his thumb. It did not bite him. When Whit sneezed, the moth flew up to the porch light.", [["What did Whit see?", "a moth", "a bee", "a bird"], ["What colour was it?", "white", "black", "brown"], ["Where did it sit?", "on his thumb", "on his chin", "on his nose"], ["What did Whit do?", "sneezed", "sang", "jumped"], ["Where did the moth fly?", "to the porch light", "to a tree", "into a cup"]]], ["Three Little Chicks", "A hen has three chicks. They rest in a shed. One chick is thin. One chick is plump. The last chick chirps and chirps all day.", [["How many chicks are there?", "three", "two", "five"], ["Where do they rest?", "in a shed", "in a ship", "in a tree"], ["Who has the chicks?", "a hen", "a whale", "a dog"], ["How many chicks are thin?", "one", "two", "three"], ["What does the last chick do all day?", "chirps", "swims", "digs"]]], ["Whiz on Wheels", "Seth has a new bike. He can whiz down the path. His mum says, \"Stop when you see the gate.\" Seth stops with a screech. Mum claps.", [["What is new?", "a bike", "a ball", "a book"], ["Where can Seth whiz?", "down the path", "up the hill", "in the house"], ["When must he stop?", "when he sees the gate", "when it rains", "at lunch"], ["Who tells him to stop?", "Mum", "Dad", "Gran"], ["What does Mum do at the end?", "claps", "cries", "naps"]]], ["The Beach Trip", "Chaz and Beth go to the beach. They dig with thick sticks. Chaz finds a shell. Beth finds three rocks. Then they munch on peaches.", [["Where do they go?", "to the beach", "to the zoo", "to the shop"], ["What do they dig with?", "thick sticks", "thin spoons", "their feet"], ["What does Chaz find?", "a shell", "a coin", "a crab"], ["How many rocks does Beth find?", "three", "six", "one"], ["What do they munch on?", "peaches", "chips", "cheese"]]]];
-const app=document.getElementById('app'),best={};
-let s,i,score,all,total;
-const mix=a=>{for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
-function el(tag,text,fn,cls){const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;if(cls)e.className=cls;return e}
-function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.8;speechSynthesis.speak(u)}
-function home(){
- app.replaceChildren(el('h1','📖 Story Time'),el('p','12 stories and 60 questions. Pick a story!'));
- const g=el('div','',null,'grid');
- S.forEach((x,k)=>g.append(el('button',x[0]+(best[k]!=null?` ⭐ ${best[k]}/5`:''),()=>{all=false;s=k;i=score=0;show()})));
- app.append(el('button','▶ Start: all 60 questions',()=>{all=true;s=i=score=total=0;show()},'yellow'),el('p','Or choose one story:'),g)}
-function show(){
- const [title,story,qs]=S[s],[q,a,...w]=qs[i];
- const box=el('div',q);box.id='q';const st=el('p',story);st.id='story';
- const opts=el('div','',null,'grid');opts.id='opts';
- const msg=el('p','');msg.id='msg';msg.setAttribute('aria-live','polite');
- mix([a,...w]).forEach(o=>opts.append(el('button',o,e=>{
-  const right=o===a;if(right){score++;if(all)total++}
-  [...opts.children].forEach(b=>{b.disabled=true;if(b.textContent===a)b.className='ok'});
-  if(!right)e.target.className='no';
-  msg.textContent=right?'🎉 Great job!':`Good try! The answer is “${a}”.`;
-  app.append(el('button',i<4?'Next':all&&s<S.length-1?'Next story':'See my stars',()=>{if(++i<5)show();else if(all&&s<S.length-1){best[s]=Math.max(score,best[s]||0);s++;i=score=0;show()}else end()},'yellow'))})));
- app.replaceChildren(el('button','🏠 Home',home),el('h1',title),st,
-  el('button','🔊 Read the story',()=>say(story),'yellow'),el('p',all?`Question ${s*5+i+1} of 60`:`Question ${i+1} of 5`),box,
-  el('button','🔊 Read the question',()=>say(q)),el('p',''),opts,msg)}
-function end(){
- best[s]=Math.max(score,best[s]||0);
- app.replaceChildren(el('h1',(all?total>44:score>3)?'🌟 Amazing!':'💪 Keep practising!'),el('p',all?`You got ${total} out of 60.`:`You got ${score} out of 5.`),el('button','Choose a story',home,'yellow'))}
+let s=7;const R=(a,b)=>{s=(s*16807)%2147483647;return a+s%(b-a+1)};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const T=["Numbers to 1000","Adding and subtracting","Multiplying and dividing","Length, mass and volume"];
+const Q=[[],[],[],[]],seen=new Set;
+function add(t,q,ans,wrong){if(seen.has(q))return;const o=[String(ans)];for(const w of wrong){if(o.length<4&&!o.includes(String(w))&&!(typeof w=="number"&&w<0))o.push(String(w))}if(o.length<4||Q[t].length>=25)return;seen.add(q);Q[t].push({t,q,o})}
+const near=n=>[n+10,n-10,n+1,n-1,n+100,n+2];
+const words=n=>{const u="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" "),d=" x twenty thirty forty fifty sixty seventy eighty ninety".split(" ");const two=x=>x<20?u[x]:d[Math.floor(x/10)]+(x%10?"-"+u[x%10]:"");return u[Math.floor(n/100)]+" hundred"+(n%100?" and "+two(n%100):"")};
+for(let i=0;Q[0].length<25;i++){const h=R(1,9),t=R(0,9),o=R(0,9),n=100*h+10*t+o,k=i%5;
+if(k==0)add(0,`What number is ${h} hundreds, ${t} tens and ${o} ones?`,n,[100*h+10*o+t,...near(n)]);
+if(k==1)add(0,`Which number is ${words(n)}?`,n,[100*h+10*o+t,...near(n)]);
+if(k==2){const st=[2,5,10,100][R(0,3)],b=R(10,50)*10;add(0,`What comes next? ${b}, ${b+st}, ${b+2*st}, ___`,b+3*st,[b+4*st,b+3*st+1,b+2*st+1,b+3*st-1])}
+if(k==3){const a=[n];while(a.length<4){const x=R(100,999);if(!a.includes(x))a.push(x)}const big=R(0,1);const v=big?Math.max(...a):Math.min(...a);add(0,`Which is the ${big?"greatest":"smallest"}: ${a.join(", ")}?`,v,a)}
+if(k==4){const m=[10,100][R(0,1)],up=R(0,1),x=R(200,880);add(0,`What is ${m} ${up?"more":"less"} than ${x}?`,up?x+m:x-m,[up?x-m:x+m,...near(up?x+m:x-m)])}}
+const N=["Ada","Liam","Maya","Noah","Zoe","Ethan"];
+for(let i=0;Q[1].length<25;i++){const a=R(230,690),b=R(105,295),c=R(40,200),p=N[R(0,5)],k=i%5;
+if(k==0)add(1,`${a} + ${b} = ?`,a+b,near(a+b));
+if(k==1)add(1,`${a} − ${b} = ?`,a-b,near(a-b));
+if(k==2)add(1,`${p} has ${a} stickers and gets ${c} more. How many stickers now?`,a+c,[a-c,...near(a+c)]);
+if(k==3)add(1,`${p} had ${a} beads and used ${c}. How many are left?`,a-c,[a+c,...near(a-c)]);
+if(k==4)add(1,`___ + ${b} = ${a+b}. What is the missing number?`,a,[a+2*b,...near(a)])}
+for(let i=0;Q[2].length<25;i++){const m=[2,3,4,5,10][R(0,4)],n=R(1,10),p=m*n,k=i%5,w=[p+m,p-m,m+n,p+1,p+2,p+10];
+const u=[n+1,n-1,n+2,m,p-m,n+3];
+if(k==0)add(2,`${m} × ${n} = ?`,p,w);
+if(k==1)add(2,`${p} ÷ ${m} = ?`,n,u);
+if(k==2)add(2,`There are ${n} bags with ${m} apples in each. How many apples altogether?`,p,w);
+if(k==3)add(2,`Share ${p} cookies equally among ${m} children. How many does each child get?`,n,u);
+if(k==4)add(2,`${m} × ___ = ${p}. What is the missing number?`,n,u)}
+[["Which unit is best for the length of a pencil?","centimetres","metres","kilograms","litres"],["Which unit is best for the length of a school hallway?","metres","centimetres","grams","litres"],["Which unit is best for the mass of a bag of rice?","kilograms","grams","metres","litres"],["Which unit is best for the mass of a paper clip?","grams","kilograms","litres","metres"],["Which unit is best for the water in a bathtub?","litres","grams","centimetres","metres"],["Which tool measures length?","ruler","weighing scale","clock","measuring jug"],["Which tool measures mass?","weighing scale","ruler","thermometer","calendar"],["Which holds the most water?","bathtub","cup","spoon","bottle"],["How many centimetres are in 1 metre?","100","10","1000","50"]].forEach(x=>add(3,x[0],x[1],x.slice(2)));
+for(let i=0;Q[3].length<25;i++){const [u,thing]=[["cm","ribbon"],["m","rope"],["kg","box"],["g","packet"],["L","bucket"]][i%5],a=R(25,90),b=R(5,20),k=R(0,2),f=x=>x+" "+u;
+const verb=u=="kg"||u=="g"?["has a mass of","more mass"]:u=="L"?["holds","more water"]:["is","more length"];
+if(k==0)add(3,`One ${thing} ${verb[0]} ${f(a)}. Another ${verb[0]} ${f(b)}. What is the total?`,f(a+b),[f(a-b),f(a+b+10),f(a+b-1)]);
+if(k==1)add(3,`One ${thing} ${verb[0]} ${f(a)}. Another ${verb[0]} ${f(b)}. What is the difference?`,f(a-b),[f(a+b),f(a-b+10),f(a-b+1)]);
+if(k==2)add(3,`A ${thing} ${verb[0]} ${f(a)}. A second one has ${b} ${u} ${verb[1]}. What is the second one’s measure?`,f(a+b),[f(a-b),f(b),f(a+b+1)])}
+const app=document.getElementById("app");let list,i,score,missed;
+const el=(h)=>app.innerHTML=h;
+function home(){el(`<div class="c"><p>Pick a topic (25 questions each) or try all 100.</p>${T.map((t,n)=>`<button data-n="${n}">${t}</button>`).join("")}<button class="go" data-n="4">All 100 questions</button></div>`);app.querySelectorAll("button").forEach(b=>b.onclick=()=>start(b.dataset.n==4?Q.flat():Q[b.dataset.n]))}
+function start(l){list=mix(l);i=0;score=0;missed=[];show()}
+function show(){const x=list[i];el(`<div>Question ${i+1} of ${list.length} · Score ${score}</div><div id="bar"><div id="fill" style="width:${i/list.length*100}%"></div></div><div class="c"><p>${T[x.t]}</p><p class="q">${x.q}</p><div id="o">${mix(x.o).map(v=>`<button>${v}</button>`).join("")}</div><p id="m" aria-live="polite"></p><div id="n"></div></div><button id="h">Back to topics</button>`);
+app.querySelector("#h").onclick=home;const bs=[...app.querySelectorAll("#o button")];
+bs.forEach(b=>b.onclick=()=>{const good=b.textContent==x.o[0];bs.forEach(c=>{c.disabled=true;if(c.textContent==x.o[0])c.className="ok"});if(good)score++;else{b.className="no";missed.push(x)}
+app.querySelector("#m").textContent=good?"Correct! Great job.":"Not quite. The answer is "+x.o[0]+".";const n=document.createElement("button");n.className="go";n.textContent=i+1<list.length?"Next question":"See my score";n.onclick=()=>{++i<list.length?show():end()};app.querySelector("#n").append(n)})}
+function end(){el(`<div class="c"><p class="q">You scored ${score} out of ${list.length}</p>${missed.length?'<button class="go" id="r">Practise the ones I missed</button>':"<p>Every answer correct!</p>"}<button id="h">Back to topics</button></div>`);const r=app.querySelector("#r");if(r)r.onclick=()=>start(missed);app.querySelector("#h").onclick=home}
 home();
 </script></body></html>
