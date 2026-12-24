@@ -1,55 +1,175 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Story Time: reading quiz</title>
+<title>Directed Numbers Quiz</title>
 <style>
-:root{--bg:#e8f4ff;--card:#fff;--ink:#17325c;--pop:#ffd23f;--ok:#bff0c4;--no:#ffd0cc}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 "Comic Sans MS","Chalkboard SE","Comic Neue",sans-serif;padding:16px}
-main{max-width:620px;margin:auto;text-align:center}
-h1{margin:8px 0}
-button{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px;cursor:pointer;box-shadow:0 5px 0 var(--ink)}
-button:focus-visible{outline:4px solid #e8590c}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#q{background:var(--card);border-radius:24px;padding:24px 12px;margin:14px 0;font-size:28px;min-height:130px}
-#opts button{font-size:28px}
-#opts .ok{background:var(--ok)}#opts .no{background:var(--no)}
-.yellow{background:var(--pop)}
-#msg{min-height:56px}
-progress{width:100%;height:16px;accent-color:#2b9348}
-#story{text-align:left;background:#fff7d1;border-radius:18px;padding:16px;font-size:23px;line-height:1.7}
-#q{min-height:0;font-size:24px;padding:16px}
-#opts{grid-template-columns:1fr}
-#opts button{font-size:22px}
-</style></head><body><main id="app"></main>
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#10243e;color:#17212f;padding:16px;font-size:17px}
+main{max-width:640px;margin:0 auto;background:#fff;border-radius:16px;padding:22px}
+h1{margin:0 0 6px;font-size:1.6rem}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid #d5dce6;background:#fff;color:inherit;padding:12px 14px;width:100%;text-align:left;margin-top:10px}
+button:disabled{cursor:default}
+button.main{background:#1d5fd1;border-color:#1d5fd1;color:#fff;text-align:center;font-weight:700}
+.right{background:#e3f6e8;border-color:#1f9d4c}
+.wrong{background:#fde8e8;border-color:#d33}
+.meta{display:flex;justify-content:space-between;gap:8px;color:#5a6779;font-size:.9rem}
+.bar{height:8px;background:#e6ebf2;border-radius:9px;margin:10px 0 16px}
+.bar div{height:100%;background:#f4a100;border-radius:9px}
+.q{font-size:1.25rem;font-weight:700;margin:0 0 6px}
+.why{background:#eef4ff;border-radius:10px;padding:12px;margin-top:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td{padding:8px 4px;border-bottom:1px solid #e6ebf2}
+td+td{text-align:right;font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"></main>
 <script>
-const S=[["Theo's Tooth", "Theo had a loose tooth. He bit into a peach. Out came the tooth! He put it in a white cup. Then he showed it to Dad.", [["What was loose?", "his tooth", "his shoe", "a wheel"], ["What did Theo bite?", "a peach", "a chip", "a bun"], ["What came out?", "his tooth", "a seed", "a bug"], ["Where did he put it?", "in a white cup", "in a red box", "under a mat"], ["Who did he show?", "Dad", "Gran", "a chick"]]], ["Chess with Gran", "Gran and Chi play chess. Gran moves a white horse. Chi thinks and thinks. Then she wins! Gran claps and hugs her.", [["What game do they play?", "chess", "tag", "cards"], ["Who does Chi play with?", "Gran", "Dad", "Beth"], ["What does Gran move?", "a white horse", "a black cat", "a red car"], ["Who wins?", "Chi", "Gran", "no one"], ["What does Gran do after?", "claps and hugs her", "goes to bed", "cries"]]], ["The Fish Shop", "Mum and Chuck go to the fish shop. They get three fish. The man wraps them in paper. Chuck holds the bag. At home, Mum cooks the fish.", [["Where do they go?", "to the fish shop", "to the park", "to school"], ["How many fish do they get?", "three", "five", "two"], ["What are the fish wrapped in?", "paper", "cloth", "a leaf"], ["Who holds the bag?", "Chuck", "Mum", "the man"], ["What does Mum do at home?", "cooks the fish", "paints", "sleeps"]]], ["Thunder", "It was a dark night. Thunder went boom! Beth hid under her thick quilt. Mum came in with a torch. She sang until Beth fell asleep.", [["What was the night like?", "dark", "bright", "hot"], ["What went boom?", "thunder", "a drum", "a door"], ["Where did Beth hide?", "under her quilt", "in a shed", "behind a tree"], ["What did Mum bring?", "a torch", "a cake", "a book"], ["What did Mum do?", "sang", "shouted", "danced"]]], ["The Chimp", "At the zoo, Seth saw a chimp. The chimp had a banana. It peeled it and ate it. Then it clapped its hands. Seth clapped too.", [["Where was Seth?", "at the zoo", "at the beach", "at home"], ["What did Seth see?", "a chimp", "a whale", "a hen"], ["What did the chimp have?", "a banana", "a peach", "a hat"], ["What did the chimp do after eating?", "clapped", "swam", "slept"], ["What did Seth do?", "clapped too", "ran away", "cried"]]], ["The Wheat Field", "Whitney walks with Grandpa. They see a field of wheat. The wind makes it swish. A black bird sits on the fence. Grandpa says wheat makes bread.", [["Who does Whitney walk with?", "Grandpa", "Mum", "Chad"], ["What is in the field?", "wheat", "corn", "rocks"], ["What makes it swish?", "the wind", "the rain", "a dog"], ["Where does the bird sit?", "on the fence", "on a hat", "on a bed"], ["What does wheat make?", "bread", "milk", "eggs"]]], ["Cheer for Chet", "Chet is in a race. He runs very fast. His shoes are white. His pals cheer for him. Chet comes first and gets a cup.", [["What is Chet in?", "a race", "a play", "a bath"], ["How does Chet run?", "very fast", "very slowly", "backwards"], ["What colour are his shoes?", "white", "green", "brown"], ["Who cheers for him?", "his pals", "a chimp", "nobody"], ["What does Chet get?", "a cup", "a kite", "a fish"]]], ["The Thin Cat", "Beth found a thin cat on the path. She gave it some milk. The cat drank it all. Now the cat lives with Beth. It is not thin any more.", [["Where was the cat?", "on the path", "in a tree", "in a car"], ["What did Beth give it?", "milk", "cheese", "bread"], ["How much did it drink?", "all of it", "none", "just a drop"], ["Where does the cat live now?", "with Beth", "at the zoo", "in a shop"], ["What is the cat like now?", "not thin", "very thin", "very wet"]]], ["Chalk Art", "Rich has a box of chalk. He draws a big sun on the path. He draws three red flowers. Then it rains. The rain washes the art away.", [["What does Rich have?", "chalk", "paint", "clay"], ["What big thing does he draw?", "a sun", "a ship", "a house"], ["How many flowers does he draw?", "three", "one", "six"], ["What colour are the flowers?", "red", "white", "blue"], ["What washes the art away?", "the rain", "a mop", "the wind"]]], ["The White Sheep", "Thea lives on a farm. She has a white sheep. Its wool is thick and soft. In summer, Dad cuts the wool. Gran makes a hat with it.", [["Where does Thea live?", "on a farm", "by the sea", "in a tent"], ["What animal does she have?", "a sheep", "a horse", "a pig"], ["What is the wool like?", "thick and soft", "thin and hard", "wet and cold"], ["Who cuts the wool?", "Dad", "Thea", "Gran"], ["What does Gran make?", "a hat", "a sock", "a rug"]]], ["Lunch Box", "Chen opens his lunch box. He has rice and chicken. He also has a peach. His pal Thad forgot lunch. Chen shares with Thad.", [["What does Chen open?", "his lunch box", "a gift", "a door"], ["What does he have with rice?", "chicken", "fish", "cheese"], ["What fruit does he have?", "a peach", "a banana", "an apple"], ["Who forgot lunch?", "Thad", "Chen", "Beth"], ["What does Chen do?", "shares", "hides it", "goes home"]]], ["The Whistle", "Coach has a whistle. When he blows it, the class stops. When he blows it twice, they sit. Today Chip the dog barks at it. The class laughs.", [["What does Coach have?", "a whistle", "a whisk", "a wheel"], ["What happens after one blow?", "the class stops", "the class sits", "the class sings"], ["What do they do after two blows?", "sit", "run", "jump"], ["Who barks at it?", "Chip the dog", "Coach", "a cat"], ["What does the class do at the end?", "laughs", "naps", "leaves"]]]];
-const app=document.getElementById('app'),best={};
-let s,i,score,all,total;
-const mix=a=>{for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
-function el(tag,text,fn,cls){const e=document.createElement(tag);e.textContent=text;if(fn)e.onclick=fn;if(cls)e.className=cls;return e}
-function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.rate=.8;speechSynthesis.speak(u)}
+const TOPICS=["Number line and ordering","Adding","Subtracting","Multiplying","Dividing","Mixed and word problems"];
+const DATA=[
+`Which number is the greatest?|-4|-7|-18|-10|-4 is furthest to the right on the number line.
+Which number is the smallest?|-21|-12|-2|9|-21 is furthest to the left.
+Which symbol makes this true?  -15 __ -19|>|<|=|≤|-15 is to the right of -19, so it is greater.
+Which list is in order from largest to smallest?|6, 1, -3, -8|6, 1, -8, -3|-8, -3, 1, 6|-8, 6, -3, 1|Read the number line from right to left.
+What is the opposite of 23?|-23|23|0|1/23|The opposite is the same distance from zero on the other side.
+Start at -5 on a number line and move 12 places right. Where do you land?|7|-17|17|-7|-5 + 12 = 7.
+Start at -1 on a number line and move 8 places left. Where do you land?|-9|7|9|-7|-1 - 8 = -9.
+How far apart are -14 and -3 on a number line?|11|17|-17|14|14 - 3 = 11. A distance is never negative.
+How far apart are -9 and 9 on a number line?|18|0|9|-18|9 steps to zero and 9 more.
+Which city is the warmest? Jos -2°C, Oslo -8°C, Cairo -1°C, Quebec -15°C|Cairo|Jos|Oslo|Quebec|-1 is the highest of these temperatures.
+Which integer lies exactly halfway between -13 and -5?|-9|-8|-4|9|The gap is 8, half is 4, and -13 + 4 = -9.
+Which number lies between -4 and -3?|-3.6|-4.2|-2.5|3.5|-3.6 is greater than -4 and less than -3.
+Which is greater than -0.5?|-0.05|-5|-0.55|-1.5|-0.05 is closer to zero than -0.5, on the negative side.
+What is the next number?  9, 5, 1, -3, __|-7|-1|7|-6|Each term goes down by 4.
+What is the next number?  -17, -11, -5, __|1|-1|-11|0|Each term goes up by 6.
+How many integers are greater than -4 and less than 3?|6|7|5|8|They are -3, -2, -1, 0, 1 and 2.`,
+`Work out: -9 + 16|7|-25|-7|25|16 - 9 = 7, and the larger size is positive.
+Work out: 12 + (-20)|-8|8|32|-32|20 - 12 = 8, and the larger size is negative.
+Work out: -13 + (-18)|-31|31|5|-5|Add the sizes and keep the negative sign.
+Work out: -27 + 19|-8|-46|8|46|27 - 19 = 8, and -27 has the larger size.
+Work out: 34 + (-51)|-17|17|85|-85|51 - 34 = 17, and the larger size is negative.
+Work out: -46 + 46|0|-92|92|1|A number plus its opposite is zero.
+Work out: -8 + (-7) + 20|5|35|-35|-5|-8 - 7 = -15, then -15 + 20 = 5.
+Work out: 14 + (-23) + 6|-3|43|15|3|14 - 23 = -9, then -9 + 6 = -3.
+Work out: -12 + (-12) + (-12)|-36|36|-12|12|Three lots of -12 added together.
+Work out: -4.8 + 7.3|2.5|-12.1|-2.5|12.1|7.3 - 4.8 = 2.5.
+Work out: -6.4 + (-2.9)|-9.3|-3.5|3.5|9.3|Add the sizes and keep the negative sign.
+Work out: -120 + 75|-45|-195|45|195|120 - 75 = 45, and the larger size is negative.
+What number goes in the box?  □ + 14 = -3|-17|11|17|-11|-3 - 14 = -17.
+What number goes in the box?  -16 + □ = -5|11|-21|-11|21|Count up from -16 to -5: 11 steps.
+Work out: -1/2 + 3/4|1/4|-5/4|-1/4|5/4|-2/4 + 3/4 = 1/4.
+Work out: -2/3 + (-1/3)|-1|-1/3|1|1/3|Two thirds and one third make one whole, and both are negative.
+Which sum gives a negative answer?|9 + (-14)|-9 + 14|14 + (-9)|-9 + 9|The negative number must have the larger size.`,
+`Work out: 6 - 17|-11|11|23|-23|Start at 6 and move 17 places left.
+Work out: -13 - 9|-22|-4|4|22|Start at -13 and move 9 further left.
+Work out: 15 - (-8)|23|7|-23|-7|This becomes 15 + 8.
+Work out: -21 - (-6)|-15|-27|15|27|This becomes -21 + 6.
+Work out: -5 - (-19)|14|-24|-14|24|This becomes -5 + 19.
+Work out: -30 - (-30)|0|-60|60|-30|This becomes -30 + 30.
+Work out: 0 - 27|-27|27|0|-72|Taking 27 from zero gives -27.
+Work out: -42 - 18|-60|-24|24|60|Both moves are to the left.
+Work out: 8 - (-3) - 15|-4|-10|26|4|8 + 3 = 11, then 11 - 15 = -4.
+Work out: -7 - (-12) - 9|-4|-28|14|4|-7 + 12 = 5, then 5 - 9 = -4.
+Work out: -3.2 - 4.5|-7.7|-1.3|1.3|7.7|Both moves are to the left.
+Work out: 1.8 - (-2.6)|4.4|-0.8|0.8|-4.4|This becomes 1.8 + 2.6.
+What number goes in the box?  □ - 8 = -20|-12|-28|12|28|-12 - 8 = -20.
+What number goes in the box?  -4 - □ = 9|-13|13|-5|5|-4 - (-13) = -4 + 13 = 9.
+Which calculation has the same value as 6 - (-10)?|6 + 10|6 - 10|-6 + 10|-6 - 10|Subtracting a negative is adding the positive.
+Subtract -14 from -5.|9|-9|-19|19|-5 - (-14) = -5 + 14 = 9.
+What is 25 less than 10?|-15|15|35|-35|10 - 25 = -15.`,
+`Work out: -9 × 8|-72|72|-1|-17|Different signs give a negative product.
+Work out: -12 × (-7)|84|-84|-19|19|Same signs give a positive product.
+Work out: 13 × (-4)|-52|52|9|-17|Different signs give a negative product.
+Work out: -15 × (-6)|90|-90|-21|21|Same signs give a positive product.
+Work out: -25 × 4|-100|100|-21|-29|25 × 4 = 100, and the signs differ.
+Work out: -5 × 2 × 7|-70|70|-4|4|-10 × 7 = -70.
+Work out: -4 × (-5) × (-3)|-60|60|-12|23|Three negative factors give a negative answer.
+Work out: -2 × (-2) × (-2) × (-2)|16|-16|-8|8|An even number of negative factors gives a positive answer.
+Work out: (-9)²|81|-81|-18|18|-9 × (-9) = 81.
+Work out: (-4)³|-64|64|-12|12|-4 × (-4) × (-4) = -64.
+Work out: -1.5 × (-6)|9|-9|-7.5|7.5|1.5 × 6 = 9, and the signs match.
+Work out: 0.3 × (-40)|-12|12|-1.2|-39.7|0.3 × 40 = 12, and the signs differ.
+What number goes in the box?  -7 × □ = -63|9|-9|56|-56|-7 × 9 = -63.
+What number goes in the box?  □ × (-8) = -96|12|-12|-88|88|12 × (-8) = -96.
+Which product is positive?|-3 × (-11)|-3 × 11|3 × (-11)|-3 × 0|Two numbers with the same sign give a positive product.
+Two integers add to -2 and multiply to -24. What are they?|-6 and 4|6 and -4|-12 and 2|-8 and 3|-6 + 4 = -2 and -6 × 4 = -24.
+Work out: -20 × (-20)|400|-400|-40|40|Same signs give a positive product.`,
+`Work out: -63 ÷ 7|-9|9|-56|-70|Different signs give a negative answer.
+Work out: -84 ÷ (-12)|7|-7|-72|-96|Same signs give a positive answer.
+Work out: 96 ÷ (-6)|-16|16|90|102|Different signs give a negative answer.
+Work out: -121 ÷ (-11)|11|-11|-110|-132|Same signs give a positive answer.
+Work out: -150 ÷ 25|-6|6|-125|-175|150 ÷ 25 = 6, and the signs differ.
+Work out: -18 ÷ (-18)|1|-1|0|-36|A non-zero number divided by itself is 1.
+Work out: 29 ÷ (-1)|-29|29|-1|28|Dividing by -1 changes the sign.
+Work out: -144 ÷ 12 ÷ (-3)|4|-4|-36|36|-144 ÷ 12 = -12, then -12 ÷ (-3) = 4.
+Work out: -200 ÷ (-5) ÷ (-8)|-5|5|-32|32|-200 ÷ (-5) = 40, then 40 ÷ (-8) = -5.
+Work out: -4.5 ÷ 9|-0.5|0.5|-2|-13.5|4.5 ÷ 9 = 0.5, and the signs differ.
+Work out: -7.2 ÷ (-0.8)|9|-9|0.9|-0.9|72 ÷ 8 = 9, and the signs match.
+What number goes in the box?  □ ÷ 9 = -8|-72|72|-1|17|-72 ÷ 9 = -8.
+What number goes in the box?  -54 ÷ □ = 6|-9|9|-48|-324|-54 ÷ (-9) = 6.
+What number goes in the box?  80 ÷ □ = -16|-5|5|96|-1280|80 ÷ (-5) = -16.
+Which calculation cannot be worked out?|-6 ÷ 0|0 ÷ (-6)|-6 ÷ (-6)|0 ÷ 6|Division by zero is undefined.
+Which calculation equals -8?|40 ÷ (-5)|-40 ÷ (-5)|-5 ÷ 40|-32 ÷ (-4)|40 ÷ 5 = 8, and the signs differ.
+The total of five equal temperature changes is -35°C. What is each change?|-7°C|7°C|-30°C|-40°C|-35 ÷ 5 = -7.`,
+`Work out: 5 - 3 × 6|-13|12|23|-23|Multiply first: 5 - 18 = -13.
+Work out: -18 ÷ 3 + (-4)|-10|18|-2|10|-6 + (-4) = -10.
+Work out: -5 × (4 - 9)|25|-25|-29|65|Brackets first: -5 × (-5) = 25.
+Work out: (-20 - 4) ÷ (-6)|4|-4|-30|18|-24 ÷ (-6) = 4.
+Work out: -2 × (-7) - 20|-6|34|54|6|14 - 20 = -6.
+Work out: -3² + 4|-5|13|-2|5|The square applies to 3 only: -9 + 4 = -5.
+If p = -6 and q = -2, what is p ÷ q?|3|-3|-4|12|-6 ÷ (-2) = 3.
+If m = -3 and n = 5, what is mn - m?|-12|-18|12|18|mn = -15, and -15 - (-3) = -12.
+If y = -4, what is y² + 3y?|4|-28|28|-4|16 + (-12) = 4.
+A lift starts on floor 3, goes down 8 floors, then up 2. Where is it? (Floor 0 is the ground floor.)|-3|-5|7|13|3 - 8 + 2 = -3.
+The temperature is -12°C in Moscow and 27°C in Lagos. What is the difference?|39°C|15°C|-15°C|-39°C|27 - (-12) = 39.
+The temperature falls 3°C every hour from 4°C. What is it after 5 hours?|-11°C|19°C|11°C|-19°C|4 + 5 × (-3) = -11.
+A trader makes a loss of ₦4,000, then a profit of ₦1,500. What is the overall result?|-₦2,500|₦2,500|-₦5,500|₦5,500|-4000 + 1500 = -2500, which is a loss.
+A submarine is at -240 m and rises 95 m. What is its new position?|-145 m|-335 m|145 m|335 m|-240 + 95 = -145.
+The average of -8, 2 and -6 is:|-4|4|-12|-16/3|The total is -12, and -12 ÷ 3 = -4.
+A test gives +4 for right and -1 for wrong. What is the score for 7 right and 9 wrong?|19|37|-19|-2|28 - 9 = 19.`
+];
+const ALL=DATA.flatMap((block,t)=>block.split("\n").map(line=>{const p=line.split("|");return{t,q:p[0],a:p[1],o:p.slice(1,5),why:p[5]}}));
+const app=document.getElementById("app");
+const nice=s=>s.replace(/-(?=[\d₦(□])/g,"−").replace(/ - /g," − ");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let list,i,score,missed;
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function button(text,fn,cls){const b=el("button",text,cls);b.onclick=fn;app.append(b);return b}
 function home(){
- app.replaceChildren(el('h1','📖 Story Time'),el('p','12 stories and 60 questions. Pick a story!'));
- const g=el('div','',null,'grid');
- S.forEach((x,k)=>g.append(el('button',x[0]+(best[k]!=null?` ⭐ ${best[k]}/5`:''),()=>{all=false;s=k;i=score=0;show()})));
- app.append(el('button','▶ Start: all 60 questions',()=>{all=true;s=i=score=total=0;show()},'yellow'),el('p','Or choose one story:'),g)}
-function show(){
- const [title,story,qs]=S[s],[q,a,...w]=qs[i];
- const box=el('div',q);box.id='q';const st=el('p',story);st.id='story';
- const opts=el('div','',null,'grid');opts.id='opts';
- const msg=el('p','');msg.id='msg';msg.setAttribute('aria-live','polite');
- mix([a,...w]).forEach(o=>opts.append(el('button',o,e=>{
-  const right=o===a;if(right){score++;if(all)total++}
-  [...opts.children].forEach(b=>{b.disabled=true;if(b.textContent===a)b.className='ok'});
-  if(!right)e.target.className='no';
-  msg.textContent=right?'🎉 Great job!':`Good try! The answer is “${a}”.`;
-  app.append(el('button',i<4?'Next':all&&s<S.length-1?'Next story':'See my stars',()=>{if(++i<5)show();else if(all&&s<S.length-1){best[s]=Math.max(score,best[s]||0);s++;i=score=0;show()}else end()},'yellow'))})));
- app.replaceChildren(el('button','🏠 Home',home),el('h1',title),st,
-  el('button','🔊 Read the story',()=>say(story),'yellow'),el('p',all?`Question ${s*5+i+1} of 60`:`Question ${i+1} of 5`),box,
-  el('button','🔊 Read the question',()=>say(q)),el('p',''),opts,msg)}
+  app.replaceChildren(el("h1","Working with Directed Numbers"),el("p","Positive and negative numbers. Choose all 100 questions or practise one topic."));
+  button("Start all 100 questions",()=>start(ALL),"main");
+  TOPICS.forEach((n,t)=>button(`${n} (${ALL.filter(x=>x.t===t).length} questions)`,()=>start(ALL.filter(x=>x.t===t))));
+}
+function start(items){list=shuffle(items).sort((a,b)=>a.t-b.t);i=0;score=0;missed=[];ask()}
+function ask(){
+  const x=list[i];
+  const meta=el("div",undefined,"meta");
+  meta.append(el("span",`Question ${i+1} of ${list.length} · ${TOPICS[x.t]}`),el("span",`Score ${score}`));
+  const bar=el("div",undefined,"bar"),fill=el("div");fill.style.width=(i/list.length*100)+"%";bar.append(fill);
+  app.replaceChildren(meta,bar,el("p",nice(x.q),"q"));
+  const buttons=shuffle(x.o).map(opt=>{const b=button(nice(opt),()=>pick(b,opt));b.dataset.v=opt;return b});
+  function pick(chosen,opt){
+    buttons.forEach(b=>{b.disabled=true;if(b.dataset.v===x.a)b.classList.add("right")});
+    const ok=opt===x.a;
+    if(ok)score++;else{chosen.classList.add("wrong");missed.push(x)}
+    meta.lastChild.textContent=`Score ${score}`;
+    app.append(el("div",(ok?"Correct. ":"Not quite. ")+nice(x.why),"why"));
+    button(i+1<list.length?"Next question":"See my results",()=>{i++;i<list.length?ask():end()},"main").scrollIntoView({block:"nearest"});
+  }
+  window.scrollTo(0,0);
+}
 function end(){
- best[s]=Math.max(score,best[s]||0);
- app.replaceChildren(el('h1',(all?total>44:score>3)?'🌟 Amazing!':'💪 Keep practising!'),el('p',all?`You got ${total} out of 60.`:`You got ${score} out of 5.`),el('button','Choose a story',home,'yellow'))}
+  const pct=Math.round(score/list.length*100);
+  app.replaceChildren(el("h1",`You scored ${score} out of ${list.length} (${pct}%)`),el("p",pct>=80?"Excellent work!":pct>=50?"Good effort. Practise the ones you missed.":"Keep going. Picture the number line and try again."));
+  const table=el("table");
+  TOPICS.forEach((n,t)=>{const total=list.filter(x=>x.t===t).length;if(!total)return;const r=el("tr");r.append(el("td",n),el("td",`${total-missed.filter(x=>x.t===t).length} / ${total}`));table.append(r)});
+  app.append(table);
+  if(missed.length)button(`Retry the ${missed.length} I missed`,()=>start(missed),"main");
+  button("Back to start",home);
+}
 home();
-</script></body></html>
+</script>
+</body>
+</html>
