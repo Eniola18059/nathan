@@ -14,24 +14,24 @@ button:focus-visible{outline:4px solid var(--sun)}.go{background:var(--sun)}
 let s=7;const R=(a,b)=>{s=(s*16807)%2147483647;return a+s%(b-a+1)};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const T=["Numbers to 1000","Adding and subtracting","Multiplying and dividing","Length, mass and volume"];
-const Q=[[],[],[],[]],seen=new Set;
-function add(t,q,ans,wrong){if(seen.has(q))return;const o=[String(ans)];for(const w of wrong){if(o.length<4&&!o.includes(String(w))&&!(typeof w=="number"&&w<0))o.push(String(w))}if(o.length<4||Q[t].length>=25)return;seen.add(q);Q[t].push({t,q,o})}
+const L=[13,12,13,12],Q=[[],[],[],[]],seen=new Set;
+function add(t,q,ans,wrong){if(seen.has(q))return;const o=[String(ans)];for(const w of wrong){if(o.length<4&&!o.includes(String(w))&&!(typeof w=="number"&&w<0))o.push(String(w))}if(o.length<4||Q[t].length>=L[t])return;seen.add(q);Q[t].push({t,q,o})}
 const near=n=>[n+10,n-10,n+1,n-1,n+100,n+2];
 const words=n=>{const u="zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" "),d=" x twenty thirty forty fifty sixty seventy eighty ninety".split(" ");const two=x=>x<20?u[x]:d[Math.floor(x/10)]+(x%10?"-"+u[x%10]:"");return u[Math.floor(n/100)]+" hundred"+(n%100?" and "+two(n%100):"")};
-for(let i=0;Q[0].length<25;i++){const h=R(1,9),t=R(0,9),o=R(0,9),n=100*h+10*t+o,k=i%5;
+for(let i=0;Q[0].length<L[0];i++){const h=R(1,9),t=R(0,9),o=R(0,9),n=100*h+10*t+o,k=i%5;
 if(k==0)add(0,`What number is ${h} hundreds, ${t} tens and ${o} ones?`,n,[100*h+10*o+t,...near(n)]);
 if(k==1)add(0,`Which number is ${words(n)}?`,n,[100*h+10*o+t,...near(n)]);
 if(k==2){const st=[2,5,10,100][R(0,3)],b=R(10,50)*10;add(0,`What comes next? ${b}, ${b+st}, ${b+2*st}, ___`,b+3*st,[b+4*st,b+3*st+1,b+2*st+1,b+3*st-1])}
 if(k==3){const a=[n];while(a.length<4){const x=R(100,999);if(!a.includes(x))a.push(x)}const big=R(0,1);const v=big?Math.max(...a):Math.min(...a);add(0,`Which is the ${big?"greatest":"smallest"}: ${a.join(", ")}?`,v,a)}
 if(k==4){const m=[10,100][R(0,1)],up=R(0,1),x=R(200,880);add(0,`What is ${m} ${up?"more":"less"} than ${x}?`,up?x+m:x-m,[up?x-m:x+m,...near(up?x+m:x-m)])}}
 const N=["Ada","Liam","Maya","Noah","Zoe","Ethan"];
-for(let i=0;Q[1].length<25;i++){const a=R(230,690),b=R(105,295),c=R(40,200),p=N[R(0,5)],k=i%5;
+for(let i=0;Q[1].length<L[1];i++){const a=R(230,690),b=R(105,295),c=R(40,200),p=N[R(0,5)],k=i%5;
 if(k==0)add(1,`${a} + ${b} = ?`,a+b,near(a+b));
 if(k==1)add(1,`${a} − ${b} = ?`,a-b,near(a-b));
 if(k==2)add(1,`${p} has ${a} stickers and gets ${c} more. How many stickers now?`,a+c,[a-c,...near(a+c)]);
 if(k==3)add(1,`${p} had ${a} beads and used ${c}. How many are left?`,a-c,[a+c,...near(a-c)]);
 if(k==4)add(1,`___ + ${b} = ${a+b}. What is the missing number?`,a,[a+2*b,...near(a)])}
-for(let i=0;Q[2].length<25;i++){const m=[2,3,4,5,10][R(0,4)],n=R(1,10),p=m*n,k=i%5,w=[p+m,p-m,m+n,p+1,p+2,p+10];
+for(let i=0;Q[2].length<L[2];i++){const m=[2,3,4,5,10][R(0,4)],n=R(1,10),p=m*n,k=i%5,w=[p+m,p-m,m+n,p+1,p+2,p+10];
 const u=[n+1,n-1,n+2,m,p-m,n+3];
 if(k==0)add(2,`${m} × ${n} = ?`,p,w);
 if(k==1)add(2,`${p} ÷ ${m} = ?`,n,u);
@@ -39,14 +39,14 @@ if(k==2)add(2,`There are ${n} bags with ${m} apples in each. How many apples alt
 if(k==3)add(2,`Share ${p} cookies equally among ${m} children. How many does each child get?`,n,u);
 if(k==4)add(2,`${m} × ___ = ${p}. What is the missing number?`,n,u)}
 [["Which unit is best for the length of a pencil?","centimetres","metres","kilograms","litres"],["Which unit is best for the length of a school hallway?","metres","centimetres","grams","litres"],["Which unit is best for the mass of a bag of rice?","kilograms","grams","metres","litres"],["Which unit is best for the mass of a paper clip?","grams","kilograms","litres","metres"],["Which unit is best for the water in a bathtub?","litres","grams","centimetres","metres"],["Which tool measures length?","ruler","weighing scale","clock","measuring jug"],["Which tool measures mass?","weighing scale","ruler","thermometer","calendar"],["Which holds the most water?","bathtub","cup","spoon","bottle"],["How many centimetres are in 1 metre?","100","10","1000","50"]].forEach(x=>add(3,x[0],x[1],x.slice(2)));
-for(let i=0;Q[3].length<25;i++){const [u,thing]=[["cm","ribbon"],["m","rope"],["kg","box"],["g","packet"],["L","bucket"]][i%5],a=R(25,90),b=R(5,20),k=R(0,2),f=x=>x+" "+u;
+for(let i=0;Q[3].length<L[3];i++){const [u,thing]=[["cm","ribbon"],["m","rope"],["kg","box"],["g","packet"],["L","bucket"]][i%5],a=R(25,90),b=R(5,20),k=R(0,2),f=x=>x+" "+u;
 const verb=u=="kg"||u=="g"?["has a mass of","more mass"]:u=="L"?["holds","more water"]:["is","more length"];
 if(k==0)add(3,`One ${thing} ${verb[0]} ${f(a)}. Another ${verb[0]} ${f(b)}. What is the total?`,f(a+b),[f(a-b),f(a+b+10),f(a+b-1)]);
 if(k==1)add(3,`One ${thing} ${verb[0]} ${f(a)}. Another ${verb[0]} ${f(b)}. What is the difference?`,f(a-b),[f(a+b),f(a-b+10),f(a-b+1)]);
 if(k==2)add(3,`A ${thing} ${verb[0]} ${f(a)}. A second one has ${b} ${u} ${verb[1]}. What is the second one’s measure?`,f(a+b),[f(a-b),f(b),f(a+b+1)])}
 const app=document.getElementById("app");let list,i,score,missed;
 const el=(h)=>app.innerHTML=h;
-function home(){el(`<div class="c"><p>Pick a topic (25 questions each) or try all 100.</p>${T.map((t,n)=>`<button data-n="${n}">${t}</button>`).join("")}<button class="go" data-n="4">All 100 questions</button></div>`);app.querySelectorAll("button").forEach(b=>b.onclick=()=>start(b.dataset.n==4?Q.flat():Q[b.dataset.n]))}
+function home(){el(`<div class="c"><p>Pick a topic (12 or 13 questions each) or try all 50.</p>${T.map((t,n)=>`<button data-n="${n}">${t}</button>`).join("")}<button class="go" data-n="4">All 50 questions</button></div>`);app.querySelectorAll("button").forEach(b=>b.onclick=()=>start(b.dataset.n==4?Q.flat():Q[b.dataset.n]))}
 function start(l){list=mix(l);i=0;score=0;missed=[];show()}
 function show(){const x=list[i];el(`<div>Question ${i+1} of ${list.length} · Score ${score}</div><div id="bar"><div id="fill" style="width:${i/list.length*100}%"></div></div><div class="c"><p>${T[x.t]}</p><p class="q">${x.q}</p><div id="o">${mix(x.o).map(v=>`<button>${v}</button>`).join("")}</div><p id="m" aria-live="polite"></p><div id="n"></div></div><button id="h">Back to topics</button>`);
 app.querySelector("#h").onclick=home;const bs=[...app.querySelectorAll("#o button")];
